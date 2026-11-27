@@ -68,6 +68,14 @@
   .card .sum math { font-size: inherit; }
   .card .cid { font-size: 9.5px; color: #6b7589; margin-top: 3px; }
   .card .cid b { color: #93a3bf; font-weight: 650; }
+  .card .lvl { float: right; margin-left: 7px; font-size: 8.5px; color: #8b94a7;
+    background: #161c29; border: 1px solid #2a3245; border-radius: 7px; padding: 0 5px; line-height: 1.6;
+    pointer-events: none; }
+  .card .sum::after { content: ''; display: block; clear: both; }
+  .subhead { font-size: 10px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
+    color: var(--fam, #94a3b8); opacity: .85; margin: 12px 0 2px 2px;
+    border-bottom: 1px solid #ffffff14; padding-bottom: 3px; }
+  .subhead:first-child { margin-top: 2px; }
   .card.unproved { border-left-color: #fbbf24; }
   .card.unproved .sum::after { content: ' ⚠'; color: #fbbf24; font-size: 11px; }
   .schema { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
@@ -313,6 +321,12 @@ function makeCard(r) {
     sumEl.textContent = escapeHtml(main);
   }
   card.appendChild(t);
+  const lv = depthOf.get(r.id) ?? 0;
+  const lvl = document.createElement('span');
+  lvl.className = 'lvl';
+  lvl.title = lv === 0 ? 'Beweistiefe 0 — elementar (keine Zitate aus den Noten)' : `Beweistiefe: Stufe ${lv} (Kette von Zitaten bis zu elementaren Aussagen)`;
+  lvl.textContent = lv === 0 ? 'elem.' : 'Stufe ' + lv;
+  t.insertBefore(lvl, t.firstChild);
   if (r.assumes && r.assumes.length) {
     const chips = document.createElement('div');
     chips.className = 'chips';
@@ -327,7 +341,7 @@ function makeCard(r) {
     }
     card.appendChild(chips);
   }
-  card.addEventListener('mousemove', ev => showTooltip('thm', r, ev));
+  card.addEventListener('mousemove', ev => { if (!selectedId) hlCard(r.id); showTooltip('thm', r, ev); });
   card.addEventListener('mouseleave', () => { hideTooltip(); if (!selectedId) clearHl(); });
   card.addEventListener('click', ev => { ev.stopPropagation(); select(r.id); });
   cardById.set(r.id, card);
@@ -366,12 +380,26 @@ function makeBox(cluster) {
       .forEach(x => dr.appendChild(makeDefChip(x)));
     col.appendChild(dr);
   }
-  thms.slice().sort((a,b) => {
+  const sortedThms = thms.slice().sort((a,b) => {
     const da = depthOf.get(a.id) ?? 0, db = depthOf.get(b.id) ?? 0;
     if (da !== db) return da - db;
     const ka = numKey(a.id), kb = numKey(b.id);
     return ka[0]-kb[0] || ka[1]-kb[1];
-  }).forEach(r => col.appendChild(makeCard(r)));
+  });
+  if (sortedThms.some(r => r.subgroup)) {
+    const groups = new Map();
+    sortedThms.forEach(r => {
+      const g = r.subgroup || '';
+      if (!groups.has(g)) groups.set(g, []);
+      groups.get(g).push(r);
+    });
+    groups.forEach((arr, g) => {
+      if (g) { const h = document.createElement('div'); h.className = 'subhead'; h.textContent = g; h.style.color = FAMC_SOFT[fam]; col.appendChild(h); }
+      arr.forEach(r => col.appendChild(makeCard(r)));
+    });
+  } else {
+    sortedThms.forEach(r => col.appendChild(makeCard(r)));
+  }
   body.appendChild(col);
 
   const kids = DATA.clusters.filter(c => c.parent === cluster.id);
@@ -441,6 +469,25 @@ function drawEdges() {
   svg.innerHTML = '';
   edgePaths.length = 0; hiPaths.length = 0;
   // proof edges: from = newer (user), to = older (used); arrow at used end
+  // pre-pass: lane assignment for far-apart same-column edges (nested arcs)
+  const laneMap = new Map();
+  {
+    const laneCount = new Map();
+    DATA.edges.forEach(e => {
+      const a = cardById.get(e.from), b = cardById.get(e.to);
+      if (!a || !b) return;
+      const brect = board.getBoundingClientRect();
+      const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      const xa = (ra.left - brect.left)/currentScale, xb = (rb.left - brect.left)/currentScale;
+      const ya = (ra.top - brect.top)/currentScale, yb = (rb.top - brect.top)/currentScale;
+      if (Math.abs(xa - xb) < 40 && a.closest('.box') === b.closest('.box') && Math.abs(ya - yb) > 90) {
+        const col = Math.round(xa);
+        const lane = laneCount.get(col) || 0;
+        laneCount.set(col, lane + 1);
+        laneMap.set(e.from + '→' + e.to, lane);
+      }
+    });
+  }
   DATA.edges.forEach(e => {
     const a = cardById.get(e.from), b = cardById.get(e.to);
     if (!a || !b) return;
@@ -450,10 +497,31 @@ function drawEdges() {
     const dx = xb - xa;
     let x1, x2, dir;   // dir: arrow tip at (x2,y2), base offset = -dir*9
     let c1s, c2s;      // control-point side multipliers
-    if (Math.abs(dx) < 40) {           // same column: connect on the left side, bulge left
-      [x1] = boardPos(a, 'l', 0.5);
+    let laneC = null;
+    if (Math.abs(dx) < 40) {           // same column
+      const ya = (ra.top - brect.top)/currentScale, yb = (rb.top - brect.top)/currentScale;
+      const sameBox = a.closest('.box') === b.closest('.box');
+      if (sameBox && Math.abs(ya - yb) <= 90) {
+        // adjacent pair in one column: short vertical arrow in the left gutter
+        const gx = Math.min(xa, xb) - 9;
+        const rUp = ya < yb ? ra : rb, rDn = ya < yb ? rb : ra;
+        const yA = (rUp.bottom - brect.top)/currentScale;
+        const yB = (rDn.top - brect.top)/currentScale;
+        const dv = ya < yb ? 1 : -1;    // arrow tip at (gx, yB), pointing into the used card
+        const p = document.createElementNS(SVGNS, 'path');
+        p.setAttribute('d', `M ${gx} ${yA} L ${gx} ${yB}`);
+        p.setAttribute('class', 'edge vseg');
+        const h = document.createElementNS(SVGNS, 'polygon');
+        h.setAttribute('class', 'arrowhead');
+        h.setAttribute('points', `${gx},${yB} ${gx-4},${yB - dv*8} ${gx+4},${yB - dv*8}`);
+        svg.appendChild(p); svg.appendChild(h);
+        edgePaths.push({el: p, head: h, from: e.from, to: e.to});
+        return;
+      }
+      [x1] = boardPos(a, 'l', 0.5);      // farther apart: nested left bulge via lane
       [x2] = boardPos(b, 'l', 0.5);
       dir = 1; c1s = -1; c2s = -1;
+      laneC = Math.min(140, 26 + (laneMap.get(e.from + '→' + e.to) || 0) * 12);
     } else if (dx > 0) {               // used card is right of user: user.r -> used.l
       [x1] = boardPos(a, 'r', 0.5);
       [x2] = boardPos(b, 'l', 0.5);
@@ -465,7 +533,7 @@ function drawEdges() {
     }
     const [, y1] = boardPos(a, 'l', 0.5);
     const [, y2] = boardPos(b, 'l', 0.5);
-    const c = Math.max(30, Math.min(140, Math.abs(x2 - x1) * 0.45));
+    const c = laneC !== null ? laneC : Math.max(30, Math.min(140, Math.abs(x2 - x1) * 0.45));
     const p = document.createElementNS(SVGNS, 'path');
     p.setAttribute('d', `M ${x1} ${y1} C ${x1 + c1s*c} ${y1}, ${x2 + c2s*c} ${y2}, ${x2} ${y2}`);
     p.setAttribute('class', 'edge');
