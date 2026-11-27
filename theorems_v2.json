@@ -116,7 +116,8 @@
       "family": "Körper",
       "title": "Grad & Algebraizität",
       "band": 10,
-      "parent": null
+      "parent": null,
+      "cols": 2
     },
     {
       "id": "abschluesse",
@@ -144,7 +145,8 @@
       "family": "Körper",
       "title": "Separabilität",
       "band": 14,
-      "parent": "grad-algebraisch"
+      "parent": "grad-algebraisch",
+      "cols": 2
     },
     {
       "id": "endliche-koerper",
@@ -1472,7 +1474,8 @@
       "prerequisites": [
         "Es seien K \\subset L \\subset M Körpererweiterungen."
       ],
-      "statement": "Dann gilt [M \\colon K] = [M \\colon L] \\cdot [L \\colon K]."
+      "statement": "Dann gilt [M \\colon K] = [M \\colon L] \\cdot [L \\colon K].",
+      "subgroup": "Grad & Türme"
     },
     {
       "id": "Korollar 3.14",
@@ -1490,7 +1493,8 @@
       "prerequisites": [
         "Sind K \\subset L \\subset M Körpererweiterungen und [M \\colon K] eine Primzahl,"
       ],
-      "statement": "so gilt L = K oder L = M."
+      "statement": "so gilt L = K oder L = M.",
+      "subgroup": "Grad & Türme"
     },
     {
       "id": "Satz 3.18",
@@ -1509,7 +1513,8 @@
       "prerequisites": [
         "Sei K \\subset L eine Körpererweiterung und \\alpha \\in L algebraisch."
       ],
-      "statement": "Dann ist K[\\alpha] schon ein Körper, d.h. es gilt K[\\alpha] = K(\\alpha). Der Homomorphismus \\varphi \\colon K[X] \\to L,\\ g \\mapsto g(\\alpha), induziert einen natürlichen Isomorphismus K[X]/(f) \\xrightarrow{\\sim} K(\\alpha), wobei f das Minimalpolynom von \\alpha über K ist. Es gilt [K(\\alpha) \\colon K] = \\deg(f), insbesondere ist K(\\alpha)/K eine endliche Körpererweiterung."
+      "statement": "Dann ist K[\\alpha] schon ein Körper, d.h. es gilt K[\\alpha] = K(\\alpha). Der Homomorphismus \\varphi \\colon K[X] \\to L,\\ g \\mapsto g(\\alpha), induziert einen natürlichen Isomorphismus K[X]/(f) \\xrightarrow{\\sim} K(\\alpha), wobei f das Minimalpolynom von \\alpha über K ist. Es gilt [K(\\alpha) \\colon K] = \\deg(f), insbesondere ist K(\\alpha)/K eine endliche Körpererweiterung.",
+      "subgroup": "Einfache Erweiterungen"
     },
     {
       "id": "Satz 3.19",
@@ -1525,7 +1530,8 @@
       "family": "Körper",
       "summary": "Endliche Körpererweiterungen sind algebraisch",
       "prerequisites": [],
-      "statement": "Jede endliche Körpererweiterung ist algebraisch."
+      "statement": "Jede endliche Körpererweiterung ist algebraisch.",
+      "subgroup": "Algebraizität"
     },
     {
       "id": "Korollar 3.21",
@@ -1543,7 +1549,8 @@
       "prerequisites": [
         "Sei K \\subset L und \\alpha \\in L algebraisch über K."
       ],
-      "statement": "Dann ist die Körpererweiterung K(\\alpha)/K algebraisch."
+      "statement": "Dann ist die Körpererweiterung K(\\alpha)/K algebraisch.",
+      "subgroup": "Einfache Erweiterungen"
     },
     {
       "id": "Satz 3.23",
@@ -1576,7 +1583,8 @@
             "text": "L/K ist endlich, insbesondere algebraisch."
           }
         ]
-      }
+      },
+      "subgroup": "Einfache Erweiterungen"
     },
     {
       "id": "Korollar 3.24",
@@ -1628,7 +1636,8 @@
           "label": "(iii)",
           "text": "L ist endlich erzeugte algebraische Körpererweiterung von K."
         }
-      ]
+      ],
+      "subgroup": "Algebraizität"
     },
     {
       "id": "Korollar 3.25",
@@ -1670,7 +1679,8 @@
           "label": "(ii)",
           "text": "L/K wird von algebraischen Elementen erzeugt."
         }
-      ]
+      ],
+      "subgroup": "Algebraizität"
     },
     {
       "id": "Korollar 3.26",
@@ -1688,7 +1698,8 @@
       "prerequisites": [
         "Sei K \\subset L eine Körpererweiterung."
       ],
-      "statement": "Dann ist die Menge \\{\\alpha \\in L \\mid \\alpha \\text{ algebraisch über } K\\} ein Unterkörper von L."
+      "statement": "Dann ist die Menge \\{\\alpha \\in L \\mid \\alpha \\text{ algebraisch über } K\\} ein Unterkörper von L.",
+      "subgroup": "Algebraizität"
     },
     {
       "id": "Satz 3.28",
@@ -1736,7 +1747,8 @@
       "prerequisites": [
         "Es seien K \\subset L \\subset M Körpererweiterungen. Ist \\alpha \\in M algebraisch über L und ist L/K algebraisch,"
       ],
-      "statement": "so ist \\alpha algebraisch über K. Insbesondere ist M/K genau dann algebraisch, wenn L/K und M/L algebraisch sind."
+      "statement": "so ist \\alpha algebraisch über K. Insbesondere ist M/K genau dann algebraisch, wenn L/K und M/L algebraisch sind.",
+      "subgroup": "Algebraizität"
     },
     {
       "id": "Satz 3.30",
@@ -1754,7 +1766,8 @@
       "prerequisites": [
         "Sei K ein Körper und f \\in K[X] ein Polynom vom Grad \\geq 1."
       ],
-      "statement": "Dann existiert eine endliche (algebraische) Körpererweiterung L/K, so dass f eine Nullstelle in L besitzt."
+      "statement": "Dann existiert eine endliche (algebraische) Körpererweiterung L/K, so dass f eine Nullstelle in L besitzt.",
+      "subgroup": "Abschlüsse & Nullstellen"
     },
     {
       "id": "Lemma 3.33",
@@ -1783,7 +1796,8 @@
       ],
       "summary": "Algeb. abgeschlossen ⟺ keine echte endliche Erweiterung",
       "prerequisites": [],
-      "statement": "K ist genau dann algebraisch abgeschlossen, wenn es keine echte (d.h. L \\neq K) endliche Erweiterung L/K gibt."
+      "statement": "K ist genau dann algebraisch abgeschlossen, wenn es keine echte (d.h. L \\neq K) endliche Erweiterung L/K gibt.",
+      "subgroup": "Abschlüsse & Nullstellen"
     },
     {
       "id": "Theorem 3.34",
@@ -1798,7 +1812,8 @@
       "family": "Körper",
       "summary": "Zu jedem Körper gibt es algeb. abgeschlossene Erweiterung",
       "prerequisites": [],
-      "statement": "Zu jedem Körper K gibt es einen algebraisch abgeschlossenen Erweiterungskörper L."
+      "statement": "Zu jedem Körper K gibt es einen algebraisch abgeschlossenen Erweiterungskörper L.",
+      "subgroup": "Abschlüsse & Nullstellen"
     },
     {
       "id": "Korollar 3.35",
@@ -2235,7 +2250,8 @@
       "prerequisites": [
         "Seien f, g \\in K[X] und L/K ein Erweiterungskörper."
       ],
-      "statement": "Dann gilt ggT_{K[X]}(f, g) = ggT_{L[X]}(f, g)."
+      "statement": "Dann gilt ggT_{K[X]}(f, g) = ggT_{L[X]}(f, g).",
+      "subgroup": "Ableitung & Vielfachheiten"
     },
     {
       "id": "Lemma 3.73",
@@ -2289,7 +2305,8 @@
             "text": "Ist f irreduzibel, so hat f genau dann Mehrfachnullstellen, wenn f' = 0 gilt."
           }
         ]
-      }
+      },
+      "subgroup": "Ableitung & Vielfachheiten"
     },
     {
       "id": "Korollar 3.75",
@@ -2307,7 +2324,8 @@
       "prerequisites": [
         "Ist char(K) = 0,"
       ],
-      "statement": "so ist jedes irreduzible Polynom separabel."
+      "statement": "so ist jedes irreduzible Polynom separabel.",
+      "subgroup": "Vollkommenheit"
     },
     {
       "id": "Satz 3.78",
@@ -2325,7 +2343,8 @@
       "prerequisites": [
         "Sei char K = p > 0 und f \\in K[X] irreduzibel. Sei r \\in \\mathbb{N}_0 maximal mit der Eigenschaft, dass f ein Polynom in X^{p^r} ist, d.h. dass es ein g \\in K[X] mit f(X) = g(X^{p^r}) gibt."
       ],
-      "statement": "Dann hat jede Nullstelle von f die Vielfachheit p^r und g ist ein irreduzibles separables Polynom. Die Nullstellen von f sind genau die p^r-ten Wurzeln der Nullstellen von g."
+      "statement": "Dann hat jede Nullstelle von f die Vielfachheit p^r und g ist ein irreduzibles separables Polynom. Die Nullstellen von f sind genau die p^r-ten Wurzeln der Nullstellen von g.",
+      "subgroup": "Ableitung & Vielfachheiten"
     },
     {
       "id": "Korollar 3.80",
@@ -2342,7 +2361,8 @@
       "family": "Körper",
       "summary": "Körper der Charakteristik 0 sind vollkommen",
       "prerequisites": [],
-      "statement": "Jeder Körper der Charakteristik 0 ist vollkommen."
+      "statement": "Jeder Körper der Charakteristik 0 ist vollkommen.",
+      "subgroup": "Vollkommenheit"
     },
     {
       "id": "Lemma 3.84",
@@ -2376,7 +2396,8 @@
             "text": "Gilt \\operatorname{char}(K) = p > 0 und ist p^r die Vielfachheit der Nullstelle \\alpha von f, so folgt [L:K] = p^r [L:K]_s."
           }
         ]
-      }
+      },
+      "subgroup": "Separabilitätsgrad"
     },
     {
       "id": "Satz 3.85",
@@ -2393,7 +2414,8 @@
       "prerequisites": [
         "Für M/L/K algebraisch"
       ],
-      "statement": "gilt [M:K]_s = [M:L]_s \\cdot [L:K]_s."
+      "statement": "gilt [M:K]_s = [M:L]_s \\cdot [L:K]_s.",
+      "subgroup": "Separabilitätsgrad"
     },
     {
       "id": "Satz 3.86",
@@ -2425,7 +2447,8 @@
             "text": "Falls \\operatorname{char}(K) = p > 0, so existiert ein r \\in \\mathbb{N}_0 mit [L:K] = p^r [L:K]_s."
           }
         ]
-      }
+      },
+      "subgroup": "Separabilitätsgrad"
     },
     {
       "id": "Satz 3.87",
@@ -2477,7 +2500,8 @@
           "label": "(iii)",
           "text": "[L:K]_s = [L:K]."
         }
-      ]
+      ],
+      "subgroup": "Separabilitätsgrad"
     },
     {
       "id": "Korollar 3.88",
@@ -2495,7 +2519,8 @@
       "prerequisites": [
         "Sei char(K) = p > 0 und [L:K] endlich und nicht durch p teilbar."
       ],
-      "statement": "Dann ist L/K separabel."
+      "statement": "Dann ist L/K separabel.",
+      "subgroup": "Separabilitätsgrad"
     },
     {
       "id": "Korollar 3.89",
@@ -2538,7 +2563,8 @@
           "text": "a_i ist separabel über K für alle i."
         }
       ],
-      "equiv_after": "Sind die Bedingungen erfüllt, so gilt [L:K] = [L:K]_s."
+      "equiv_after": "Sind die Bedingungen erfüllt, so gilt [L:K] = [L:K]_s.",
+      "subgroup": "Türme & Erzeuger"
     },
     {
       "id": "Korollar 3.90",
@@ -2575,7 +2601,8 @@
       "prerequisites": [
         "Es seien M/L/K algebraische Körpererweiterungen."
       ],
-      "statement": "Dann ist M/K genau dann separabel, wenn M/L und L/K separabel sind."
+      "statement": "Dann ist M/K genau dann separabel, wenn M/L und L/K separabel sind.",
+      "subgroup": "Türme & Erzeuger"
     },
     {
       "id": "Satz 3.93",
@@ -2594,7 +2621,8 @@
       "prerequisites": [
         "Sei K ein Körper."
       ],
-      "statement": "Dann gibt es einen separabel abgeschlossenen Erweiterungskörper K^{sep} von K, so dass K^{sep}/K algebraisch und separabel ist. Man nennt K^{sep} einen separablen Abschluss von K. K^{sep} ist bis auf (unkanonische) K-Isomorphie eindeutig bestimmt."
+      "statement": "Dann gibt es einen separabel abgeschlossenen Erweiterungskörper K^{sep} von K, so dass K^{sep}/K algebraisch und separabel ist. Man nennt K^{sep} einen separablen Abschluss von K. K^{sep} ist bis auf (unkanonische) K-Isomorphie eindeutig bestimmt.",
+      "subgroup": "Separabler Abschluss"
     },
     {
       "id": "Lemma 3.95",
@@ -2687,7 +2715,8 @@
       "prerequisites": [
         "Sei K \\subset L eine Körpererweiterung und \\alpha \\in L algebraisch über K."
       ],
-      "statement": "Dann existiert ein eindeutig bestimmtes normiertes Polynom kleinsten Grades f \\in K[X] mit f(\\alpha) = 0; für den Substitutionshomomorphismus \\varphi \\colon K[X] \\to L,\\ g \\mapsto g(\\alpha) gilt \\Kern(\\varphi) = (f). Insbesondere ist (f) ein Primideal, also f irreduzibel. Man nennt f das Minimalpolynom von \\alpha."
+      "statement": "Dann existiert ein eindeutig bestimmtes normiertes Polynom kleinsten Grades f \\in K[X] mit f(\\alpha) = 0; für den Substitutionshomomorphismus \\varphi \\colon K[X] \\to L,\\ g \\mapsto g(\\alpha) gilt \\Kern(\\varphi) = (f). Insbesondere ist (f) ein Primideal, also f irreduzibel. Man nennt f das Minimalpolynom von \\alpha.",
+      "subgroup": "Einfache Erweiterungen"
     },
     {
       "id": "Satz 2.40",
@@ -2771,7 +2800,8 @@
       "family": "Körper",
       "assumes": [
         "Charakteristik p"
-      ]
+      ],
+      "subgroup": "Rein inseparabel"
     },
     {
       "id": "Lemma 3.106",
@@ -2787,7 +2817,8 @@
       "family": "Körper",
       "assumes": [
         "algebraisch"
-      ]
+      ],
+      "subgroup": "Rein inseparabel"
     },
     {
       "id": "Satz 3.107",
@@ -2822,7 +2853,8 @@
           "label": "(iv)",
           "text": "Zu jedem a\\in L gibt es ein n\\in\\mathbb{N}_0 mit a^{p^n}\\in K."
         }
-      ]
+      ],
+      "subgroup": "Rein inseparabel"
     },
     {
       "id": "Bemerkung 3.108",
@@ -2838,7 +2870,8 @@
       "family": "Körper",
       "assumes": [
         "Charakteristik p"
-      ]
+      ],
+      "subgroup": "Rein inseparabel"
     },
     {
       "id": "Korollar 3.109",
@@ -2854,7 +2887,8 @@
       "family": "Körper",
       "assumes": [
         "separabel"
-      ]
+      ],
+      "subgroup": "Rein inseparabel"
     },
     {
       "id": "Korollar 3.110",
@@ -2870,7 +2904,8 @@
       "family": "Körper",
       "assumes": [
         "algebraisch"
-      ]
+      ],
+      "subgroup": "Rein inseparabel"
     },
     {
       "id": "Satz 3.111",
@@ -2886,7 +2921,8 @@
       "family": "Körper",
       "assumes": [
         "algebraisch"
-      ]
+      ],
+      "subgroup": "Türme & Erzeuger"
     },
     {
       "id": "Satz 3.112",
@@ -2902,7 +2938,8 @@
       "family": "Körper",
       "assumes": [
         "normal"
-      ]
+      ],
+      "subgroup": "Rein inseparabel"
     },
     {
       "id": "Satz 3.113",
@@ -2918,7 +2955,8 @@
       "family": "Körper",
       "assumes": [
         "endlich [L:K]"
-      ]
+      ],
+      "subgroup": "Türme & Erzeuger"
     },
     {
       "id": "Lemma 4.2",
