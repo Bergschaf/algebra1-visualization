@@ -372,26 +372,26 @@ body {
   #viewport.panning { cursor: grabbing; }
   #board { position: relative; padding: 26px 30px 60px; transform-origin: 0 0; width: max-content; }
   #edges { position: absolute; top: 0; left: 0; pointer-events: none; z-index: 1; }
-  .band { position: relative; z-index: 2; margin-bottom: 34px; display: flex; gap: 26px; align-items: flex-start; }
+  .band { position: relative; z-index: 2; margin-bottom: 92px; display: flex; gap: 52px; align-items: flex-start; }
   .bandlabel { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 15px; font-weight: 700;
     letter-spacing: 2px; padding: 10px 4px; border-radius: 8px; text-align: center; flex: 0 0 auto; }
 
   /* ---------- condition boxes ---------- */
-  .box { border: 1.5px solid; border-radius: 12px; padding: 8px 10px 10px; background: rgba(255,255,255,0.015);
+  .box { border: 1.5px solid; border-radius: 12px; padding: 12px 14px 14px; background: rgba(255,255,255,0.015);
     position: relative; }
   .boxhead { font-size: 13.5px; font-weight: 700; margin: 0 0 7px; cursor: pointer; display: flex;
     align-items: baseline; gap: 7px; }
   .boxhead .cnt { font-weight: 400; font-size: 10.5px; color: var(--muted); }
-  .boxbody { display: flex; gap: 16px; align-items: stretch; }
-  .cards-col { display: flex; flex-direction: column; gap: 5px; flex: 0 0 auto; }
+  .boxbody { display: flex; gap: 26px; align-items: stretch; }
+  .cards-col { display: flex; flex-direction: column; gap: 8px; flex: 0 0 auto; }
   /* multi-column towers (cluster.cols > 1): flow cards into several columns */
   .cards-col.mc { display: block; column-width: 236px; column-gap: 16px; }
-  .cards-col.mc > * { break-inside: avoid; margin-bottom: 5px; }
+  .cards-col.mc > * { break-inside: avoid; margin-bottom: 8px; }
   .cards-col.mc .subhead { break-after: avoid; margin: 10px 0 2px 2px; }
-  .childboxes { display: flex; gap: 14px; align-items: flex-start; }
+  .childboxes { display: flex; gap: 24px; align-items: flex-start; }
 
   /* ---------- definition chips ---------- */
-  .defrow { display: flex; flex-wrap: wrap; gap: 4px; max-width: 230px; margin-bottom: 2px; }
+  .defrow { display: flex; flex-wrap: wrap; gap: 5px; max-width: 230px; margin-bottom: 8px; }
   .defchip { font-size: 11.5px; color: #dbe3ef; background: #252d3d; border: 1px solid #5b6b85;
     border-radius: 6px; padding: 3px 8px; cursor: pointer; }
   .defchip b { font-weight: 600; color: #ffffff; }
@@ -4648,7 +4648,7 @@ function drawEdges() {
       const sameBox = a.closest('.box') === b.closest('.box');
       if (sameBox && Math.abs(ya - yb) <= 90) {
         // adjacent pair in one column: short vertical arrow in the left gutter
-        const gx = Math.min(xa, xb) - 9;
+        const gx = Math.min(xa, xb) - 12;
         const rUp = ya < yb ? ra : rb, rDn = ya < yb ? rb : ra;
         const yA = (rUp.bottom - brect.top)/currentScale;
         const yB = (rDn.top - brect.top)/currentScale;
@@ -4700,14 +4700,15 @@ function drawEdges() {
     const [tx, ty] = flip ? [boardPos(tb || b.querySelector('.boxhead'),'r',0.5)[0], y2] : [x2, y2];
     const p = document.createElementNS(SVGNS, 'path');
     const c = Math.max(40, Math.min(180, Math.abs(tx - sx) * 0.4));
-    p.setAttribute('d', `M ${sx} ${sy} C ${sx + (flip?-c:c)} ${sy}, ${tx - (flip?-c:c)} ${ty}, ${tx} ${ty}`);
+    const lift = Math.min(64, 26 + Math.abs(tx - sx) * 0.12);   // arc rises above the box heads
+    p.setAttribute('d', `M ${sx} ${sy} C ${sx + (flip?-c:c)} ${sy - lift}, ${tx - (flip?-c:c)} ${ty - lift}, ${tx} ${ty}`);
     p.setAttribute('class', 'hiedge');
     const h = document.createElementNS(SVGNS, 'polygon');
     h.setAttribute('class', 'hiedgearrow');
     const dir = flip ? -1 : 1;
     h.setAttribute('points', `${tx},${ty} ${tx - dir*10},${ty-5} ${tx - dir*10},${ty+5}`);
-    // label at path midpoint
-    const mx = (sx + tx) / 2, my = Math.min(sy, ty) - 14;
+    // label above the arc apex
+    const mx = (sx + tx) / 2, my = Math.min(sy, ty) - lift - 12;
     const label = 'via ' + hh.via;
     const t = document.createElementNS(SVGNS, 'text');
     t.setAttribute('x', mx); t.setAttribute('y', my);
