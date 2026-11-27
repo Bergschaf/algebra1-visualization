@@ -116,7 +116,8 @@
       "family": "Körper",
       "title": "Grad & Algebraizität",
       "band": 10,
-      "parent": null
+      "parent": null,
+      "cols": 2
     },
     {
       "id": "abschluesse",
@@ -144,7 +145,8 @@
       "family": "Körper",
       "title": "Separabilität",
       "band": 14,
-      "parent": "grad-algebraisch"
+      "parent": "grad-algebraisch",
+      "cols": 2
     },
     {
       "id": "endliche-koerper",

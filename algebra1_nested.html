@@ -384,6 +384,10 @@ body {
   .boxhead .cnt { font-weight: 400; font-size: 10.5px; color: var(--muted); }
   .boxbody { display: flex; gap: 16px; align-items: stretch; }
   .cards-col { display: flex; flex-direction: column; gap: 5px; flex: 0 0 auto; }
+  /* multi-column towers (cluster.cols > 1): flow cards into several columns */
+  .cards-col.mc { display: block; column-width: 236px; column-gap: 16px; }
+  .cards-col.mc > * { break-inside: avoid; margin-bottom: 5px; }
+  .cards-col.mc .subhead { break-after: avoid; margin: 10px 0 2px 2px; }
   .childboxes { display: flex; gap: 14px; align-items: flex-start; }
 
   /* ---------- definition chips ---------- */
@@ -647,7 +651,8 @@ body {
       "family": "Körper",
       "title": "Grad & Algebraizität",
       "band": 10,
-      "parent": null
+      "parent": null,
+      "cols": 2
     },
     {
       "id": "abschluesse",
@@ -675,7 +680,8 @@ body {
       "family": "Körper",
       "title": "Separabilität",
       "band": 14,
-      "parent": "grad-algebraisch"
+      "parent": "grad-algebraisch",
+      "cols": 2
     },
     {
       "id": "endliche-koerper",
@@ -4508,6 +4514,10 @@ function makeBox(cluster) {
 
   const body = document.createElement('div'); body.className = 'boxbody';
   const col = document.createElement('div'); col.className = 'cards-col';
+  if ((cluster.cols || 1) > 1) {
+    col.classList.add('mc');
+    col.style.width = (cluster.cols * 252 - 16) + 'px';   // n × (236 Spalte + 16 Lücke) − Lücke
+  }
 
   if (dfs.length) {
     const dr = document.createElement('div'); dr.className = 'defrow';
