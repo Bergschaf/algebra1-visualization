@@ -504,7 +504,7 @@ body {
 <body>
 <div id="topbar">
   <h1>Algebra 1 – Theorem-Landschaft</h1>
-  <p class="stats">117 Theoreme (114 mit Beweis in den Noten), 50 Definitionen, 82 Beweisabhängigkeiten, 7 Bedingungs-Implikationen — Wochen 1–7.</p>
+  <p class="stats">117 Theoreme (114 mit Beweis in den Noten), 50 Definitionen, 82 Beweisabhängigkeiten, 9 Bedingungs-Implikationen — Wochen 1–7.</p>
   <div id="controls">
     <input id="search" placeholder="Suchen (z. B. „Gauß“, „2.18“, „zyklisch“)…">
     <span id="famchips"></span>
@@ -675,6 +675,12 @@ body {
       "title": "Endliche Körper",
       "band": 15,
       "parent": "charakteristik"
+    },
+    {
+      "id": "galois",
+      "title": "Galoiserweiterungen",
+      "family": "Körper",
+      "parent": "grad-algebraisch"
     }
   ],
   "hierarchy": [
@@ -719,6 +725,18 @@ body {
       "to": "separabilitaet",
       "via": "Korollar 3.80",
       "label": "char 0 ⟹ vollkommen"
+    },
+    {
+      "from": "galois",
+      "to": "normalitaet",
+      "via": "Definition 4.1",
+      "label": "Galois ⟹ normal"
+    },
+    {
+      "from": "galois",
+      "to": "separabilitaet",
+      "via": "Definition 4.1",
+      "label": "Galois ⟹ separabel"
     }
   ],
   "results": [
@@ -3435,7 +3453,7 @@ body {
       "proof": "(i) L/E ist separabel nach Korollar 3.90 und normal nach Korollar 3.66. Für (ii) folgt die Wohldefiniertheit aus der Normalität von E/K. Der Kern der Einschränkung besteht genau aus den E-Automorphismen von L. Surjektivität folgt durch Fortsetzung eines K-Automorphismus von E zu L mit Satz 3.38.",
       "proved": true,
       "summary": "Galoisgruppen und Zwischenkörper",
-      "cluster": "normalitaet",
+      "cluster": "galois",
       "family": "Körper",
       "assumes": [
         "normal"
@@ -3852,7 +3870,7 @@ body {
       "name": "Galoiserweiterung",
       "defines": "galoissche Erweiterung",
       "latex": "Eine algebraische Körpererweiterung L/K heißt galoissch, wenn sie normal und separabel ist. Man bezeichnet \\operatorname{Gal}(L/K):=\\operatorname{Aut}_K(L) als die Galoisgruppe der Erweiterung L/K.",
-      "cluster": "normalitaet",
+      "cluster": "galois",
       "family": "Körper"
     }
   ],
@@ -4492,10 +4510,12 @@ const COND_DEFS = {
   'abschluesse':        ['Definition 3.31'],
   'normalitaet':        ['Definition 3.63'],
   'separabilitaet':     ['Definition 3.74', 'Definition 3.79'],
+  'galois':             ['Definition 4.1'],
 };
 const COND_TEXT = {
   'endliche-gruppe': 'Eine Gruppe mit endlich vielen Elementen; ihre Ordnung ist |G|.',
   'endliche-koerper': 'Ein Körper mit endlich vielen Elementen — hat Charakteristik p und ist Zerfällungskörper von X^{p^n} − X.',
+  'galois': 'Eine algebraische Erweiterung L/K heißt Galois, wenn sie normal und separabel ist.',
 };
 const defById = new Map(DATA.defs.map(x => [x.id, x]));
 
