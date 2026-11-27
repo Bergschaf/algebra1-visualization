@@ -55,3 +55,10 @@ for ph in list(LIBS) + ['__DATA__', '__STATS__', '__RENDERED__']:
 
 open(OUT, 'w', encoding='utf-8').write(tpl)
 print('wrote', OUT, len(tpl), 'bytes')
+
+# keep an index.html copy for GitHub Pages (served from repo root)
+if OUT.endswith('.html'):
+    idx = OUT.rsplit('/', 1)[-1]
+    idx = OUT[:OUT.rfind('/')+1 if '/' in OUT else 0] + 'index.html'
+    open(idx, 'w', encoding='utf-8').write(tpl)
+    print('wrote', idx, len(tpl), 'bytes')
