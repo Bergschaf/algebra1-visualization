@@ -4,6 +4,11 @@ A static, dark-themed visualization of the Algebra 1 course (PDFs in this
 directory): nested condition boxes, theorem cards with German summaries, proof
 dependency edges, and click-to-open statement+proof rendered as MathML.
 
+**Live at https://bergschaf.github.io/algebra1-visualization/** — GitHub repo
+`Bergschaf/algebra1-visualization` (branch `main`, Pages serves the repo root;
+`build.py` writes an `index.html` copy for this). The repo is git-initialized
+here; PDFs, `*.bak`, `err.log` and `__pycache__/` are gitignored.
+
 **Main deliverable: `algebra1_nested.html`** — fully self-contained, no server,
 no force simulation, no canvas. Pure DOM + SVG.
 
