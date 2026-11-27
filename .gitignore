@@ -1,0 +1,6 @@
+# course-note PDFs (copyright; kept local only)
+*.pdf
+# scratch / local artifacts
+__pycache__/
+err.log
+*.bak

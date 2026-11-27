@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algebra 1 – Theoreme, Bedingungen & Beweisstruktur (Wochen 1–6)</title>
+<style>__TEMMML_CSS__</style>
+<style>
+  :root {
+    --bg: #0f1117; --panel: #171a23; --text: #e5e7eb; --muted: #9ca3af; --edge: #3b4252;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+  #app { display: flex; height: 100vh; }
+  #sidebar { width: 370px; min-width: 370px; background: var(--panel); border-right: 1px solid #2a2f3a; display: flex; flex-direction: column; }
+  #sidebar header { padding: 14px 16px; border-bottom: 1px solid #2a2f3a; }
+  #sidebar header h1 { font-size: 15px; margin-bottom: 4px; }
+  #sidebar header p { font-size: 12px; color: var(--muted); line-height: 1.45; }
+  #legend { padding: 10px 16px; border-bottom: 1px solid #2a2f3a; }
+  #legend .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+  .lg { font-size: 11.5px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+  .lg svg { display: block; }
+  .fam-chip { font-size: 11px; padding: 3px 10px; border-radius: 12px; cursor: pointer; border: 1px solid transparent; user-select: none; }
+  .fam-chip.off { opacity: .25; }
+  #hierbox { padding: 10px 16px; border-bottom: 1px solid #2a2f3a; overflow-y: auto; max-height: 34vh; }
+  #hierbox h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 8px; }
+  .hierrow { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-bottom: 7px; }
+  .cond-pill { font-size: 11.5px; padding: 3px 9px; border-radius: 4px; cursor: pointer; border: 1px solid #3a4152; background: #1d2230; color: var(--text); }
+  .cond-pill:hover { border-color: #94a3b8; }
+  .cond-pill strong { font-weight: 600; }
+  .hierarrow { color: #cbd5e1; font-size: 12px; }
+  .hiervia { font-size: 10px; color: var(--muted); font-style: italic; margin-left: 2px; cursor: pointer; }
+  #controls { padding: 10px 16px; border-bottom: 1px solid #2a2f3a; display: flex; gap: 8px; }
+  #controls button { flex: 1; background: #232838; color: var(--text); border: 1px solid #3a4152; border-radius: 6px; padding: 6px; font-size: 12px; cursor: pointer; }
+  #controls button:hover { background: #2d3348; }
+  #controls button.sel { border-color: #94a3b8; background: #2d3348; }
+  #searchwrap { padding: 10px 16px; border-bottom: 1px solid #2a2f3a; }
+  #search { width: 100%; background: #1d2230; border: 1px solid #3a4152; color: var(--text); border-radius: 6px; padding: 7px 10px; font-size: 13px; outline: none; }
+  #search:focus { border-color: #60a5fa; }
+  #detail { flex: 1; overflow-y: auto; padding: 16px; font-size: 13px; }
+  #detail .empty { color: var(--muted); line-height: 1.6; }
+  #detail h2 { font-size: 17px; margin-bottom: 2px; }
+  #detail .subtitle { font-size: 13px; margin-bottom: 6px; }
+  #detail .badge { display: inline-block; font-size: 10.5px; padding: 2px 8px; border-radius: 10px; margin: 4px 4px 8px 0; border: 1px solid #3a4152; background: #1d2230; }
+  #detail .sec { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 14px 0 6px; }
+  #detail .stmt { line-height: 1.6; margin-bottom: 10px; }
+  #detail .proof { line-height: 1.6; padding: 10px 12px; background: #141826; border-left: 3px solid #475569; border-radius: 4px; white-space: pre-wrap; color: #d1d5db; font-size: 12.5px; }
+  #detail .dep { font-size: 12px; padding: 7px 10px; background: #1d2230; border-left: 3px solid var(--edge); border-radius: 4px; margin-bottom: 6px; cursor: pointer; }
+  #detail .dep:hover { background: #262c40; }
+  #detail .dep .lid { font-weight: 600; }
+  #detail .dep .ev { color: var(--muted); font-style: italic; margin-top: 3px; font-size: 11.5px; }
+  #detail .note { font-size: 12px; color: #fbbf24; margin-bottom: 8px; }
+  #detail .memberlist { display: flex; flex-wrap: wrap; gap: 5px; }
+  .mchip { font-size: 11.5px; padding: 3px 9px; border-radius: 4px; background: #1d2230; border: 1px solid #3a4152; cursor: pointer; }
+  .mchip:hover { border-color: #94a3b8; }
+  .mchip.unproved { border-color: #fbbf24; color: #fbbf24; }
+  #graphwrap { flex: 1; position: relative; }
+  #cy { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+  #tooltip { position: absolute; pointer-events: none; background: #1a1f2e; border: 1px solid #3a4152; padding: 10px 12px; border-radius: 6px; font-size: 12px; max-width: 430px; display: none; z-index: 10; line-height: 1.45; box-shadow: 0 6px 20px rgba(0,0,0,.55); }
+  #tooltip .tid { font-weight: 700; margin-bottom: 4px; }
+  #tooltip .tassumes { margin-top: 6px; }
+  #tooltip .chip { display: inline-block; font-size: 10px; padding: 1px 7px; border-radius: 8px; border: 1px solid #475569; color: #cbd5e1; margin-right: 4px; }
+  #tooltip .mjp { overflow-x: auto; max-width: 406px; }
+  #hint { position: absolute; bottom: 10px; right: 14px; font-size: 11px; color: var(--muted); background: rgba(15,17,23,.8); padding: 4px 8px; border-radius: 4px; z-index: 5; }
+  .mjp math { font-size: 105%; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="sidebar">
+    <header>
+      <h1>Algebra 1 – Theorem-Landschaft</h1>
+      <p>__STATS__</p>
+    </header>
+    <div id="legend">
+      <div class="row" id="famchips"></div>
+      <div class="row" id="weekchips"></div>
+      <div class="row">
+        <span class="lg"><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="#3b82f6"/></svg> Theorem</span>
+        <span class="lg"><svg width="14" height="14"><rect x="2" y="2" width="10" height="10" rx="2" fill="#334155" stroke="#94a3b8"/></svg> Definition</span>
+        <span class="lg"><svg width="14" height="14"><rect x="1" y="1" width="12" height="12" rx="3" fill="#3b82f622" stroke="#3b82f6" stroke-dasharray="2 2"/></svg> Bedingungs-Gruppe</span>
+      </div>
+    </div>
+    <div id="hierbox">
+      <h3>Hierarchie der Bedingungen (⟸ = bewiesene Implikation, via Satz)</h3>
+      <div id="hiertree"></div>
+    </div>
+    <div id="searchwrap"><input id="search" type="text" placeholder="Suchen (z. B. „Gauß“, „3.18“, „zyklisch“)…"></div>
+    <div id="controls">
+      <button id="btn-reset">Zurücksetzen</button>
+      <button id="btn-named">Nur benannte Sätze</button>
+      <button id="btn-defs">Definitionen</button>
+    </div>
+    <div id="detail"><div class="empty">Klicke auf einen Knoten: Theoreme zeigen <b>Aussage (LaTeX) + vollständigen Beweis</b> + Beweisabhängigkeiten. Klick auf eine Bedingungs-Gruppe hebt alles hervor, was unter dieser Bedingung gilt.<br><br><b>Bedienung:</b> Mausrad = Zoom · Ziehen = Schwenken · Hover = Abhängigkeiten + LaTeX-Aussage.</div></div>
+  </div>
+  <div id="graphwrap">
+    <div id="cy"></div>
+    <div id="tooltip"></div>
+    <div id="hint">Dünne Pfeile: „from benutzt to im Beweis“ (Pfeilspitze = benutztes Ergebnis) · Dicke helle Pfeile: Bedingung ⟹ Bedingung, via Satz</div>
+  </div>
+</div>
+<script>__CYTOSCAPE__</script>
+<script>__DAGRE__</script>
+<script>__CYTOSCAPEDAGRE__</script>
+<script>__TEMMML_JS__</script>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const FAMC = {Gruppen:'#3b82f6', Ringe:'#ef4444', 'Körper':'#14b8a6'};
+const FAMC_SOFT = {Gruppen:'#93c5fd', Ringe:'#fca5a5', 'Körper':'#5eead4'};
+cytoscape.use(cytoscapeDagre);
+
+// ---------- build elements ----------
+const clusterById = new Map(DATA.clusters.map(c => ['cl:'+c.id, c]));
+const nodes = [];
+const famCol = f => FAMC[f], famSoft = f => FAMC_SOFT[f];
+DATA.clusters.forEach(c => nodes.push({
+  group:'nodes', data:{id:'cl:'+c.id, label:c.title, kind:'cond', family:c.family,
+    famColor:famCol(c.family), famSoft:famSoft(c.family)}, classes:'cond',
+  selectable:true
+}));
+DATA.results.forEach(r => nodes.push({
+  group:'nodes', data:{id:r.id, parent:'cl:'+r.cluster, label:(r.name ? r.name : r.id), kind:'thm',
+    family:r.family, famColor:famCol(r.family), famSoft:famSoft(r.family),
+    week:+r.id.split(' ')[1].split('.')[0], proved:!!r.proved, name:r.name||'',
+    latex:r.latex||'', proof:r.proof||'', assumes:r.assumes||[], note:r.note||'', cluster:r.cluster},
+  classes:'thm' + (r.name ? ' named' : '') + (r.proved ? ' ok' : ' unproved')
+}));
+DATA.defs.forEach(x => nodes.push({
+  group:'nodes', data:{id:x.id, parent:'cl:'+x.cluster, label:x.id.replace('Definition ','D ').replace('Definition/Lemma ','D/L '), kind:'def',
+    family:x.family, famColor:famCol(x.family), famSoft:famSoft(x.family),
+    week:+x.id.split(' ')[1].split('.')[0], latex:x.latex||'', defines:x.defines||'', name:x.name||'', cluster:x.cluster}, classes:'def'
+}));
+const edges = [];
+DATA.edges.forEach((e,i) => edges.push({
+  group:'edges', classes:'pedge',
+  data:{id:'pe'+i, source:e.to, target:e.from, from:e.from, to:e.to, evidence:e.evidence||'', kind:'proof'}
+}));
+DATA.hierarchy.forEach((h,i) => edges.push({
+  group:'edges', classes:'hedge',
+  data:{id:'he'+i, source:'cl:'+h.from, target:'cl:'+h.to, via:h.via, kind:'hier'}
+}));
+
+// ---------- cytoscape ----------
+const cy = cytoscape({
+  container: document.getElementById('cy'),
+  elements: [...nodes, ...edges],
+  boxSelectionEnabled: false,
+  wheelSensitivity: 0.25,
+  style: [
+    {selector:'node', style:{
+      'font-family':'Segoe UI, sans-serif', 'color':'#e5e7eb',
+      'text-background-color':'#0f1117', 'text-background-opacity':.75, 'text-background-padding':'2px',
+    }},
+    {selector:'node.cond', style:{
+      'shape':'roundrectangle', 'background-color':'data(famColor)', 'background-opacity':.05,
+      'border-color':'data(famColor)', 'border-width':1.5, 'border-style':'dashed',
+      'label':'data(label)', 'font-size':13, 'font-weight':700,
+      'color':'data(famSoft)',
+      'text-valign':'top', 'text-halign':'center', 'text-margin-y':-6,
+      'padding':'22px', 'width':'label', 'height':'label',
+    }},
+    {selector:'node.thm', style:{
+      'shape':'ellipse',
+      'width':13, 'height':13,
+      'background-color':'data(famColor)',
+      'border-width':1, 'border-color':'#0f1117',
+      'label':'data(id)', 'font-size':9,
+      'text-valign':'top', 'text-margin-y':-3,
+    }},
+    {selector:'node.thm.named', style:{
+      'width':26, 'height':26,
+      'label':'data(label)', 'font-size':11.5, 'font-weight':600,
+    }},
+    {selector:'node.thm.unproved', style:{
+      'border-width':3, 'border-color':'#fbbf24',
+    }},
+    {selector:'node.def', style:{
+      'shape':'roundrectangle', 'width':13, 'height':13,
+      'background-color':'#334155', 'border-color':'#94a3b8', 'border-width':1,
+      'label':ele=>ele.data('label'), 'font-size':8, 'color':'#cbd5e1',
+      'text-valign':'top', 'text-margin-y':-2,
+    }},
+    {selector:'edge.pedge', style:{
+      'width':1.1, 'line-color':'#3b4252', 'curve-style':'bezier',
+      'target-arrow-shape':'none', 'source-arrow-shape':'triangle',
+      'source-arrow-color':'#3b4252', 'arrow-scale':.9,
+    }},
+    {selector:'edge.hedge', style:{
+      'width':3.5, 'line-color':'#cbd5e1', 'line-opacity':.55, 'curve-style':'unbundled-bezier',
+      'control-point-distances':[18], 'control-point-weights':[.5],
+      'target-arrow-shape':'triangle', 'target-arrow-color':'#cbd5e1', 'arrow-scale':1.1,
+      'label':ele=>'via '+ele.data('via'), 'font-size':9, 'color':'#cbd5e1',
+      'text-background-color':'#0f1117', 'text-background-opacity':.85, 'text-background-padding':'2px',
+      'text-rotation':'autorotate',
+    }},
+    {selector:'.dimmed', style:{'opacity':.10, 'text-opacity':.10}},
+    {selector:'.hlup', style:{'line-color':'#34d399', 'source-arrow-color':'#34d399', 'width':2.4, 'z-index':99}},
+    {selector:'.hldown', style:{'line-color':'#f472b6', 'source-arrow-color':'#f472b6', 'width':2.4, 'z-index':99}},
+    {selector:'.hlhier', style:{'line-color':'#facc15', 'target-arrow-color':'#facc15', 'line-opacity':1, 'width':4.5, 'z-index':99}},
+    {selector:'.hidden', style:{'display':'none'}},
+  ],
+  layout:{name:'dagre', rankDir:'LR', nodeSep:36, rankSep:110, edgeSep:10, ranker:'network-simplex',
+          padding:40, animate:false, fit:true},
+});
+
+// layout direction note: proof edges stored source=older(used), target=newer(user);
+// dagre ranks source left ⇒ older on left, chronology left→right. Arrow drawn at source end (triangle) pointing at the used result.
+
+// ---------- latex helpers ----------
+function prep(s) {
+  return (s||'')
+    .replace(/\\Kern\b/g, '\\operatorname{Kern}')
+    .replace(/\\Bild\b/g, '\\operatorname{Bild}')
+    .replace(/\\ss\b/g, 'ß')
+    .replace(/\$/g, '');
+}
+function texInto(el, latex, display) {
+  try {
+    const s = prep(latex);
+    // pure prose (no LaTeX commands / math syntax) — render as text, else Temml collapses spaces
+    const isProse = s && !/[\\^_{}=∈⊂⊆∩∪×→≠≤≥∀∃ℕℤ𝔽]/.test(s);
+    if (isProse) { el.textContent = s; return; }
+    // math mode: Temml drops literal spaces — escape them as "\ " outside \text{...} spans
+    const spaced = s.split(/(\\text\{[^{}]*\})/g)
+      .map(p => p.startsWith('\\text{') ? p : p.replace(/ /g, '\\ '))
+      .join('');
+    temml.render(spaced, el, {displayMode: !!display, throwOnError: true, annotate: false});
+  } catch (e) {
+    el.textContent = latex; el.style.fontFamily = 'monospace'; el.style.fontSize = '11.5px';
+  }
+  const mj = el.querySelector('math');
+  if (mj) {
+    const w = document.createElement('div'); w.className = 'mjp';
+    mj.replaceWith(w); w.appendChild(mj);
+  }
+}
+
+// ---------- tooltip ----------
+const tip = document.getElementById('tooltip');
+function showTooltip(n, ev) {
+  let head;
+  if (n.data('kind') === 'cond') {
+    const mem = cy.getElementById(n.id()).children();
+    const thms = mem.filter('.thm').length, dfs = mem.filter('.def').length;
+    head = `<div class="tid" style="color:${FAMC_SOFT[n.data('family')]}">◈ ${n.data('label')}</div>
+      <div style="color:var(--muted)">${thms} Theoreme, ${dfs} Definitionen — Klick: hervorheben</div>`;
+  } else {
+    const d = n.data();
+    head = `<div class="tid" style="color:${FAMC_SOFT[d.family]}">${d.kind==='def'?'▗':'●'} ${d.id}${d.name ? ' · '+d.name : ''}</div>
+      <div class="texhere"></div>
+      ${d.kind==='thm' && d.assumes.length ? `<div class="tassumes">Voraussetzungen: ${d.assumes.map(a=>`<span class="chip">${a}</span>`).join('')}</div>` : ''}
+      ${d.kind==='thm' && !d.proved ? '<div style="color:#fbbf24;margin-top:4px;">Beweis nicht in den Noten</div>' : ''}`;
+  }
+  tip.innerHTML = head; tip.style.display = 'block';
+  const th = tip.querySelector('.texhere');
+  if (th && n.data('latex')) texInto(th, n.data('latex'), false);
+  if (ev) positionTip(ev);
+}
+function positionTip(ev) {
+  if (tip.style.display !== 'block') return;
+  const x = ((ev.renderedPosition && ev.renderedPosition.x) || 0) + 16;
+  const y = ((ev.renderedPosition && ev.renderedPosition.y) || 0) + 16;
+  const gw = document.getElementById('graphwrap');
+  tip.style.left = Math.min(x, gw.clientWidth - 450) + 'px';
+  tip.style.top = Math.min(y, gw.clientHeight - 160) + 'px';
+}
+function hideTooltip() { tip.style.display = 'none'; }
+
+// ---------- highlight ----------
+let selectedId = null;
+function highlight(n) {
+  const parent = n.parent();
+  const keep = n.union(n.neighborhood()).union(parent);
+  cy.batch(() => {
+    cy.elements().addClass('dimmed');
+    keep.removeClass('dimmed');
+    n.connectedEdges().forEach(e => {
+      if (e.data('kind') !== 'proof') return;
+      if (e.data('from') === n.id()) e.addClass('hlup');
+      else e.addClass('hldown');
+    });
+  });
+  showTooltip(n);
+}
+function highlightCond(n) {
+  const members = cy.getElementById(n.id()).children();
+  const hier = n.connectedEdges('.hedge');
+  const keep = n.union(members).union(hier.connectedNodes()).union(hier);
+  cy.batch(() => {
+    cy.elements().addClass('dimmed');
+    keep.removeClass('dimmed');
+    hier.addClass('hlhier');
+  });
+  showTooltip(n);
+}
+function clearHighlight() {
+  hideTooltip();
+  if (selectedId) { const el = cy.getElementById(selectedId); if (el.nonempty()) { el.is('.cond') ? highlightCond(el) : highlight(el); hideTooltip(); return; } }
+  cy.batch(() => { cy.elements().removeClass('dimmed hlup hldown hlhier'); });
+}
+cy.on('mouseover', 'node', evt => { if (selectedId) return; evt.target.is('.cond') ? highlightCond(evt.target) : highlight(evt.target); });
+cy.on('mouseout', 'node', () => { if (selectedId) return; clearHighlight(); });
+
+// ---------- detail panel ----------
+const el = id => document.getElementById(id);
+function escapeHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function chipRow(d) {
+  const c = clusterById.get('cl:'+d.cluster);
+  return `<span class="badge" style="color:${FAMC_SOFT[d.family]};border-color:${FAMC[d.family]}66;">${d.family}</span>
+    <span class="badge">${c ? c.title : ''}</span>` +
+    (d.kind==='thm' ? `<span class="badge" style="color:${d.proved?'#34d399':'#fbbf24'};border-color:${d.proved?'#34d39966':'#fbbf2466'}">${d.proved?'bewiesen':'Beweis ausgelagert'}</span>` : '');
+}
+function depRow(otherId, evidence, dir) {
+  const o = cy.getElementById(otherId);
+  const d = o.data();
+  return `<div class="dep" onclick="jump('${otherId.replace(/'/g,"\\'")}')">
+    <span class="lid" style="color:${FAMC_SOFT[d.family] || '#e2e8f0'}">${d.kind==='def'?'▗':d.kind==='cond'?'◈':'●'} ${otherId}${d.name?' · '+d.name:''}</span>
+    ${dir==='uses'?'⟵ benutzt im Beweis':'⟶ wird benutzt von'}
+    ${evidence ? `<div class="ev">„${escapeHtml(evidence)}“</div>` : ''}</div>`;
+}
+function showDetail(n) {
+  const d = n.data();
+  const uses = [], by = [];
+  n.connectedEdges().forEach(e => {
+    if (e.data('kind') !== 'proof') return;
+    if (e.data('from') === d.id) uses.push([e.data('to'), e.data('evidence')]);
+    else by.push([e.data('from'), e.data('evidence')]);
+  });
+  const isThm = d.kind === 'thm';
+  el('detail').innerHTML = `
+    <h2>${d.id}</h2>
+    ${d.name ? `<div class="subtitle" style="color:${FAMC_SOFT[d.family]}">${d.name}</div>` : ''}
+    <div>${chipRow(d)}</div>
+    ${d.note ? `<div class="note">${d.note}</div>` : ''}
+    <div class="sec">${isThm ? 'Aussage' : 'Definition'}</div>
+    <div class="stmt" id="stmtbox"></div>
+    ${isThm && d.assumes.length ? `<div class="sec">Gilt unter den Bedingungen</div><div class="assumes">${d.assumes.map(a=>`<span class="mchip" onclick="jumpTag('${a.replace(/'/g,"\\'")}')">${a}</span>`).join(' ')}</div>` : ''}
+    ${isThm ? `<div class="sec">Beweis</div>
+      ${d.proof ? `<div class="proof">${escapeHtml(d.proof)}</div>` : '<div class="empty" style="font-size:12px">Kein Beweis in den Noten.</div>'}` : ''}
+    <div class="sec">Benutzt im Beweis (${uses.length})</div>
+    ${uses.length ? uses.map(([o,ev])=>depRow(o,ev,'uses')).join('') : '<div class="empty" style="font-size:12px">Elementarer Beweis.</div>'}
+    <div class="sec">Wird benutzt von (${by.length})</div>
+    ${by.length ? by.map(([o,ev])=>depRow(o,ev,'by')).join('') : '<div class="empty" style="font-size:12px">Bisher nicht weiterverwendet.</div>'}`;
+  texInto(el('stmtbox'), d.latex, true);
+}
+function showCondDetail(n) {
+  const d = n.data();
+  const mem = cy.getElementById(d.id).children();
+  const thms = mem.filter('.thm'), dfs = mem.filter('.def');
+  const hierIn = n.connectedEdges('.hedge').filter(e => e.data('target') === d.id);
+  const hierOut = n.connectedEdges('.hedge').filter(e => e.data('source') === d.id);
+  const cidOf = e => e.data('source') === d.id ? e.data('target') : e.data('source');
+  el('detail').innerHTML = `
+    <h2 style="color:${FAMC_SOFT[d.family]}">◈ ${d.label}</h2>
+    <div><span class="badge" style="color:${FAMC_SOFT[d.family]};border-color:${FAMC[d.family]}66;">${d.family}</span></div>
+    <div class="sec">Ergebnisse unter dieser Bedingung (${thms.length})</div>
+    <div class="memberlist">${thms.nodes().map(t=>`<span class="mchip ${t.data('proved')?'':'unproved'}" onclick="jump('${t.id().replace(/'/g,"\\'")}')">${t.id()}${t.data('name')?' · '+t.data('name'):''}</span>`).join('')}</div>
+    ${dfs.nonempty() ? `<div class="sec">Definitionen (${dfs.length})</div><div class="memberlist">${dfs.nodes().map(x=>`<span class="mchip" onclick="jump('${x.id().replace(/'/g,"\\'")}')">${x.id()}</span>`).join('')}</div>` : ''}
+    ${hierOut.nonempty() ? `<div class="sec">Impliziert (Hierarchie)</div>${hierOut.edges().map(h=>`<div class="dep" onclick="jumpCond('${cidOf(h)}')"><span class="lid">⟹ ${clusterById.get('cl:'+cidOf(h))?.title || cidOf(h)}</span> via ${h.data('via')}</div>`).join('')}` : ''}
+    ${hierIn.nonempty() ? `<div class="sec">Wird impliziert von</div>${hierIn.edges().map(h=>`<div class="dep" onclick="jumpCond('${cidOf(h)}')"><span class="lid">⟸ ${clusterById.get('cl:'+cidOf(h))?.title || cidOf(h)}</span> via ${h.data('via')}</div>`).join('')}` : ''}`;
+}
+cy.on('tap', 'node', evt => {
+  evt.stopPropagation();
+  const n = evt.target;
+  selectedId = n.id();
+  n.is('.cond') ? (highlightCond(n), showCondDetail(n)) : (highlight(n), showDetail(n));
+  hideTooltip();
+});
+cy.on('tap', evt => { if (evt.target === cy) { selectedId = null; clearHighlight(); el('detail').innerHTML = '<div class="empty">Klicke auf einen Knoten …</div>'; } });
+cy.on('tap', 'edge.hedge', evt => {
+  const m = evt.target.data('via').match(/(Satz|Lemma|Korollar|Theorem|Definition) [0-9.]+/);
+  if (m && cy.getElementById(m[0]).nonempty()) jump(m[0]);
+});
+window.jump = function(id) {
+  const n = cy.getElementById(id);
+  if (n.nonempty()) { selectedId = id; n.is('.cond') ? (highlightCond(n), showCondDetail(n)) : (highlight(n), showDetail(n)); }
+};
+window.jumpCond = function(cid) { jump(cid.startsWith('cl:') ? cid : 'cl:'+cid); };
+window.jumpTag = function(tag) {
+  const ns = cy.nodes('.thm').filter(n => n.data('assumes').includes(tag));
+  if (ns.empty()) return;
+  cy.batch(() => { cy.elements().addClass('dimmed'); ns.union(ns.neighborhood()).union(ns.parents()).removeClass('dimmed'); });
+  selectedId = null;
+  el('detail').innerHTML = `<h2 style="color:#e2e8f0">Bedingung: ${tag}</h2><div class="sec">Ergebnisse mit dieser Voraussetzung (${ns.length})</div>
+    <div class="memberlist">${ns.map(n=>`<span class="mchip" onclick="jump('${n.id().replace(/'/g,"\\'")}')">${n.id()}</span>`).join('')}</div>`;
+};
+
+// ---------- sidebar ----------
+const famchips = el('famchips');
+const offFam = new Set();
+for (const fam of Object.keys(FAMC)) {
+  const chip = document.createElement('span');
+  chip.className = 'fam-chip';
+  chip.style.background = FAMC[fam]+'33'; chip.style.color = FAMC_SOFT[fam]; chip.style.borderColor = FAMC[fam]+'55';
+  chip.textContent = fam;
+  chip.onclick = () => { if (offFam.has(fam)) offFam.delete(fam); else offFam.add(fam); chip.classList.toggle('off', offFam.has(fam)); applyFilter(); };
+  famchips.appendChild(chip);
+}
+const weekchips = el('weekchips');
+const offWeeks = new Set();
+for (let w = 1; w <= 6; w++) {
+  const chip = document.createElement('span'); chip.className = 'fam-chip';
+  chip.style.background = '#1d2230'; chip.style.color = '#9ca3af'; chip.style.borderColor = '#3a4152';
+  chip.textContent = 'Woche ' + w;
+  chip.onclick = () => { if (offWeeks.has(w)) offWeeks.delete(w); else offWeeks.add(w); chip.classList.toggle('off', offWeeks.has(w)); applyFilter(); };
+  weekchips.appendChild(chip);
+}
+// hierarchy tree
+const tree = el('hiertree');
+const condTitle = cid => clusterById.get('cl:'+cid)?.title || cid;
+function condPill(cid) {
+  const c = clusterById.get('cl:'+cid);
+  const p = document.createElement('span'); p.className = 'cond-pill';
+  p.innerHTML = `<strong style="color:${c ? FAMC_SOFT[c.family] : '#e2e8f0'}">◈</strong> ${c ? c.title : cid}`;
+  p.onclick = () => jumpCond(cid);
+  return p;
+}
+const rowsDone = new Set();
+function addRow(h) {
+  if (rowsDone.has(h.to + '|' + h.from)) return; rowsDone.add(h.to + '|' + h.from);
+  const row = document.createElement('div'); row.className = 'hierrow';
+  row.appendChild(condPill(h.to));
+  const a = document.createElement('span'); a.className = 'hierarrow'; a.textContent = '⟸'; row.appendChild(a);
+  row.appendChild(condPill(h.from));
+  const v = document.createElement('span'); v.className = 'hiervia'; v.textContent = 'via ' + h.via;
+  v.onclick = () => { const m = h.via.match(/(Satz|Lemma|Korollar|Theorem|Definition) [0-9.]+/); if (m) jump(m[0]); };
+  row.appendChild(v);
+  tree.appendChild(row);
+}
+DATA.hierarchy.forEach(addRow);
+const inTree = new Set(); DATA.hierarchy.forEach(h => { inTree.add(h.from); inTree.add(h.to); });
+DATA.clusters.forEach(c => { if (!inTree.has(c.id)) { const row = document.createElement('div'); row.className='hierrow'; row.appendChild(condPill(c.id)); tree.appendChild(row); } });
+
+// ---------- filters ----------
+let onlyNamed = false, showDefs = true, query = '';
+function matchQuery(n) {
+  const d = n.data(), q = query;
+  return d.id.toLowerCase().includes(q) || (d.name||'').toLowerCase().includes(q)
+    || (d.latex||'').toLowerCase().includes(q) || (d.proof||'').toLowerCase().includes(q)
+    || (d.label||'').toLowerCase().includes(q)
+    || (d.assumes||[]).some(a=>a.toLowerCase().includes(q));
+}
+function applyFilter() {
+  cy.batch(() => {
+    cy.nodes('.thm').forEach(n => {
+      const d = n.data();
+      const hide = offFam.has(d.family) || offWeeks.has(d.week)
+        || (onlyNamed && !d.name)
+        || (query && !matchQuery(n));
+      if (hide) n.addClass('hidden'); else n.removeClass('hidden');
+    });
+    cy.nodes('.def').forEach(n => {
+      const d = n.data();
+      const hide = !showDefs || offFam.has(d.family) || offWeeks.has(d.week) || (query && !matchQuery(n));
+      if (hide) n.addClass('hidden'); else n.removeClass('hidden');
+    });
+    cy.nodes('.cond').forEach(n => {
+      const empty = cy.getElementById(n.id()).children().filter(':visible').empty();
+      if (empty) n.addClass('hidden'); else n.removeClass('hidden');
+    });
+    cy.edges().forEach(e => {
+      const hide = e.source().is('.hidden') || e.target().is('.hidden');
+      if (hide) e.addClass('hidden'); else e.removeClass('hidden');
+    });
+  });
+}
+el('btn-defs').onclick = function() { showDefs = !showDefs; this.classList.toggle('sel', !showDefs); applyFilter(); };
+el('btn-named').onclick = function() { onlyNamed = !onlyNamed; this.classList.toggle('sel', onlyNamed); applyFilter(); };
+el('btn-reset').onclick = () => {
+  onlyNamed = false; showDefs = true; query = ''; offFam.clear(); offWeeks.clear();
+  el('search').value = '';
+  el('btn-named').classList.remove('sel'); el('btn-defs').classList.remove('sel');
+  document.querySelectorAll('.fam-chip').forEach(c=>c.classList.remove('off'));
+  selectedId = null; clearHighlight();
+  applyFilter();
+  cy.fit(undefined, 30);
+};
+el('search').addEventListener('input', function() { query = this.value.trim().toLowerCase(); applyFilter(); });
+
+// stats
+const proved = DATA.results.filter(r=>r.proved).length;
+el('sidebar').querySelector('header p').textContent =
+  `${DATA.results.length} Theoreme (${proved} mit Beweis in den Noten), ${DATA.defs.length} Definitionen, ${DATA.edges.length} Beweisabhängigkeiten, ${DATA.hierarchy.length} Bedingungs-Implikationen — Wochen 1–6.`;
+</script>
+</body>
+</html>

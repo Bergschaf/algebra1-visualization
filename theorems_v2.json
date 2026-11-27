@@ -1,0 +1,3748 @@
+{
+  "families": {
+    "Gruppen": {
+      "color": "#3b82f6",
+      "clusters": [
+        "endliche-gruppe",
+        "zyklisch",
+        "untergruppen",
+        "faktorgruppen"
+      ]
+    },
+    "Ringe": {
+      "color": "#ef4444",
+      "clusters": [
+        "ringe-ideale",
+        "nullteilerfrei",
+        "irreduzibel",
+        "euklidisch",
+        "hir",
+        "faktoriell-polynome"
+      ]
+    },
+    "Körper": {
+      "color": "#14b8a6",
+      "clusters": [
+        "charakteristik",
+        "grad-algebraisch",
+        "abschluesse",
+        "ganzheit",
+        "normalitaet",
+        "separabilitaet",
+        "endliche-koerper"
+      ]
+    }
+  },
+  "clusters": [
+    {
+      "id": "endliche-gruppe",
+      "family": "Gruppen",
+      "title": "Endliche Gruppen",
+      "band": 0,
+      "parent": "untergruppen"
+    },
+    {
+      "id": "zyklisch",
+      "family": "Gruppen",
+      "title": "Zyklische Gruppen",
+      "band": 1,
+      "parent": "untergruppen"
+    },
+    {
+      "id": "untergruppen",
+      "family": "Gruppen",
+      "title": "Untergruppen & Nebenklassen",
+      "band": 2,
+      "parent": null
+    },
+    {
+      "id": "faktorgruppen",
+      "family": "Gruppen",
+      "title": "Normalteiler & Faktorgruppen",
+      "band": 3,
+      "parent": "untergruppen"
+    },
+    {
+      "id": "ringe-ideale",
+      "family": "Ringe",
+      "title": "Ringe & Ideale",
+      "band": 4,
+      "parent": null
+    },
+    {
+      "id": "nullteilerfrei",
+      "family": "Ringe",
+      "title": "Nullteilerfreiheit & Quotientenkörper",
+      "band": 5,
+      "parent": "ringe-ideale"
+    },
+    {
+      "id": "irreduzibel",
+      "family": "Ringe",
+      "title": "Irreduzible & Primelemente",
+      "band": 6,
+      "parent": "nullteilerfrei"
+    },
+    {
+      "id": "euklidisch",
+      "family": "Ringe",
+      "title": "Euklidische Ringe",
+      "band": 7,
+      "parent": "hir"
+    },
+    {
+      "id": "hir",
+      "family": "Ringe",
+      "title": "Hauptidealringe",
+      "band": 7,
+      "parent": "faktoriell-polynome"
+    },
+    {
+      "id": "faktoriell-polynome",
+      "family": "Ringe",
+      "title": "Faktorielle Ringe & Polynome",
+      "band": 8,
+      "parent": "nullteilerfrei"
+    },
+    {
+      "id": "charakteristik",
+      "family": "Körper",
+      "title": "Charakteristik & Primkörper",
+      "band": 9,
+      "parent": null
+    },
+    {
+      "id": "grad-algebraisch",
+      "family": "Körper",
+      "title": "Grad & Algebraizität",
+      "band": 10,
+      "parent": null
+    },
+    {
+      "id": "abschluesse",
+      "family": "Körper",
+      "title": "Algebraische Abschlüsse & Fortsetzungen",
+      "band": 11,
+      "parent": "grad-algebraisch"
+    },
+    {
+      "id": "ganzheit",
+      "family": "Körper",
+      "title": "Ganzheit & ganze Erweiterungen",
+      "band": 12,
+      "parent": "ringe-ideale"
+    },
+    {
+      "id": "normalitaet",
+      "family": "Körper",
+      "title": "Zerfällungskörper & Normalität",
+      "band": 13,
+      "parent": "grad-algebraisch"
+    },
+    {
+      "id": "separabilitaet",
+      "family": "Körper",
+      "title": "Separabilität",
+      "band": 14,
+      "parent": "grad-algebraisch"
+    },
+    {
+      "id": "endliche-koerper",
+      "family": "Körper",
+      "title": "Endliche Körper",
+      "band": 15,
+      "parent": "charakteristik"
+    }
+  ],
+  "hierarchy": [
+    {
+      "from": "euklidisch",
+      "to": "hir",
+      "via": "Satz 2.25",
+      "label": "Euklidisch ⟹ HIR"
+    },
+    {
+      "from": "hir",
+      "to": "faktoriell-polynome",
+      "via": "Satz 2.26",
+      "label": "HIR ⟹ Faktoriell"
+    },
+    {
+      "from": "faktoriell-polynome",
+      "to": "ganzheit",
+      "via": "Satz 3.53",
+      "label": "Faktoriell ⟹ ganzabgeschlossen"
+    },
+    {
+      "from": "ringe-ideale",
+      "to": "nullteilerfrei",
+      "via": "Definition 2.8",
+      "label": "Körper ⟹ nullteilerfrei"
+    },
+    {
+      "from": "nullteilerfrei",
+      "to": "faktoriell-polynome",
+      "via": "Satz 2.45",
+      "label": "faktoriell ⟹ R[T] faktoriell"
+    },
+    {
+      "from": "grad-algebraisch",
+      "to": "abschluesse",
+      "via": "Theorem 3.34 / Kor. 3.35",
+      "label": "algebraische Hülle ⟹ Abschluss"
+    },
+    {
+      "from": "charakteristik",
+      "to": "separabilitaet",
+      "via": "Korollar 3.80",
+      "label": "char 0 ⟹ vollkommen"
+    }
+  ],
+  "results": [
+    {
+      "id": "Satz 1.12",
+      "name": "Satz von Cayley",
+      "latex": "Sei G eine endliche Gruppe mit n Elementen. Dann gibt es einen injektiven Gruppenhomomorphismus \\varphi \\colon G \\hookrightarrow S_n.",
+      "prerequisites": [
+        "Sei G eine endliche Gruppe mit n Elementen"
+      ],
+      "statement": "Dann gibt es einen injektiven Gruppenhomomorphismus \\varphi \\colon G \\hookrightarrow S_n.",
+      "proof": "Wir nummerieren die Elemente G = {g_1, ..., g_n}. Für g \\in G definieren wir \\pi_g \\colon {1, ..., n} \\to {1, ..., n} durch gg_i = g_{\\pi_g(i)}. Behauptung: \\pi_g ist bijektiv, also \\pi_g \\in S_n. Injektivität: ist \\pi_g(i) = \\pi_g(j), so gilt gg_i = gg_j \\Rightarrow g_i = g_j \\Rightarrow i = j. Surjektivität: folgt aus Injektivität und Endlichkeit. Nun definiere \\varphi \\colon G \\to S_n durch \\varphi(g) = \\pi_g. Behauptung: \\varphi \\colon G \\to S_n ist ein Gruppenhomomorphismus. Nach Definition gilt (hh')g_i = g_{\\varphi(hh')(i)}, es gilt aber auch (hh')g_i = h(h'g_i) = hg_{\\varphi(h')(i)} = g_{\\varphi(h)(\\varphi(h')(i))} = g_{(\\varphi(h)\\varphi(h'))(i)}. Also \\varphi(hh') = \\varphi(h)\\varphi(h'), was die Behauptung zeigt. Behauptung: \\varphi \\colon G \\to S_n ist injektiv. Sei \\varphi(g) = id. Dann gilt gh = h für alle h \\in G, insbesondere g = ge = e.",
+      "assumes": [
+        "endliche Gruppe"
+      ],
+      "proved": true,
+      "cluster": "endliche-gruppe",
+      "family": "Gruppen",
+      "summary": "G lässt sich injektiv in S_n einbetten"
+    },
+    {
+      "id": "Satz 1.16",
+      "name": "",
+      "latex": "Je zwei Linksnebenklassen von H in G sind gleichmächtig, verschiedene Linksnebenklassen von H in G sind disjunkt. Insbesondere ist G disjunkte Vereinigung der Linksnebenklassen von H.",
+      "prerequisites": [
+        "H ist eine Untergruppe von G"
+      ],
+      "statement": "Je zwei Linksnebenklassen von H in G sind gleichmächtig, verschiedene Linksnebenklassen von H in G sind disjunkt. Insbesondere ist G disjunkte Vereinigung der Linksnebenklassen von H.",
+      "proof": "Für jedes a \\in G ist die Abbildung eH = H \\to aH, h \\mapsto ah, bijektiv, also sind alle Linksnebenklassen gleichmächtig. Die zweite Behauptung folgt aus dem nächsten Lemma.",
+      "assumes": [
+        "Untergruppe",
+        "Nebenklassen"
+      ],
+      "proved": true,
+      "cluster": "untergruppen",
+      "family": "Gruppen",
+      "summary": "Nebenklassen sind gleichmächtig, disjunkt, partitionieren G"
+    },
+    {
+      "id": "Lemma 1.17",
+      "name": "",
+      "latex": "Seien aH, bH zwei Linksnebenklassen in G. Dann sind üquivalent: (i) aH = bH. \\quad (ii) aH \\cap bH \\neq \\emptyset. \\quad (iii) a \\in bH. \\quad (iv) b^{-1}a \\in H.",
+      "prerequisites": [
+        "Seien aH, bH zwei Linksnebenklassen in G"
+      ],
+      "statement": "Dann sind äquivalent: (i) aH = bH. \\quad (ii) aH \\cap bH \\neq \\emptyset. \\quad (iii) a \\in bH. \\quad (iv) b^{-1}a \\in H.",
+      "proof": "(i) \\Rightarrow (ii) ist trivial wegen H \\neq \\emptyset. (ii) \\Rightarrow (iii) Sei c \\in aH \\cap bH, c = ah_1 = bh_2. Dann gilt a = bh_2 h_1^{-1} \\in bH. (iii) \\Rightarrow (iv) a \\in bH \\Rightarrow a = bh, h \\in H, also b^{-1}a = h \\in H. (iv) \\Rightarrow (i) b^{-1}a = h \\in H, also a = bh und daher aH \\subset bH. Nun ist H Untergruppe, also gilt auch a^{-1}b = (b^{-1}a)^{-1} \\in H und wir erhalten analog bH \\subset aH.",
+      "assumes": [
+        "Untergruppe",
+        "Nebenklassen"
+      ],
+      "proved": true,
+      "cluster": "untergruppen",
+      "family": "Gruppen",
+      "summary": "aH = bH ⟺ aH∩bH ≠ ∅ ⟺ a ∈ bH ⟺ b⁻¹a ∈ H",
+      "equiv_intro": "Dann sind äquivalent:",
+      "equiv_items": [
+        {
+          "label": "(i)",
+          "text": "aH = bH."
+        },
+        {
+          "label": "(ii)",
+          "text": "aH \\cap bH \\neq \\emptyset."
+        },
+        {
+          "label": "(iii)",
+          "text": "a \\in bH."
+        },
+        {
+          "label": "(iv)",
+          "text": "b^{-1}a \\in H."
+        }
+      ]
+    },
+    {
+      "id": "Lemma 1.19",
+      "name": "",
+      "latex": "Die bijektive Abbildung G \\to G, a \\mapsto a^{-1} definiert eine Bijektion G/H \\to H/G.",
+      "prerequisites": [],
+      "statement": "Die bijektive Abbildung G \\to G, a \\mapsto a^{-1} definiert eine Bijektion G/H \\to H/G.",
+      "proof": "ah \\mapsto h^{-1}a^{-1}, also bildet sich die Linksnebenklasse aH bijektiv auf die Rechtsnebenklasse Ha^{-1} ab.",
+      "assumes": [
+        "Untergruppe",
+        "Nebenklassen"
+      ],
+      "proved": true,
+      "cluster": "untergruppen",
+      "family": "Gruppen",
+      "summary": "a ↦ a⁻¹ liefert Bijektion G/H → H\\G"
+    },
+    {
+      "id": "Satz 1.21",
+      "name": "Satz von Lagrange",
+      "latex": "Ist H \\subset G eine Untergruppe, so gilt ord(G) = ord(H)(G : H).",
+      "prerequisites": [
+        "H \\subset G ist eine Untergruppe"
+      ],
+      "statement": "Dann gilt \\operatorname{ord}(G) = \\operatorname{ord}(H)(G : H).",
+      "proof": "Mit den üblichen Konventionen für das Rechnen mit \\infty ergibt sich die Behauptung aus Satz 1.16.",
+      "assumes": [
+        "Untergruppe",
+        "Ordnung",
+        "Nebenklassen"
+      ],
+      "proved": true,
+      "cluster": "untergruppen",
+      "family": "Gruppen",
+      "summary": "|G| = |H|·(G:H)"
+    },
+    {
+      "id": "Lemma 1.23",
+      "name": "",
+      "latex": "Die folgenden Aussagen sind üquivalent: (i) H \\subset G ist Normalteiler. \\quad (ii) aHa^{-1} = H \\forall a \\in G. \\quad (iii) aHa^{-1} \\subset H \\forall a \\in G.",
+      "prerequisites": [
+        "H \\subset G ist eine Untergruppe"
+      ],
+      "statement": "Die folgenden Aussagen sind äquivalent: (i) H ist Normalteiler. \\quad (ii) aHa^{-1} = H \\forall a \\in G. \\quad (iii) aHa^{-1} \\subset H \\forall a \\in G.",
+      "proof": "(i) \\Leftrightarrow (ii) ist trivial, genauso (ii) \\Rightarrow (iii). Sei nun aHa^{-1} \\subset H, also aH \\subset Ha. Es gilt aber auch a^{-1}Ha \\subset H, also Ha \\subset aH, also aH = Ha.",
+      "assumes": [
+        "Normalteiler",
+        "Untergruppe"
+      ],
+      "proved": true,
+      "cluster": "faktorgruppen",
+      "family": "Gruppen",
+      "summary": "H normal ⟺ aHa⁻¹ = H ⟺ aHa⁻¹ ⊆ H für alle a",
+      "equiv_intro": "Die folgenden Aussagen sind äquivalent:",
+      "equiv_items": [
+        {
+          "label": "(i)",
+          "text": "H ist Normalteiler."
+        },
+        {
+          "label": "(ii)",
+          "text": "aHa^{-1} = H \\quad \\forall a \\in G."
+        },
+        {
+          "label": "(iii)",
+          "text": "aHa^{-1} \\subset H \\quad \\forall a \\in G."
+        }
+      ]
+    },
+    {
+      "id": "Lemma 1.25",
+      "name": "",
+      "latex": "Jede Untergruppe H \\subset G vom Index 2 ist Normalteiler.",
+      "prerequisites": [
+        "H \\subset G ist eine Untergruppe vom Index 2"
+      ],
+      "statement": "H ist Normalteiler.",
+      "proof": "Zu zeigen: aH = Ha für beliebiges a \\in G. Für a \\in H gilt aH = H = Ha. Für a \\notin H folgt G = H \\dot\\cup aH und G = H \\dot\\cup Ha. Wir erhalten aH = G - H = Ha.",
+      "assumes": [
+        "Untergruppe",
+        "Nebenklassen"
+      ],
+      "proved": true,
+      "cluster": "untergruppen",
+      "family": "Gruppen",
+      "summary": "Untergruppen vom Index 2 sind Normalteiler"
+    },
+    {
+      "id": "Lemma 1.26",
+      "name": "",
+      "latex": "Ist f \\colon G \\to G' ein Gruppenhomomorphismus, so ist Kern(f) \\subset G ein Normalteiler.",
+      "prerequisites": [
+        "f \\colon G \\to G' ist ein Gruppenhomomorphismus"
+      ],
+      "statement": "Dann ist \\operatorname{Kern}(f) \\subset G ein Normalteiler.",
+      "proof": "Ist a \\in G, h \\in Kern(f) so gilt f(aha^{-1}) = f(a) \\cdot e' \\cdot f(a^{-1}) = f(aa^{-1}) = f(e) = e', also aha^{-1} \\in Kern f.",
+      "assumes": [
+        "Gruppe",
+        "Normalteiler"
+      ],
+      "proved": true,
+      "cluster": "faktorgruppen",
+      "family": "Gruppen",
+      "summary": "Kern(f) ist Normalteiler in G"
+    },
+    {
+      "id": "Satz 1.30",
+      "name": "Korrespondenzsatz",
+      "latex": "Sei H \\trianglelefteq G und \\varphi \\colon G \\to G/H die kanonische Projektion. Dann induziert die Zuordnung U \\mapsto \\varphi^{-1}(U) eine inklusionserhaltende Bijektion {Untergruppen in G/H} \\to {Untergruppen in G, die H enthalten}. U ist genau dann Normalteiler in G/H, wenn \\varphi^{-1}(U) Normalteiler in G ist.",
+      "prerequisites": [
+        "H \\trianglelefteq G",
+        "\\varphi \\colon G \\to G/H ist die kanonische Projektion"
+      ],
+      "statement": "Dann induziert die Zuordnung U \\mapsto \\varphi^{-1}(U) eine inklusionserhaltende Bijektion {Untergruppen in G/H} \\to {Untergruppen in G, die H enthalten}. U ist genau dann Normalteiler in G/H, wenn \\varphi^{-1}(U) Normalteiler in G ist.",
+      "proof": "1) \\varphi^{-1}(U) ist Untergruppe in G und \\varphi^{-1}(U) \\supset Kern(\\varphi) = H. 2) Die Zuordnung ist surjektiv. Sei W \\subset G mit W \\supset H. Setze U = \\varphi(W). Behauptung: W = \\varphi^{-1}(U). Klar ist W \\subset \\varphi^{-1}(U) = \\varphi^{-1}(\\varphi(W)). Sei nun w \\in \\varphi^{-1}(U), d.h. \\varphi(w) \\in U = \\varphi(W). Dann existiert ein w' \\in W mit \\varphi(w) = \\varphi(w'). Es folgt w(w')^{-1} \\in Kern(\\varphi) = H und wegen H \\subset W folgt w = w(w')^{-1} \\cdot w' \\in W. 3) Die Zuordnung ist injektiv. Wegen der Surjektivität von \\varphi gilt U = U' \\Leftrightarrow \\varphi^{-1}(U) = \\varphi^{-1}(U'). Letztens: Ist U \\trianglelefteq G/H, so gilt g\\varphi^{-1}(U)g^{-1} \\subset \\varphi^{-1}(\\varphi(g)U\\varphi(g)^{-1}) = \\varphi^{-1}(U), also ist \\varphi^{-1}(U) Normalteiler. Ist umgekehrt \\varphi^{-1}(U) \\trianglelefteq G und u \\in U, g \\in G/H und wählen wir u', g' \\in G mit \\varphi(u') = u, \\varphi(g') = g, so gilt gug^{-1} = \\varphi(g'u'(g')^{-1}) \\in \\varphi(\\varphi^{-1}(U)) = U.",
+      "assumes": [
+        "Normalteiler",
+        "Faktorgruppe",
+        "Untergruppe"
+      ],
+      "proved": true,
+      "cluster": "faktorgruppen",
+      "family": "Gruppen",
+      "diagram": [
+        [
+          {
+            "n": "Ū ≤ G/H"
+          },
+          {
+            "a": "iff",
+            "l": "Bijektion Ū ↦ φ⁻¹(Ū)"
+          },
+          {
+            "n": "φ⁻¹(Ū) ≤ G, H ⊆ φ⁻¹(Ū)"
+          }
+        ],
+        [
+          {
+            "n": "Ū ⊴ G/H"
+          },
+          {
+            "a": "iff"
+          },
+          {
+            "n": "φ⁻¹(Ū) ⊴ G"
+          }
+        ]
+      ],
+      "summary": "U ↦ φ⁻¹(U): Bijektion der Untergruppen, erhält Normalteiler"
+    },
+    {
+      "id": "Satz 1.31",
+      "name": "Homomorphiesatz",
+      "latex": "Sei f \\colon G \\to G' ein Gruppenhomomorphismus. Dann faktorisiert f in eindeutiger Weise in der Form G \\xrightarrow{p} G/Kern(f) \\xrightarrow{\\sim} Bild(f) \\xhookrightarrow{i} G'. Hierbei ist p die kanonische Projektion, i die kanonische Inklusion und F ist durch F(a Kern(f)) = f(a) definiert. F ist ein Isomorphismus.",
+      "prerequisites": [
+        "f \\colon G \\to G' ist ein Gruppenhomomorphismus"
+      ],
+      "statement": "Dann faktorisiert f in eindeutiger Weise in der Form G \\xrightarrow{p} G/\\operatorname{Kern}(f) \\xrightarrow{\\sim} \\operatorname{Bild}(f) \\xhookrightarrow{i} G'. Hierbei ist p die kanonische Projektion, i die kanonische Inklusion und F ist durch F(a \\operatorname{Kern}(f)) = f(a) definiert. F ist ein Isomorphismus.",
+      "proof": "",
+      "assumes": [
+        "Gruppe",
+        "Normalteiler",
+        "Faktorgruppe"
+      ],
+      "proved": false,
+      "note": "Beweis siehe Satz 8.25 der LA-Vorlesung (in den Noten nicht geführt).",
+      "cluster": "faktorgruppen",
+      "family": "Gruppen",
+      "summary": "G/Kern(f) ≅ Bild(f)"
+    },
+    {
+      "id": "Lemma 1.33",
+      "name": "",
+      "latex": "Ist eine der Untergruppen H_1, H_2 Normalteiler, so ist H_1 H_2 eine Untergruppe. Sind beide Normalteiler, so auch H_1 H_2.",
+      "prerequisites": [
+        "H_1, H_2 sind Untergruppen"
+      ],
+      "statement": "Ist eine der Untergruppen H_1, H_2 Normalteiler, so ist H_1 H_2 eine Untergruppe. Sind beide Normalteiler, so auch H_1 H_2.",
+      "proof": "Sei H_1 Normalteiler. Dann liegt für h_1, h'_1 \\in H_1, h_2, h'_2 \\in H_2: (h_1 h_2)(h'_1 h'_2) = h_1 (h_2 h'_1 h_2^{-1}) h_2 h'_2, wobei h_2 h'_1 h_2^{-1} \\in H_1, wieder in H_1 H_2. Mit h_1 h_2 liegt auch (h_1 h_2)^{-1} = h_2^{-1} h_1^{-1} = h_2^{-1} h_1^{-1} h_2^{-1} h_2, wobei h_2^{-1} h_1^{-1} h_2^{-1} \\in H_1, in H_1 H_2. Der Fall H_2 \\trianglelefteq G lüft analog. Schließlich gilt falls H_1, H_2 \\trianglelefteq G, dass gH_1 H_2 g^{-1} = (gH_1 g^{-1})(gH_2 g^{-1}) = H_1 H_2.",
+      "assumes": [
+        "Normalteiler",
+        "Untergruppe"
+      ],
+      "proved": true,
+      "cluster": "faktorgruppen",
+      "family": "Gruppen",
+      "summary": "H₁H₂ Untergruppe, wenn eine der beiden normal"
+    },
+    {
+      "id": "Lemma 1.34",
+      "name": "",
+      "latex": "Ist N \\trianglelefteq G Normalteiler und H \\subset G eine Untergruppe, so ist N Normalteiler in HN und H \\cap N Normalteiler in H.",
+      "prerequisites": [
+        "N \\trianglelefteq G ist ein Normalteiler",
+        "H \\subset G ist eine Untergruppe"
+      ],
+      "statement": "Dann ist N Normalteiler in HN und H \\cap N Normalteiler in H.",
+      "proof": "(hn)n'(hn)^{-1} \\in N wegen hn \\in G. Ist n \\in H \\cap N so gilt hnh^{-1} \\in H \\cap N.",
+      "assumes": [
+        "Normalteiler",
+        "Untergruppe"
+      ],
+      "proved": true,
+      "cluster": "faktorgruppen",
+      "family": "Gruppen",
+      "summary": "N ⊴ HN und H∩N ⊴ H"
+    },
+    {
+      "id": "Satz 1.35",
+      "name": "1. Isomorphiesatz",
+      "latex": "Sei G eine Gruppe, H \\subset G eine Untergruppe und N \\trianglelefteq G ein Normalteiler. Dann induziert die natürliche Inklusion H \\hookrightarrow HN einen Isomorphismus H/H \\cap N \\xrightarrow{\\sim} HN/N.",
+      "prerequisites": [
+        "Sei G eine Gruppe",
+        "H \\subset G eine Untergruppe",
+        "N \\trianglelefteq G ein Normalteiler"
+      ],
+      "statement": "Dann induziert die natürliche Inklusion H \\hookrightarrow HN einen Isomorphismus H/H \\cap N \\xrightarrow{\\sim} HN/N.",
+      "proof": "Wir betrachten die Komposition f \\colon H \\to HN \\to HN/N. Wegen hnN = hN ist f surjektiv. Außerdem gilt f(h) = e \\Leftrightarrow hN = eN \\Leftrightarrow h \\in N, also Kern(f) = H \\cap N. Der Homomorphiesatz impliziert einen natürlichen Isomorphismus H/Kern(f) \\xrightarrow{\\sim} Bild(f), also genau H/H \\cap N \\xrightarrow{\\sim} HN/N.",
+      "assumes": [
+        "Untergruppe",
+        "Normalteiler",
+        "Faktorgruppe"
+      ],
+      "proved": true,
+      "cluster": "faktorgruppen",
+      "family": "Gruppen",
+      "summary": "H/(H∩N) ≅ HN/N"
+    },
+    {
+      "id": "Satz 1.36",
+      "name": "2. Isomorphiesatz",
+      "latex": "Sei G eine Gruppe und N, H \\trianglelefteq G mit N \\subset H. Dann gibt es einen natürlichen Isomorphismus (G/N)/(H/N) \\xrightarrow{\\sim} G/H.",
+      "prerequisites": [
+        "Sei G eine Gruppe",
+        "N, H \\trianglelefteq G",
+        "N \\subset H"
+      ],
+      "statement": "Dann gibt es einen natürlichen Isomorphismus (G/N)/(H/N) \\xrightarrow{\\sim} G/H.",
+      "proof": "Zunächst induziert die Inklusion H \\hookrightarrow G eine Injektion H/N \\hookrightarrow G/N, also ist H/N Untergruppe von G/N. Dies ist genau die Menge der Nebenklassen hN mit h \\in H. Nun betrachten wir die kanonische Projektion p \\colon G \\to G/H. Es gilt N \\subset Kern(p) = H. Daher erhalten wir einen induzierten surjektiven Homomorphismus \\pi \\colon G/N \\to G/H mit Kern(\\pi) = H/N. Der Homomorphiesatz impliziert das Resultat.",
+      "assumes": [
+        "Normalteiler",
+        "Faktorgruppe"
+      ],
+      "proved": true,
+      "cluster": "faktorgruppen",
+      "family": "Gruppen",
+      "summary": "(G/N)/(H/N) ≅ G/H"
+    },
+    {
+      "id": "Satz 1.37",
+      "name": "Untergruppen von Z",
+      "latex": "Die Untergruppen von \\mathbb{Z} sind genau die folgenden: \\{0\\}, n\\mathbb{Z}, n \\in \\mathbb{N}. Für n \\in \\mathbb{N} ist n\\mathbb{Z} isomorph zu \\mathbb{Z}.",
+      "prerequisites": [],
+      "statement": "Die Untergruppen von \\mathbb{Z} sind genau die folgenden: \\{0\\}, n\\mathbb{Z}, n \\in \\mathbb{N}. Für n \\in \\mathbb{N} ist n\\mathbb{Z} isomorph zu \\mathbb{Z}.",
+      "proof": "Sei H \\subset \\mathbb{Z} eine Untergruppe H \\neq 0. Sei n = min{a \\in \\mathbb{N}, a \\in H}. Da mit a auch -a in H liegt, ist die obige Menge nichtleer und n eine wohldefinierte natürliche Zahl. Wegen n \\in H folgt n + ... + n (m-mal) \\in H, also nm \\in H für alle m \\in \\mathbb{N}. Das gleiche gilt für -nm, also: na \\in H für \\forall a \\in \\mathbb{Z} \\Rightarrow n\\mathbb{Z} = H. Angenommen es gäbe ein a \\in H, a \\notin n\\mathbb{Z}. Dann existierte ein b \\in \\mathbb{Z} mit 0 < a - nb < n. Wegen a \\in H und nb \\in H folgt a - nb \\in H im Widerspruch zur Definition von n. Daher gilt n\\mathbb{Z} \\subset H. Für n \\in \\mathbb{N} betrachten wir den injektiven Gruppenhomomorphismus \\varphi \\colon \\mathbb{Z} \\to \\mathbb{Z}, a \\mapsto na. Es gilt: Kern(\\varphi) = 0, Bild(\\varphi) = n\\mathbb{Z}. Nach dem Homomorphiesatz induziert \\varphi einen Isomorphismus \\mathbb{Z} \\xrightarrow{\\sim} n\\mathbb{Z}.",
+      "assumes": [
+        "zyklische Gruppe",
+        "Untergruppe"
+      ],
+      "proved": true,
+      "cluster": "zyklisch",
+      "family": "Gruppen",
+      "summary": "Untergruppen von ℤ genau {0} und nℤ; nℤ ≅ ℤ"
+    },
+    {
+      "id": "Lemma 1.39",
+      "name": "",
+      "latex": "\\langle X \\rangle ist die Teilmenge aller Elemente von G der Form x_1^{\\varepsilon_1} \\ldots x_n^{\\varepsilon_n} mit n \\in \\mathbb{N}_0, \\; \\varepsilon_i \\in \\{\\pm 1\\} und x_1, \\ldots, x_n \\in X.",
+      "prerequisites": [],
+      "statement": "\\langle X \\rangle ist die Teilmenge aller Elemente von G der Form x_1^{\\varepsilon_1} \\ldots x_n^{\\varepsilon_n} mit n \\in \\mathbb{N}_0, \\; \\varepsilon_i \\in \\{\\pm 1\\} und x_1, \\ldots, x_n \\in X.",
+      "proof": "Diese Teilmenge ist offenbar eine Untergruppe und jede Untergruppe H ⊂ G mit X ⊂ H enthält alle diese Elemente.",
+      "assumes": [
+        "Gruppe"
+      ],
+      "proved": true,
+      "cluster": "untergruppen",
+      "family": "Gruppen",
+      "summary": "⟨X⟩ = Menge aller Produkte x₁^ε₁…xₙ^εₙ mit εᵢ = ±1"
+    },
+    {
+      "id": "Lemma 1.41",
+      "name": "",
+      "latex": "Sei x \\in G. Dann ist \\langle x \\rangle das Bild des Gruppenhomomorphismus \\mathbb{Z} \\to G, \\; n \\mapsto x^n.",
+      "prerequisites": [
+        "x \\in G"
+      ],
+      "statement": "Dann ist \\langle x \\rangle das Bild des Gruppenhomomorphismus \\mathbb{Z} \\to G, \\; n \\mapsto x^n.",
+      "proof": "Das folgt aus Lemma 1.39 mit X = {x}.",
+      "assumes": [
+        "Gruppe"
+      ],
+      "proved": true,
+      "cluster": "zyklisch",
+      "family": "Gruppen",
+      "summary": "⟨x⟩ = Bild von ℤ → G, n ↦ xⁿ"
+    },
+    {
+      "id": "Korollar 1.43",
+      "name": "Klassifikation zyklischer Gruppen",
+      "latex": "Sei G eine zyklische Gruppe. Dann gilt G \\cong \\begin{cases} \\mathbb{Z}, & \\text{falls } \\operatorname{ord} G = \\infty, \\\\ \\mathbb{Z}/n\\mathbb{Z}, & \\text{falls } \\operatorname{ord} G = n \\in \\mathbb{N}. \\end{cases}",
+      "prerequisites": [
+        "Sei G eine zyklische Gruppe"
+      ],
+      "statement": "Dann gilt G \\cong \\begin{cases} \\mathbb{Z}, & \\text{falls } \\operatorname{ord} G = \\infty, \\\\ \\mathbb{Z}/n\\mathbb{Z}, & \\text{falls } \\operatorname{ord} G = n \\in \\mathbb{N}. \\end{cases}",
+      "proof": "Sei φ ∶ Z → G ein surjektiver Gruppenhomomorphismus. Nach Satz 1.37 gilt Kern(φ) = {0, oder nZ mit n ∈ N}. Der Homomorphiesatz liefert nun das Ergebnis.",
+      "assumes": [
+        "zyklische Gruppe"
+      ],
+      "proved": true,
+      "cluster": "zyklisch",
+      "family": "Gruppen",
+      "summary": "Zyklische G: G ≅ ℤ (unendlich) oder G ≅ ℤ/nℤ (Ordnung n)"
+    },
+    {
+      "id": "Satz 1.44",
+      "name": "",
+      "latex": "Ist G eine zyklische Gruppe, so ist jede Untergruppe und jede Faktorgruppe von G wieder zyklisch.",
+      "prerequisites": [
+        "G ist eine zyklische Gruppe"
+      ],
+      "statement": "Dann ist jede Untergruppe und jede Faktorgruppe von G wieder zyklisch.",
+      "proof": "Faktorgruppe: Sei φ ∶ Z → G surjektiv. Dann ist für jeden Normalteiler N ⊲ G auch Z → G → G/N surjektiv, also G/N ist zyklisch. Untergruppe: Sei H ⊂ G eine Untergruppe und φ ∶ Z → G surjektiv. Dann ist φ⁻¹(H) ⊂ Z eine Untergruppe, die sich surjektiv auf H abbildet. Nach dem ersten Teil des Beweises genügt es zu zeigen, dass φ⁻¹(H) zyklisch ist. Nun ist nach Satz 1.37 φ⁻¹(H) = {0 oder nZ, n ∈ N}. Die triviale Gruppe ist zyklisch und nZ ist nach Satz 1.37 isomorph zu Z, also zyklisch.",
+      "assumes": [
+        "zyklische Gruppe"
+      ],
+      "proved": true,
+      "cluster": "zyklisch",
+      "family": "Gruppen",
+      "summary": "Unter- und Faktorgruppen zyklischer Gruppen sind zyklisch"
+    },
+    {
+      "id": "Lemma 1.46",
+      "name": "",
+      "latex": "\\operatorname{ord}(a) = \\operatorname{ord}(\\langle a \\rangle).",
+      "prerequisites": [],
+      "statement": "\\operatorname{ord}(a) = \\operatorname{ord}(\\langle a \\rangle).",
+      "proof": "Es gilt ⟨a⟩ = {…, a⁻², a⁻¹, e, a, a², …} und falls ord(a) = ∞ gilt, so sind alle diese Elemente verschieden. Würde nämlich a^α = a^β mit β > α ∈ Z gelten, so folgt a^(β−α) = e und β − α ∈ N im Widerspruch zu ord(a) = ∞. Nun sei ord(a) = n ∈ N. Dann sind (benutze das gleiche Argument) die Elemente {a, a², …, aⁿ = e} paarweise verschieden und diese bilden die Gruppe ⟨a⟩.",
+      "assumes": [
+        "Gruppe"
+      ],
+      "proved": true,
+      "cluster": "zyklisch",
+      "family": "Gruppen",
+      "summary": "ord(a) = ord(⟨a⟩)"
+    },
+    {
+      "id": "Korollar 1.47",
+      "name": "",
+      "latex": "Für a \\in G gilt \\operatorname{ord}(a) \\mid \\operatorname{ord}(G).",
+      "prerequisites": [
+        "a \\in G"
+      ],
+      "statement": "\\operatorname{ord}(a) \\mid \\operatorname{ord}(G).",
+      "proof": "Es gilt nach dem Satz von Lagrange: ord(G) = (G ∶ ⟨a⟩) ⋅ ord(a).",
+      "assumes": [
+        "endliche Gruppe"
+      ],
+      "proved": true,
+      "cluster": "zyklisch",
+      "family": "Gruppen",
+      "summary": "ord(a) teilt ord(G)"
+    },
+    {
+      "id": "Satz 1.48",
+      "name": "Kleiner Fermatscher Satz",
+      "latex": "Ist G eine endliche Gruppe, so gilt a^{\\operatorname{ord}(G)} = e für alle a \\in G.",
+      "prerequisites": [
+        "G ist eine endliche Gruppe"
+      ],
+      "statement": "Dann gilt a^{\\operatorname{ord}(G)} = e für alle a \\in G.",
+      "proof": "ord(a) ∣ ord(G) und a^ord(a) = e.",
+      "assumes": [
+        "endliche Gruppe"
+      ],
+      "proved": true,
+      "cluster": "endliche-gruppe",
+      "family": "Gruppen",
+      "summary": "a^ord(G) = e für alle a ∈ G"
+    },
+    {
+      "id": "Satz 1.49",
+      "name": "Gruppen von Primzahlordnung sind zyklisch",
+      "latex": "Sei G eine endliche Gruppe von Primzahlordnung, d.h. \\operatorname{ord}(G) = p, p Primzahl. Dann ist G zyklisch und G \\cong \\mathbb{Z}/p\\mathbb{Z}.",
+      "prerequisites": [
+        "Sei G eine endliche Gruppe von Primzahlordnung",
+        "\\operatorname{ord}(G) = p, wobei p eine Primzahl ist"
+      ],
+      "statement": "Dann ist G zyklisch und G \\cong \\mathbb{Z}/p\\mathbb{Z}.",
+      "proof": "Sei a ∈ G, a ≠ e. Dann gilt ord(a) > 1 und ord(a) ∣ ord(G) = p. Also ord(a) = p und daher G = ⟨a⟩.",
+      "assumes": [
+        "endliche Gruppe"
+      ],
+      "proved": true,
+      "cluster": "zyklisch",
+      "family": "Gruppen",
+      "summary": "G von Ordnung p prim ⟹ G ≅ ℤ/pℤ"
+    },
+    {
+      "id": "Satz 2.5",
+      "name": "Korrespondenzsatz für Ideale",
+      "latex": "Die Zuordnung \\mathfrak{b} \\mapsto \\varphi^{-1}(\\mathfrak{b}) definiert eine inklusionserhaltende Bijektion \\{ \\text{Ideale in } R/\\mathfrak{a} \\} \\to \\{ \\text{Ideale in } R \\text{ die } \\mathfrak{a} \\text{ enthalten} \\}.",
+      "proof": "Analog wie Satz 1.30.",
+      "assumes": [
+        "Ring"
+      ],
+      "proved": true,
+      "cluster": "ringe-ideale",
+      "family": "Ringe",
+      "summary": "Ideale in R/a ⟷ Ideale in R, die a enthalten",
+      "prerequisites": [],
+      "statement": "Die Zuordnung \\mathfrak{b} \\mapsto \\varphi^{-1}(\\mathfrak{b}) definiert eine inklusionserhaltende Bijektion \\{ \\text{Ideale in } R/\\mathfrak{a} \\} \\to \\{ \\text{Ideale in } R \\text{ die } \\mathfrak{a} \\text{ enthalten} \\}."
+    },
+    {
+      "id": "Satz 2.9",
+      "name": "Charakterisierung von Körpern",
+      "latex": "Sei R ein Ring \\neq 0. Dann sind äquivalent: (i) R ist Körper. \\quad (ii) (0) und (1) sind die einzigen Ideale in R. \\quad (iii) jeder Homomorphismus f \\colon R \\to S in einen Ring S \\neq 0 ist injektiv.",
+      "proof": "(i) ⇒ (ii). Sei a ⊂ R ein Ideal ≠ 0. Dann existiert ein 0 ≠ x ∈ a. Daher gilt 1 = x⁻¹x ∈ a, folglich R = (1) ⊆ a ⊆ R. (ii) ⇒ (iii). Sei f ∶ R → S ein Ringhomomorphismus mit S ≠ 0. Wegen 0 ≠ 1 in S ist Kern(f) ⊂ R ein Ideal ≠ R ⇒ Kern(f) = 0. (iii) ⇒ (i). Sei x ∈ R keine Einheit. Dann ist (x) ≠ R, also S = R/(x) nicht der Nullring. Es gilt x ∈ Kern(ϕ ∶ R → R/(x)), also x = 0. Daher ist R Körper.",
+      "assumes": [
+        "Ring"
+      ],
+      "proved": true,
+      "cluster": "ringe-ideale",
+      "family": "Ringe",
+      "diagram": [
+        [
+          {
+            "n": "R ist Körper"
+          },
+          {
+            "a": "iff"
+          },
+          {
+            "n": "einzige Ideale: (0), (1)"
+          },
+          {
+            "a": "iff"
+          },
+          {
+            "n": "jeder Hom. R → S ≠ 0 ist injektiv"
+          }
+        ]
+      ],
+      "summary": "R Körper ⟺ (0),(1) einzige Ideale ⟺ Hom nach S≠0 injektiv",
+      "prerequisites": [
+        "R ist ein Ring \\neq 0"
+      ],
+      "statement": "Dann sind äquivalent: (i) R ist Körper. \\quad (ii) (0) und (1) sind die einzigen Ideale in R. \\quad (iii) jeder Homomorphismus f \\colon R \\to S in einen Ring S \\neq 0 ist injektiv.",
+      "equiv_intro": "Dann sind äquivalent:",
+      "equiv_items": [
+        {
+          "label": "(i)",
+          "text": "R ist Körper."
+        },
+        {
+          "label": "(ii)",
+          "text": "(0) und (1) sind die einzigen Ideale in R."
+        },
+        {
+          "label": "(iii)",
+          "text": "Jeder Homomorphismus f \\colon R \\to S in einen Ring S \\neq 0 ist injektiv."
+        }
+      ]
+    },
+    {
+      "id": "Satz 2.11",
+      "name": "Primideale und Maximalideale in Faktorringen",
+      "latex": "(i) \\mathfrak{p} ist Primideal \\iff R/\\mathfrak{p} ist nullteilerfrei. \\quad (ii) \\mathfrak{m} ist Maximalideal \\iff R/\\mathfrak{m} ist Körper. Insbesondere sind Maximalideale prim.",
+      "proof": "(i) xy ∈ p ⇔ xy = 0 in R/p. (ii) Nach Satz 2.5 entsprechen die Ideale a mit m ⫋ a ⫋ R den Idealen ≠ 0, (1) in R/m. Nach Satz 2.9 ist R/m genau dann ein Körper, wenn es solche Ideale nicht gibt. Ist f ∶ R → S ein Ringhomomorphismus und p ⊂ S ein Primideal, so ist f⁻¹(p) ⊂ R auch ein Primideal, denn R/f⁻¹(p) bildet sich isomorph auf einen Teilring von S/p ab, und ist damit auch nullteilerfrei. f⁻¹(Maximalideal) ist zwar immer Primideal, aber nicht notwendig Maximalideal.",
+      "assumes": [
+        "Ring"
+      ],
+      "proved": true,
+      "cluster": "ringe-ideale",
+      "family": "Ringe",
+      "diagram": [
+        [
+          {
+            "n": "𝔭 Primideal"
+          },
+          {
+            "a": "iff"
+          },
+          {
+            "n": "R/𝔭 nullteilerfrei"
+          }
+        ],
+        [
+          {
+            "n": "𝔪 Maximalideal"
+          },
+          {
+            "a": "iff"
+          },
+          {
+            "n": "R/𝔪 Körper"
+          }
+        ],
+        [
+          {
+            "n": "𝔪 maximal"
+          },
+          {
+            "a": "imp",
+            "l": "insbesondere"
+          },
+          {
+            "n": "𝔪 prim"
+          }
+        ]
+      ],
+      "summary": "p prim ⟺ R/p nullteilerfrei; m maximal ⟺ R/m Körper",
+      "prerequisites": [],
+      "statement": "(i) \\mathfrak{p} ist Primideal \\iff R/\\mathfrak{p} ist nullteilerfrei. \\quad (ii) \\mathfrak{m} ist Maximalideal \\iff R/\\mathfrak{m} ist Körper. Insbesondere sind Maximalideale prim.",
+      "equiv_intro": "",
+      "equiv_items": [
+        {
+          "label": "(i)",
+          "text": "\\mathfrak{p} ist Primideal \\iff R/\\mathfrak{p} ist nullteilerfrei."
+        },
+        {
+          "label": "(ii)",
+          "text": "\\mathfrak{m} ist Maximalideal \\iff R/\\mathfrak{m} ist Körper."
+        }
+      ],
+      "equiv_after": "Insbesondere sind Maximalideale prim."
+    },
+    {
+      "id": "Satz 2.14",
+      "name": "Existenz von Maximalidealen",
+      "latex": "Jeder Ring R \\neq 0 besitzt ein Maximalideal.",
+      "proof": "Sei Σ die Menge der Ideale ≠ (1) in R. Wegen R ≠ 0 ist Σ ≠ ∅. Wir ordnen Σ durch Inklusion, d.h. a ≤ b ⇔ a ⊂ b. Sei nun (a_α) eine Kette in Σ. Für α, β haben wir a_α ⊂ a_β oder a_β ⊂ a_α. Setze a = ⋃_α a_α. Dann ist a ein Ideal: r ∈ R, a ∈ a ⇒ ra ∈ a, weil a ∈ a_α für ein α und deshalb ra ∈ a_α; sind a ∈ a_α, b ∈ a_β, gilt a_α ⊂ a_β so folgt a + b ∈ a_β ⊂ a, ansonsten gilt a_β ⊂ a_α und a + b ∈ a_α ⊂ a. Nun ist a ∈ Σ wegen 1 ∉ a = ⋃ a_α und a ist obere Schranke für die Kette (a_α). Zornsches Lemma ⇒ Σ besitzt mindestens ein maximales Element.",
+      "assumes": [
+        "Ring"
+      ],
+      "proved": true,
+      "cluster": "ringe-ideale",
+      "family": "Ringe",
+      "summary": "Jeder Ring R≠0 besitzt ein Maximalideal",
+      "prerequisites": [
+        "R ist ein Ring \\neq 0"
+      ],
+      "statement": "Jeder Ring R \\neq 0 besitzt ein Maximalideal."
+    },
+    {
+      "id": "Korollar 2.15",
+      "name": "",
+      "latex": "(i) Jedes Ideal \\mathfrak{a} \\subsetneq R ist in einem Maximalideal enthalten. \\quad (ii) Jede Nichteinheit ist in einem Maximalideal enthalten.",
+      "proof": "(i) a ⫋ R ⇒ R/a ≠ 0. Nach Satz 2.14 erhalten wir ein Maximalideal in R/a, dessen Urbild in R nach Satz 2.5 ein Maximalideal ist, das a umfasst. (ii) x Nichteinheit ⇒ (x) ⫋ R.",
+      "assumes": [
+        "Ring"
+      ],
+      "proved": true,
+      "cluster": "ringe-ideale",
+      "family": "Ringe",
+      "summary": "Jedes echte Ideal, jede Nichteinheit liegt in Maximalideal",
+      "prerequisites": [],
+      "statement": "(i) Jedes Ideal \\mathfrak{a} \\subsetneq R ist in einem Maximalideal enthalten. \\quad (ii) Jede Nichteinheit ist in einem Maximalideal enthalten.",
+      "statement_list": {
+        "items": [
+          {
+            "label": "(i)",
+            "text": "Jedes Ideal \\mathfrak{a} \\subsetneq R ist in einem Maximalideal enthalten."
+          },
+          {
+            "label": "(ii)",
+            "text": "Jede Nichteinheit ist in einem Maximalideal enthalten."
+          }
+        ]
+      }
+    },
+    {
+      "id": "Lemma 2.17",
+      "name": "Charakterisierung assoziierter Elemente",
+      "latex": "Für a, b \\in R sind äquivalent: (i) a \\widehat{=} b. \\quad (ii) a = be mit e \\in R^{\\times}. \\quad (iii) (a) = (b).",
+      "proof": "(i) ⇒ (ii) a = b ⋅ e, b = a ⋅ c, also b = b(ec). Ist b ≠ 0 folgt ec = 1, also e Einheit. Ist b = 0, so auch a = be = 0. Nun gilt 0 = 0 ⋅ 1. (ii) ⇒ (iii) a = be mit e ∈ R ⇒ (a) ⊂ (b). Ist e ∈ R^× so existiert e⁻¹ ∈ R und b = ae⁻¹. Also gilt (b) ⊂ (a). (iii) ⇒ (i) b ∈ (a) ⇒ a ∣ b; a ∈ (b) ⇒ b ∣ a.",
+      "assumes": [
+        "nullteilerfrei",
+        "Ring"
+      ],
+      "proved": true,
+      "cluster": "irreduzibel",
+      "family": "Ringe",
+      "diagram": [
+        [
+          {
+            "n": "a ≑ b (assoziiert)"
+          },
+          {
+            "a": "iff"
+          },
+          {
+            "n": "a = be, e Einheit"
+          },
+          {
+            "a": "iff"
+          },
+          {
+            "n": "(a) = (b)"
+          }
+        ]
+      ],
+      "summary": "a ≅ b ⟺ a = be mit Einheit e ⟺ (a) = (b)",
+      "prerequisites": [
+        "a, b \\in R"
+      ],
+      "statement": "sind äquivalent: (i) a \\widehat{=} b. \\quad (ii) a = be mit e \\in R^{\\times}. \\quad (iii) (a) = (b).",
+      "equiv_intro": "Diese drei Bedingungen sind äquivalent:",
+      "equiv_items": [
+        {
+          "label": "(i)",
+          "text": "a \\widehat{=} b."
+        },
+        {
+          "label": "(ii)",
+          "text": "a = be \\text{ mit } e \\in R^{\\times}."
+        },
+        {
+          "label": "(iii)",
+          "text": "(a) = (b)."
+        }
+      ]
+    },
+    {
+      "id": "Lemma 2.18",
+      "name": "Primelemente und irreduzible Elemente",
+      "latex": "Primelemente sind irreduzibel. In einem Hauptidealring ist jedes irreduzible Element prim.",
+      "proof": "Sei π prim und ab = π. Dann gilt ab = 0 im nullteilerfreien Faktorring R/(π). Also a = 0 oder b = 0. Sei o.E. a = 0, also a = a′π, a′ ∈ R. Dann gilt π = ab = πa′b. Kürzen liefert 1 = a′b, also b ∈ R^×. Sei nun R ein Hauptidealring, π ∈ R irreduzibel und es gelte π ∣ ab. Z.z.: π ∣ a oder π ∣ b. Wir betrachten das Ideal (a) + (π) = (c), wobei letzteres ein Hauptideal ist. Es gilt π ∈ (c) ⇒ π = ce für ein e ∈ R. Da π irreduzibel ist, muss einer der beiden folgenden Fälle auftreten: 1. Fall: e Einheit ⇒ (c) = (π), also a ∈ (c) = (π) ⇒ π ∣ a. 2. Fall: c Einheit ⇒ 1 ∈ (c), also existieren x, y ∈ R mit ax + πy = 1. Daraus folgt b = b ⋅ 1 = abx + bπy ∈ (π), also π ∣ b.",
+      "assumes": [
+        "Hauptidealring",
+        "nullteilerfrei"
+      ],
+      "proved": true,
+      "cluster": "irreduzibel",
+      "family": "Ringe",
+      "diagram": [
+        [
+          {
+            "n": "Primelement"
+          },
+          {
+            "a": "imp"
+          },
+          {
+            "n": "irreduzibel"
+          }
+        ],
+        [
+          {
+            "n": "irreduzibel"
+          },
+          {
+            "a": "imp",
+            "l": "in HIR"
+          },
+          {
+            "n": "Primelement"
+          }
+        ]
+      ],
+      "summary": "Primelemente irreduzibel; in HIR auch umgekehrt",
+      "prerequisites": [],
+      "statement": "Primelemente sind irreduzibel. In einem Hauptidealring ist jedes irreduzible Element prim."
+    },
+    {
+      "id": "Lemma 2.19",
+      "name": "Eindeutigkeit der Primfaktorzerlegung",
+      "latex": "Ein Element a \\in R habe Zerlegungen a = p_1 \\cdots p_r = q_1 \\cdots q_s in Primelemente p_i und irreduzible Elemente q_j. Dann gilt r = s und nach Umnummerierung ist p_i \\widehat{=} q_i, \\; i = 1, \\ldots, r.",
+      "proof": "Da p₁ prim ist, folgt aus p₁ ∣ a = q₁ … q_s, dass p₁ ∣ q_j für ein j (insbesondere gilt s ≥ 1). Nach Umnummerierung sei dies q₁. Also gilt q₁ = ε₁p₁. Da q₁ irreduzibel ist, muss ε₁ Einheit sein. Durch Kürzen erhalten wir p₂ … p_r = ε₁q₂ … q_s. Induktiv erhalten wir das Ergebnis. (Letzter Schritt: 1 = ε₁ ⋯ ε_r ⋅ q_{r+1} ⋯ q_s, woraus s = r folgt, da ansonsten q_{r+1} … q_s Einheiten wären).",
+      "assumes": [
+        "nullteilerfrei",
+        "Ring"
+      ],
+      "proved": true,
+      "cluster": "irreduzibel",
+      "family": "Ringe",
+      "summary": "Primzerlegung eindeutig bis auf Reihenfolge/Assoziiertheit",
+      "prerequisites": [
+        "a, b \\in R haben Zerlegungen a = p_1 \\cdots p_r = q_1 \\cdots q_s in Primelemente p_i und irreduzible Elemente q_j"
+      ],
+      "statement": "Dann gilt r = s und nach Umnummerierung ist p_i \\widehat{=} q_i, \\; i = 1, \\ldots, r."
+    },
+    {
+      "id": "Satz 2.20",
+      "name": "Äquivalente Charakterisierungen faktorieller Ringe",
+      "latex": "Sei R ein nullteilerfreier Ring. Dann sind äquivalent: (i) Jedes a \\in R \\setminus R^{\\times}, a \\neq 0, lässt sich eindeutig (bis auf Reihenfolge und Assoziiertheit) als Produkt irreduzibler Elemente schreiben. \\quad (ii) Jedes a \\in R \\setminus R^{\\times}, a \\neq 0, lässt sich als Produkt von Primelementen schreiben.",
+      "proof": "Es sei 2.20(i) erfüllt. Wir zeigen, dass jedes irreduzible Element schon prim ist. Sei π irreduzibel und a, b ∈ R mit π ∣ ab. Z.z. π ∣ a oder π ∣ b. Wir können annehmen, dass a, b ∈ R ∖ (R^× ∪ {0}). Seien a = a₁ ⋯ a_r, b = b₁ ⋯ b_s Zerlegungen in irreduzible Elemente. Wegen π ∣ ab taucht π als einer der Faktoren in einer Zerlegung in irreduzible Elemente von ab = a₁ ⋯ a_r ⋅ b₁ ⋯ b_s auf. Die Eindeutigkeitsaussage von Satz 2.20(i) impliziert π = âᵢ für ein i oder π = b̂ⱼ für ein j (bis auf Assoziiertheit). Also π ∣ a oder π ∣ b. Dies zeigt (i) ⇒ (ii) und Korollar 2.22. Die Implikation (ii) ⇒ (i) folgt direkt aus Lemma 2.19.",
+      "assumes": [
+        "nullteilerfrei",
+        "Ring"
+      ],
+      "proved": true,
+      "cluster": "irreduzibel",
+      "family": "Ringe",
+      "diagram": [
+        [
+          {
+            "n": "eindeutige Zerlegung in Irreduzible"
+          },
+          {
+            "a": "iff"
+          },
+          {
+            "n": "Zerlegung in Primelemente"
+          }
+        ]
+      ],
+      "summary": "faktoriell ⟺ jedes Element Produkt von Primelementen",
+      "prerequisites": [
+        "R ist ein nullteilerfreier Ring"
+      ],
+      "statement": "Dann sind äquivalent: (i) Jedes a \\in R \\setminus R^{\\times}, a \\neq 0, lässt sich eindeutig (bis auf Reihenfolge und Assoziiertheit) als Produkt irreduzibler Elemente schreiben. \\quad (ii) Jedes a \\in R \\setminus R^{\\times}, a \\neq 0, lässt sich als Produkt von Primelementen schreiben.",
+      "equiv_intro": "Dann sind äquivalent:",
+      "equiv_items": [
+        {
+          "label": "(i)",
+          "text": "Jedes a \\in R \\setminus R^{\\times},\\ a \\neq 0, lässt sich eindeutig (bis auf Reihenfolge und Assoziiertheit) als Produkt irreduzibler Elemente schreiben."
+        },
+        {
+          "label": "(ii)",
+          "text": "Jedes a \\in R \\setminus R^{\\times},\\ a \\neq 0, lässt sich als Produkt von Primelementen schreiben."
+        }
+      ]
+    },
+    {
+      "id": "Korollar 2.22",
+      "name": "",
+      "latex": "In einem faktoriellen Ring ist jedes irreduzible Element Primelement.",
+      "proof": "Dies ist im Beweis von Satz 2.20 enthalten: Es sei 2.20(i) erfüllt. Wir zeigen, dass jedes irreduzible Element schon prim ist. Sei π irreduzibel und a, b ∈ R mit π ∣ ab. Z.z. π ∣ a oder π ∣ b. Wir können annehmen, dass a, b ∈ R ∖ (R^× ∪ {0}). Seien a = a₁ ⋯ a_r, b = b₁ ⋯ b_s Zerlegungen in irreduzible Elemente. Wegen π ∣ ab taucht π als einer der Faktoren in einer Zerlegung in irreduzible Elemente von ab = a₁ ⋯ a_r ⋅ b₁ ⋯ b_s auf. Die Eindeutigkeitsaussage von Satz 2.20(i) impliziert π = âᵢ für ein i oder π = b̂ⱼ für ein j (bis auf Assoziiertheit). Also π ∣ a oder π ∣ b. Dies zeigt (i) ⇒ (ii) und Korollar 2.22.",
+      "assumes": [
+        "faktoriell"
+      ],
+      "proved": true,
+      "cluster": "irreduzibel",
+      "family": "Ringe",
+      "summary": "In faktoriellen Ringen: irreduzibel ⟺ prim",
+      "prerequisites": [
+        "R ist ein faktorieller Ring"
+      ],
+      "statement": "Jedes irreduzible Element ist Primelement."
+    },
+    {
+      "id": "Satz 2.25",
+      "name": "Euklidische Ringe sind Hauptidealringe",
+      "latex": "Jeder euklidische Ring ist Hauptidealring.",
+      "proof": "Sei a ⊂ R ein Ideal. (0) ist Hauptideal, also sei ohne Einschränkung a ≠ (0). Dann gibt es in a ein Element a₀ ≠ 0 mit v(a₀) = min_{a∈a} v(a). Behauptung: a = (a₀). Grund: Die Inklusion (a₀) ⊂ a ist klar. Sei a ∈ a beliebig. Dann gibt es q, r ∈ R mit a = qa₀ + r. Da v(r) < v(a₀) nicht möglich ist, gilt r = 0, also a ∈ (a₀).",
+      "assumes": [
+        "euklidisch"
+      ],
+      "proved": true,
+      "cluster": "euklidisch",
+      "family": "Ringe",
+      "summary": "Euklidische Ringe sind Hauptidealringe",
+      "prerequisites": [],
+      "statement": "Jeder euklidische Ring ist Hauptidealring."
+    },
+    {
+      "id": "Satz 2.26",
+      "name": "Hauptidealringe sind faktoriell",
+      "latex": "Jeder Hauptidealring ist faktoriell.",
+      "proof": "Es genügt nach Satz 2.20, die Existenz einer Zerlegung in Primelemente zu zeigen. Nach Lemma 2.18 sind Primelemente und Irreduzible in R dasselbe. Angenommen a ∈ R ∖ (R^× ∪ {0}) hat keine Zerlegung in Irreduzible. Dann ist insbesondere a selbst nicht irreduzibel und es existieren daher a₂, a′₂ ∈ R ∖ (R^× ∪ {0}) mit a = a₂ ⋅ a′₂. Haben a₂ und a′₂ beide eine Zerlegung in Irreduzible, so auch a, also habe ohne Einschränkung a₂ keine Zerlegung in Irreduzible. Setze a₁ = a. Wegen a′₂ ∉ R^× gilt (a₁) ⫋ (a₂). Sukzessive erhalten wir eine Folge von Idealen (a₁) ⫋ (a₂) ⫋ (a₃) … Dies steht im Widerspruch zu Lemma 2.27.",
+      "assumes": [
+        "Hauptidealring"
+      ],
+      "proved": true,
+      "cluster": "hir",
+      "family": "Ringe",
+      "summary": "Hauptidealringe sind faktoriell",
+      "prerequisites": [],
+      "statement": "Jeder Hauptidealring ist faktoriell."
+    },
+    {
+      "id": "Lemma 2.27",
+      "name": "Aufsteigende Idealketten in Hauptidealringen",
+      "latex": "Sei R ein Hauptidealring. Dann wird jede aufsteigende Folge \\mathfrak{a}_1 \\subseteq \\mathfrak{a}_2 \\subseteq \\mathfrak{a}_3 \\subseteq \\ldots von Idealen stationär, d.h. es gibt ein n mit \\mathfrak{a}_m = \\mathfrak{a}_n für alle m \\geq n.",
+      "proof": "Sei a = ⋃_{i=1}^∞ a_i. Dann ist a = (a) für ein a ∈ R und es gilt a ∈ a_n für ein n ∈ N. Folglich gilt für m ≥ n: a_m ⊆ a = (a) ⊆ a_n ⊆ a_m.",
+      "assumes": [
+        "Hauptidealring"
+      ],
+      "proved": true,
+      "cluster": "hir",
+      "family": "Ringe",
+      "summary": "Aufsteigende Idealketten in HIR werden stationär",
+      "prerequisites": [
+        "R ist ein Hauptidealring"
+      ],
+      "statement": "Dann wird jede aufsteigende Folge \\mathfrak{a}_1 \\subseteq \\mathfrak{a}_2 \\subseteq \\mathfrak{a}_3 \\subseteq \\ldots von Idealen stationär, d.h. es gibt ein n mit \\mathfrak{a}_m = \\mathfrak{a}_n für alle m \\geq n."
+    },
+    {
+      "id": "Lemma 2.29",
+      "name": "ggT und kgV als Ideale",
+      "latex": "Ist R ein Hauptidealring, so gelten die folgenden Identitäten von Idealen: (\\mathfrak{a}) + (\\mathfrak{b}) = (\\operatorname{ggT}(a, b)), \\quad (\\mathfrak{a}) \\cap (\\mathfrak{b}) = (\\operatorname{kgV}(a, b)).",
+      "proof": "Sei (d) = (a) + (b). Dann gilt d ∣ a, d ∣ b, also d ∣ ggT(a, b). Andererseits existieren x, y ∈ R mit xa + yb = d ⇒ ggT(a, b) ∣ d. Folglich (ggT(a, b)) = (d). Desweiteren gilt e ∈ (a) ∩ (b) ⇔ a ∣ e und b ∣ e ⇔ kgV(a, b) ∣ e ⇔ e ∈ (kgV(a, b)).",
+      "assumes": [
+        "Hauptidealring"
+      ],
+      "proved": true,
+      "cluster": "hir",
+      "family": "Ringe",
+      "summary": "(a)+(b) = (ggT(a,b)), (a)∩(b) = (kgV(a,b))",
+      "prerequisites": [
+        "R ist ein Hauptidealring"
+      ],
+      "statement": "Dann gelten die folgenden Identitäten von Idealen: (\\mathfrak{a}) + (\\mathfrak{b}) = (\\operatorname{ggT}(a, b)), \\quad (\\mathfrak{a}) \\cap (\\mathfrak{b}) = (\\operatorname{kgV}(a, b))."
+    },
+    {
+      "id": "Satz 2.30",
+      "name": "",
+      "latex": "Ist R ein Hauptidealring, so ist jedes Primideal \\neq (0) maximal.",
+      "proof": "Für a, b ∈ R gilt (ggT(a, b)) = (a) + (b). Sei nun p = (p) ein Primideal, a ∈ R/(p) und a ∈ R ein Vertreter. Ist a ≠ 0, so gilt p ∤ a, also ggT(a, p) = 1. Wegen (a) + (p) = R finden wir x, y ∈ R mit xa + yp = 1. Es folgt x · a = 1 in R/(p), d.h. a ist invertierbar. Folglich ist R/(p) ein Körper, also (p) ein Maximalideal.",
+      "assumes": [
+        "Hauptidealring",
+        "Primideal",
+        "Maximalideal"
+      ],
+      "proved": true,
+      "cluster": "hir",
+      "family": "Ringe",
+      "diagram": [
+        [
+          {
+            "n": "𝔭 Primideal, 𝔭 ≠ 0"
+          },
+          {
+            "a": "imp",
+            "l": "in HIR"
+          },
+          {
+            "n": "𝔭 maximal"
+          }
+        ]
+      ],
+      "summary": "In HIR ist jedes Primideal ≠ (0) maximal",
+      "prerequisites": [
+        "R ist ein Hauptidealring"
+      ],
+      "statement": "Dann ist jedes Primideal \\neq (0) maximal."
+    },
+    {
+      "id": "Lemma 2.31",
+      "name": "Gradformel",
+      "latex": "Ist R nullteilerfrei, so gilt für f, g \\in R[T]: deg(f \\cdot g) = deg(f) + deg(g).",
+      "proof": "Erinnerung: per Konvention gilt deg(0) = −∞. Das Lemma ist daher richtig, falls einer der Faktoren Null ist. Seien also f ≠ 0, g ≠ 0. Dann ist f = a_r T^r + ⋯ + a_0, g = b_s T^s + ⋯ + b_0 mit a_r ≠ 0, b_s ≠ 0, r = deg f, s = deg g. Da R nullteilerfrei ist, gilt a_r b_s ≠ 0. Wegen f g = a_r b_s T^{r+s} + Terme kleineren Grades folgt deg(f g) = r + s.",
+      "assumes": [
+        "nullteilerfrei",
+        "Polynomring"
+      ],
+      "proved": true,
+      "cluster": "nullteilerfrei",
+      "family": "Ringe",
+      "summary": "deg(fg) = deg(f) + deg(g) für R nullteilerfrei",
+      "prerequisites": [
+        "R ist nullteilerfrei; f, g \\in R[T]"
+      ],
+      "statement": "Dann gilt: \\deg(f \\cdot g) = \\deg(f) + \\deg(g)."
+    },
+    {
+      "id": "Korollar 2.32",
+      "name": "",
+      "latex": "Ist R nullteilerfrei, so auch R[T].",
+      "proof": "Dies folgt aus deg(f g) = deg(f) + deg(g) und weil ein Polynom genau dann ungleich 0 ist, wenn sein Grad endlich ist.",
+      "assumes": [
+        "nullteilerfrei",
+        "Polynomring"
+      ],
+      "proved": true,
+      "cluster": "nullteilerfrei",
+      "family": "Ringe",
+      "summary": "R nullteilerfrei ⟹ auch R[T] nullteilerfrei",
+      "prerequisites": [
+        "R ist nullteilerfrei"
+      ],
+      "statement": "Dann ist auch R[T] nullteilerfrei."
+    },
+    {
+      "id": "Korollar 2.35",
+      "name": "",
+      "latex": "Es sei R ein nullteilerfreier Ring und f \\in R[T], f \\neq 0, ein Polynom. Dann hat f höchstens deg f viele Nullstellen in R.",
+      "proof": "Ist R = k ein Körper, so ist k[T] faktoriell und die Nullstellen a von f entsprechen bijektiv den Linearfaktoren T − a in der Primzerlegung von f. Daher gibt es höchstens deg f viele. Nun sei R allgemein. Ist a ∈ R eine Nullstelle, so ist a/1 eine Nullstelle von f in Q(R). In Q(R) hat f höchstens deg f viele Nullstellen und die natürliche Abbildung R → Q(R) ist injektiv.",
+      "assumes": [
+        "nullteilerfrei",
+        "Polynomring"
+      ],
+      "proved": true,
+      "cluster": "nullteilerfrei",
+      "family": "Ringe",
+      "summary": "f ≠ 0 hat höchstens deg f Nullstellen in R",
+      "prerequisites": [
+        "R ist ein nullteilerfreier Ring; f \\in R[T], f \\neq 0"
+      ],
+      "statement": "Dann hat f höchstens \\deg f viele Nullstellen in R."
+    },
+    {
+      "id": "Satz 2.37",
+      "name": "Universelleigenschaft des Quotientenkörpers",
+      "latex": "Sei R ein nullteilerfreier Ring und f \\colon R \\to K ein injektiver Ringhomomorphismus von R in einen Körper K. Dann gibt es einen eindeutig bestimmten Körperhomomorphismus \\varphi \\colon Q(R) \\hookrightarrow K, so dass das Diagramm R \\xrightarrow{f} K, R \\hookrightarrow Q(R) mit \\varphi kommutiert.",
+      "proof": "Sei a/b ∈ Q(R). Wegen b ≠ 0 gilt f(b) ≠ 0. Wir setzen φ(a/b) = f(a) f(b)^{-1} ∈ K. Zu verifizieren: die Definition von φ ist vertreterunabhängig; φ ist Ringhomomorphismus; Eindeutigkeit. (alles ganz einfach)",
+      "assumes": [
+        "nullteilerfrei",
+        "Quotientenkörper (Q(R))"
+      ],
+      "proved": true,
+      "cluster": "nullteilerfrei",
+      "family": "Ringe",
+      "summary": "f: R→K injektiv hebt sich eindeutig zu Q(R)→K fort",
+      "prerequisites": [
+        "R ist ein nullteilerfreier Ring; f \\colon R \\to K ist ein injektiver Ringhomomorphismus in einen Körper K"
+      ],
+      "statement": "Dann gibt es einen eindeutig bestimmten Körperhomomorphismus \\varphi \\colon Q(R) \\hookrightarrow K, so dass das Diagramm R \\xrightarrow{f} K, R \\hookrightarrow Q(R) mit \\varphi kommutiert."
+    },
+    {
+      "id": "Korollar 2.41",
+      "name": "",
+      "latex": "Sei R ein faktorieller Ring und h \\in R[T] ein normiertes Polynom. Gilt h = f g mit normierten Polynomen f, g \\in Q(R)[T], so gilt f, g \\in R[T].",
+      "proof": "Sei p ein beliebiges Primelement. h normiert und in R[T] ⇒ v_p(h) = 0. f, g normiert ⇒ v_p(f) ≤ 0, v_p(g) ≤ 0. Wegen 0 = v_p(h) = v_p(f) + v_p(g) folgt v_p(f) = v_p(g) = 0. Da p beliebig war, folgt f, g ∈ R[T].",
+      "assumes": [
+        "faktoriell",
+        "Polynomring"
+      ],
+      "proved": true,
+      "cluster": "faktoriell-polynome",
+      "family": "Ringe",
+      "summary": "Normierte Faktoren in Q(R)[T] liegen schon in R[T]",
+      "prerequisites": [
+        "R ist ein faktorieller Ring; h \\in R[T] ist ein normiertes Polynom; h = f g mit normierten Polynomen f, g \\in Q(R)[T]"
+      ],
+      "statement": "Dann gilt f, g \\in R[T]."
+    },
+    {
+      "id": "Lemma 2.44",
+      "name": "",
+      "latex": "Sei 0 \\neq f \\in Q(R)[T]. Dann existiert ein 0 \\neq a \\in Q(R) und ein primitives \\tilde{f} \\in R[T], so dass f = a \\tilde{f}.",
+      "proof": "Sei (p_i)_{i∈I} ein Repräsentantensystem der Primelemente bis auf Assoziiertheit. Setze a = ∏_{i∈I} p_i^{v_{p_i}(f)} und f̃ = a^{-1} · f. Es gilt v_{p_i}(a^{-1}) = −v_{p_i}(f) für alle i ∈ I und daher v_{p_i}(f̃) = 0 für alle i ∈ I.",
+      "assumes": [
+        "faktoriell",
+        "Polynomring"
+      ],
+      "proved": true,
+      "cluster": "faktoriell-polynome",
+      "family": "Ringe",
+      "summary": "f ∈ Q(R)[T] = a·f̃ mit a ≠ 0, f̃ primitiv in R[T]",
+      "prerequisites": [
+        "0 \\neq f \\in Q(R)[T]"
+      ],
+      "statement": "Dann existiert ein 0 \\neq a \\in Q(R) und ein primitives \\tilde{f} \\in R[T], so dass f = a \\tilde{f}."
+    },
+    {
+      "id": "Satz 2.45",
+      "name": "Satz von Gauß",
+      "latex": "Sei R ein faktorieller Ring. Dann ist auch R[T] faktoriell. Ein Polynom q \\in R[T] ist genau dann Primelement in R[T], wenn gilt: (i) q \\in R und q ist Primelement in R, oder (ii) q ist primitiv in R[T] und Primelement in Q(R)[T].",
+      "proof": "Sei q ein Primelement in R. Dann ist R/Rq und damit auch (R/Rq)[T] = R[T]/R[T]q nullteilerfrei, und deshalb q ein Primelement in R[T]. Sei nun q ∈ R[T] primitiv und prim als Element in Q(R)[T] und f, g ∈ R[T] mit q ∣ f g in R[T]. Dann gilt auch q ∣ f g in Q(R)[T]. O.B.d.A. gelte q ∣ f in Q(R)[T], d.h. es existiert ein h ∈ Q(R)[T] mit qh = f in Q(R)[T]. Nun gilt für jedes Primelement p ∈ R: 0 ≤ v_p(f) = v_p(q) + v_p(h) = 0 + v_p(h) (q primitiv). Also v_p(h) ≥ 0 für alle p und deshalb h ∈ R[T], d.h. q ∣ f in R[T] ⇒ q ist Primelement in R[T]. Bleibt zu zeigen: R[T] ist faktoriell und jedes Primelement ist von der Form (i) oder (ii). Nach Satz 2.20 genügt es zu zeigen: Jedes f ∈ R[T] ∖ (R[T]^× ∪ {0}) zerfällt in ein Produkt von Primelementen der Form (i) und (ii). Wir schreiben f = a f̃ mit a = ggT(Koeffizienten von f), also f̃ ∈ R[T] primitiv. a ist entweder Einheit in R oder Produkt von Primelementen vom Typ (i). Wir zeigen: f̃ ist Produkt von Primelementen vom Typ (ii). Sei f̃ = c f̃_1 ⋯ f̃_r eine Primzerlegung in Q(R)[T] und c ∈ Q(R)^×. Nach geeigneter Wahl von c können wir annehmen, dass alle f̃_i primitiv und in R[T] sind. Dann gilt nach dem Lemma von Gauß für jedes Primelement p ∈ R: v_p(f̃) = v_p(c) + v_p(f̃_1) + ⋯ + v_p(f̃_r), wobei alle v_p(f̃_i) = 0 und v_p(f̃) = 0, also v_p(c) = 0 für alle p. Also auch v_p(c^{-1}) = 0 ∀ p und deshalb c, c^{-1} ∈ R, c ∈ R^×.",
+      "assumes": [
+        "faktoriell",
+        "Polynomring",
+        "irreduzibel/Primelement"
+      ],
+      "proved": true,
+      "cluster": "faktoriell-polynome",
+      "family": "Ringe",
+      "diagram": [
+        [
+          {
+            "n": "R faktoriell"
+          },
+          {
+            "a": "imp"
+          },
+          {
+            "n": "R[T] faktoriell"
+          }
+        ],
+        [
+          {
+            "n": "q prim in R[T]"
+          },
+          {
+            "a": "iff"
+          },
+          {
+            "n": "q ∈ R prim"
+          },
+          {
+            "a": "or"
+          },
+          {
+            "n": "q primitiv und prim in Q(R)[T]"
+          }
+        ]
+      ],
+      "summary": "R faktoriell ⟹ R[T] faktoriell; Primelemente charakterisiert",
+      "prerequisites": [
+        "R ist ein faktorieller Ring"
+      ],
+      "statement": "Dann ist auch R[T] faktoriell. Ein Polynom q \\in R[T] ist genau dann Primelement in R[T], wenn gilt: (i) q \\in R und q ist Primelement in R, oder (ii) q ist primitiv in R[T] und Primelement in Q(R)[T].",
+      "statement_list": {
+        "before": "Dann ist auch R[T] faktoriell.",
+        "intro": "Ein Polynom q \\in R[T] ist genau dann Primelement in R[T], wenn gilt:",
+        "items": [
+          {
+            "label": "(i)",
+            "text": "q \\in R und q ist Primelement in R."
+          },
+          {
+            "label": "(ii)",
+            "text": "q ist primitiv in R[T] und Primelement in Q(R)[T]."
+          }
+        ]
+      }
+    },
+    {
+      "id": "Korollar 2.46",
+      "name": "",
+      "latex": "Sei R ein faktorieller Ring. Dann ist der Polynomring in n Variablen (n \\in \\mathbb{N}) R[T_1, \\ldots, T_n] faktoriell.",
+      "proof": "Es gilt R[T_1, …, T_n] = R[T_1][T_2]⋯[T_n]. Man wende den Satz von Gauß n-mal an.",
+      "assumes": [
+        "faktoriell",
+        "Polynomring"
+      ],
+      "proved": true,
+      "cluster": "faktoriell-polynome",
+      "family": "Ringe",
+      "summary": "R faktoriell ⟹ R[T₁,…,Tₙ] faktoriell",
+      "prerequisites": [
+        "R ist ein faktorieller Ring"
+      ],
+      "statement": "Dann ist der Polynomring in n Variablen (n \\in \\mathbb{N}) R[T_1, \\ldots, T_n] faktoriell."
+    },
+    {
+      "id": "Satz 2.47",
+      "name": "Eisensteinsches Irreduzibilitätskriterium",
+      "latex": "Sei R ein faktorieller Ring und f = a_n T^n + \\cdots + a_0 \\in R[T] primitiv vom Grad > 0. Sei p \\in R ein Primelement mit p \\nmid a_n,\\ p \\mid a_i für i < n,\\ p^2 \\nmid a_0. Dann ist f irreduzibel in R[T] und damit auch in Q(R)[T].",
+      "proof": "Angenommen f ist reduzibel in R[T], f = gh mit g = b_r T^r + ⋯ + b_0, h = c_s T^s + ⋯ + c_0 mit r + s = n, r > 0, s > 0. Es folgt: a_n = b_r c_s, p ∤ b_r, p ∤ c_s, a_0 = b_0 c_0, p ∣ b_0 c_0, p^2 ∤ b_0 c_0. Es gelte o.B.d.A. p ∣ b_0, p ∤ c_0. Sei nun t ≤ r − 1 maximal mit p ∣ b_i für 0 ≤ i ≤ t. Mit der Konvention b_i = 0 für i > r und c_i = 0 für i > s gilt a_{t+1} = b_0 c_{t+1} + ⋯ + b_{t+1} c_0. Es folgt p ∤ a_{t+1}, da p ∣ b_0 c_{t+1}, p ∣ b_1 c_t, …, p ∣ b_t c_1, p ∤ b_{t+1} c_0. Wegen p ∣ a_i, i < n folgt t + 1 = n, also n = t + 1 ≤ r = n − s im Widerspruch zu s > 0.",
+      "assumes": [
+        "faktoriell",
+        "irreduzibel/Primelement",
+        "Polynomring"
+      ],
+      "proved": true,
+      "cluster": "faktoriell-polynome",
+      "family": "Ringe",
+      "summary": "Eisenstein: p∤aₙ, p∣aᵢ, p²∤a₀ ⟹ f irreduzibel",
+      "prerequisites": [
+        "R ist faktoriell; f = a_n T^n + \\cdots + a_0 \\in R[T] ist primitiv vom Grad > 0; p \\in R ist ein Primelement mit p \\nmid a_n, p \\mid a_i für i < n und p^2 \\nmid a_0"
+      ],
+      "statement": "Dann ist f irreduzibel in R[T] und damit auch in Q(R)[T]."
+    },
+    {
+      "id": "Satz 2.48",
+      "name": "Reduktionskriterium",
+      "latex": "Sei R ein faktorieller Ring, p \\in R ein Primelement und f \\in R[T] ein Polynom, dessen Leitkoeffizient nicht durch p teilbar ist. Wir betrachten die Projektion \\varphi \\colon R[T] \\twoheadrightarrow R/(p)[T]. Dann gilt: Ist \\varphi(f) irreduzibel in R/(p)[T], so ist f irreduzibel in Q(R)[T]. Ist f zusätzlich primitiv, so ist f irreduzibel in R[T].",
+      "proof": "Sei zunächst f ∈ R[T] primitiv. Ist f reduzibel, so gibt es eine nichttriviale Zerlegung f = gh in R[T] und wegen der Primitivität von f gilt deg(g) > 0, deg(h) > 0. Weil p nicht den Leitkoeffizienten von f teilt, gilt das gleiche auch für g und h. Also gilt φ(f) = φ(g) · φ(h) und deg(φ(g)) > 0, deg(φ(h)) > 0. Also: f primitiv und φ(f) irreduzibel ⇒ f irreduzibel. Im allgemeinen Fall gilt f = c f̃ mit c ∈ R und f̃ ∈ R[T] primitiv. Da p nicht den Leitkoeffizienten von f teilt, teilt p nicht c und nicht den Leitkoeffizienten von f̃. Aus φ(f) = φ(c) · φ(f̃) und φ(c) ≠ 0 folgt: φ(f) irreduzibel ⇒ φ(f̃) irreduzibel. Nach dem ersten Teil des Beweises folgt f̃ irreduzibel in R[T], also f̃ irreduzibel in Q(R)[T] und somit f irreduzibel in Q(R)[T].",
+      "assumes": [
+        "faktoriell",
+        "irreduzibel/Primelement",
+        "Polynomring"
+      ],
+      "proved": true,
+      "cluster": "faktoriell-polynome",
+      "family": "Ringe",
+      "summary": "φ(f) irreduzibel in R/(p)[T] ⟹ f irreduzibel in Q(R)[T]",
+      "prerequisites": [
+        "R ist ein faktorieller Ring; p \\in R ist ein Primelement; f \\in R[T] ist ein Polynom, dessen Leitkoeffizient nicht durch p teilbar. Wir betrachten die Projektion \\varphi \\colon R[T] \\twoheadrightarrow R/(p)[T]"
+      ],
+      "statement": "Ist \\varphi(f) irreduzibel in R/(p)[T], so ist f irreduzibel in Q(R)[T]. Ist f zusätzlich primitiv, so ist f irreduzibel in R[T]."
+    },
+    {
+      "id": "Satz 2.52",
+      "name": "Universaleigenschaft des Polynomrings",
+      "latex": "Es sei \\varphi \\colon R \\to R' ein Ringhomomorphismus und \\sigma \\colon M \\to (R', \\cdot) ein Monoidhomomorphismus. Dann gibt es einen eindeutig bestimmten Ringhomomorphismus \\Phi \\colon R[M] \\to R' mit \\Phi|_R = \\varphi und \\Phi(X^m) = \\sigma(m) für alle m \\in M.",
+      "proof": "Zum Nachweis der Eindeutigkeit betrachte man ein Element ∑_{m∈M} r_m X^m ∈ R[M]. Falls Φ existiert, so gilt notwendig Φ(∑ r_m X^m) = ∑ Φ(r_m X^m) = ∑ φ(r_m) · σ(m). Umgekehrt kann man diese Gleichung zur Definition machen. Nachzuprüfen: Φ ist Ringhomomorphismus. Dies folgt, weil φ Ring- und σ Monoidhomomorphismus ist.",
+      "assumes": [
+        "Ring"
+      ],
+      "proved": true,
+      "cluster": "faktoriell-polynome",
+      "family": "Ringe",
+      "summary": "Φ: R[M]→R′ eindeutig durch φ und σ bestimmt",
+      "prerequisites": [
+        "\\varphi \\colon R \\to R' ist ein Ringhomomorphismus; \\sigma \\colon M \\to (R', \\cdot) ist ein Monoidhomomorphismus"
+      ],
+      "statement": "Dann gibt es einen eindeutig bestimmten Ringhomomorphismus \\Phi \\colon R[M] \\to R' mit \\Phi|_R = \\varphi und \\Phi(X^m) = \\sigma(m) für alle m \\in M."
+    },
+    {
+      "id": "Korollar 2.53",
+      "name": "",
+      "latex": "Gegeben sei ein Ringhomomorphismus \\varphi \\colon R \\to R' sowie n Elemente x_1, \\ldots, x_n \\in R'. Dann gibt es einen eindeutig bestimmten Ringhomomorphismus \\Phi \\colon R[X_1, \\ldots, X_n] \\to R' mit \\Phi|_R = \\varphi und \\Phi(X_i) = x_i,\\ i = 1, \\ldots, n.",
+      "proof": "Wir definieren einen Monoidhomomorphismus σ: (N_0)^n → (R′, ·) durch σ((a_1, …, a_n)) = x_1^{a_1} ⋯ x_n^{a_n}. Es gilt (mit der 1 an der i-ten Stelle) σ((0, …, 1, …, 0)) = x_i. Offenbar ist σ durch diese Bedingung eindeutig bestimmt. Die Existenz und Eindeutigkeit von Φ folgt nun aus Satz 2.52.",
+      "assumes": [
+        "Ring",
+        "Polynomring"
+      ],
+      "proved": true,
+      "cluster": "faktoriell-polynome",
+      "family": "Ringe",
+      "summary": "Hom aus R[X₁,…,Xₙ] eindeutig durch Bilder der Xᵢ",
+      "prerequisites": [
+        "\\varphi \\colon R \\to R' ist ein Ringhomomorphismus; x_1, \\ldots, x_n \\in R'"
+      ],
+      "statement": "Dann gibt es einen eindeutig bestimmten Ringhomomorphismus \\Phi \\colon R[X_1, \\ldots, X_n] \\to R' mit \\Phi|_R = \\varphi und \\Phi(X_i) = x_i,\\ i = 1, \\ldots, n."
+    },
+    {
+      "id": "Lemma 3.3",
+      "name": "",
+      "latex": "Sind K, L Körper und \\mathrm{char}(K) \\neq \\mathrm{char}(L), so gibt es keinen Körperhomomorphismus von K nach L.",
+      "proof": "Gäbe es einen solchen Homomorphismus, so wäre dieser injektiv und K wäre isomorph zu einem Teilkörper von L. Also char(K) = char(L).",
+      "assumes": [
+        "Körper"
+      ],
+      "proved": true,
+      "cluster": "charakteristik",
+      "family": "Körper",
+      "summary": "Kein Körperhomomorphismus bei verschiedener Charakteristik",
+      "prerequisites": [
+        "Sind K, L Körper und \\mathrm{char}(K) \\neq \\mathrm{char}(L),"
+      ],
+      "statement": "so gibt es keinen Körperhomomorphismus von K nach L."
+    },
+    {
+      "id": "Lemma 3.6",
+      "name": "",
+      "latex": "Sei K ein Körper und P \\subset K sein Primkörper. Dann gilt: \\mathrm{char}(K) = 0 \\iff P \\cong \\mathbb{Q} \\quad und \\quad \\mathrm{char}(K) = p > 0 \\iff P \\cong \\mathbb{F}_p.",
+      "proof": "Die ⇐ Implikationen sind trivial. Wegen 1 ∈ P, faktorisiert φ ∶ Z → K über P. 1. Fall: char(K) = 0 ∶ Z ≅ Bild(φ) ⊂ P, folglich ist Q(Bild(φ)) ≅ Q ein Teilkörper von P und deshalb = P. 2. Fall: char(K) = p > 0: dann gilt Fp ≅ Bild(φ) ⊂ P. Dies ist ein Teilkörper, also P = Bild(φ).",
+      "assumes": [
+        "Körper"
+      ],
+      "proved": true,
+      "cluster": "charakteristik",
+      "family": "Körper",
+      "summary": "char(K)=0 ⟺ P≅ℚ und char(K)=p>0 ⟺ P≅𝔽ₚ",
+      "prerequisites": [
+        "Sei K ein Körper und P \\subset K sein Primkörper."
+      ],
+      "statement": "Dann gilt: \\mathrm{char}(K) = 0 \\iff P \\cong \\mathbb{Q} \\quad und \\quad \\mathrm{char}(K) = p > 0 \\iff P \\cong \\mathbb{F}_p."
+    },
+    {
+      "id": "Lemma 3.9",
+      "name": "",
+      "latex": "Ist K ein endlicher Körper, so ist der Frobeniushomomorphismus ein Automorphismus.",
+      "proof": "σ ist injektiv und weil K endlich ist, auch surjektiv.",
+      "assumes": [
+        "endlicher Körper",
+        "Frobenius"
+      ],
+      "proved": true,
+      "cluster": "charakteristik",
+      "family": "Körper",
+      "summary": "Bei endlichen Körpern ist Frobenius ein Automorphismus",
+      "prerequisites": [
+        "Ist K ein endlicher Körper,"
+      ],
+      "statement": "so ist der Frobeniushomomorphismus ein Automorphismus."
+    },
+    {
+      "id": "Lemma 3.10",
+      "name": "",
+      "latex": "Sei \\mathrm{char}(K) = p > 0 und P \\subset K der Primkörper. Dann gilt P = \\{a \\in K \\mid \\sigma(a) = a\\}.",
+      "proof": "P × ist eine Gruppe der Ordnung p − 1, also ap−1 = 1 für jedes a ∈ P ×. Folglich gilt ap = a für alle a ∈ P. Gilt nun a ∈ K, ap = a, so ist a Nullstelle des Polynoms X^p − X. Dieses hat höchstens p Nullstellen in K. Daher sind die p vielen Elemente von P ≅ Fp genau die Menge der a ∈ K mit ap − a = 0.",
+      "assumes": [
+        "Charakteristik p",
+        "Körper"
+      ],
+      "proved": true,
+      "cluster": "charakteristik",
+      "family": "Körper",
+      "summary": "Primkörper P = Fixpunktmenge {a | σ(a)=a}",
+      "prerequisites": [
+        "Sei \\mathrm{char}(K) = p > 0 und P \\subset K der Primkörper."
+      ],
+      "statement": "Dann gilt P = \\{a \\in K \\mid \\sigma(a) = a\\}."
+    },
+    {
+      "id": "Satz 3.13",
+      "name": "Gradsatz",
+      "latex": "Es seien K \\subset L \\subset M Körpererweiterungen. Dann gilt [M \\colon K] = [M \\colon L] \\cdot [L \\colon K].",
+      "proof": "Sind M/L und L/K endlich, d.h. von endlichem Grad, so auch M/K und es gilt die Gradformel. Dies sieht man so: Es ist M ≅ L^[M:L] als L-Vektorraum, also auch M ≅ L^[M:L] als K-Vektorraum. Nun gilt L ≅ K^[L:K] als K-Vektorraum, also M ≅ (K^[L:K])^[M:L] ≅ K^[M:L]·[L:K]. Ist [L ∶ K] = ∞, so existiert ein unendliches System von K-linear unabhängigen Elementen in L, also auch in M, also [M ∶ K] = ∞. Ist [M ∶ L] = ∞, so existiert ein unendliches System von L-linear unabhängigen Elementen in M. Dieses System ist auch K-linear unabhängig. Also [M ∶ K] = ∞.",
+      "assumes": [
+        "Körpererweiterung"
+      ],
+      "proved": true,
+      "cluster": "grad-algebraisch",
+      "family": "Körper",
+      "summary": "[M:K] = [M:L]·[L:K]",
+      "prerequisites": [
+        "Es seien K \\subset L \\subset M Körpererweiterungen."
+      ],
+      "statement": "Dann gilt [M \\colon K] = [M \\colon L] \\cdot [L \\colon K]."
+    },
+    {
+      "id": "Korollar 3.14",
+      "name": "",
+      "latex": "Sind K \\subset L \\subset M Körpererweiterungen und [M \\colon K] eine Primzahl, so gilt L = K oder L = M.",
+      "proof": "Aus Satz 3.13 folgt [M ∶ L] = 1 oder [L ∶ K] = 1.",
+      "assumes": [
+        "endlich [L:K]",
+        "Körpererweiterung"
+      ],
+      "proved": true,
+      "cluster": "grad-algebraisch",
+      "family": "Körper",
+      "summary": "[M:K] prim ⟹ Zwischenkörper L ist K oder M",
+      "prerequisites": [
+        "Sind K \\subset L \\subset M Körpererweiterungen und [M \\colon K] eine Primzahl,"
+      ],
+      "statement": "so gilt L = K oder L = M."
+    },
+    {
+      "id": "Satz 3.18",
+      "name": "",
+      "latex": "Sei K \\subset L eine Körpererweiterung und \\alpha \\in L algebraisch. Dann ist K[\\alpha] schon ein Körper, d.h. es gilt K[\\alpha] = K(\\alpha). Der Homomorphismus \\varphi \\colon K[X] \\to L,\\ g \\mapsto g(\\alpha), induziert einen natürlichen Isomorphismus K[X]/(f) \\xrightarrow{\\sim} K(\\alpha), wobei f das Minimalpolynom von \\alpha über K ist. Es gilt [K(\\alpha) \\colon K] = \\deg(f), insbesondere ist K(\\alpha)/K eine endliche Körpererweiterung.",
+      "proof": "Nach dem Homomorphiesatz induziert φ einen Isomorphismus K[X]/(f) → K[α]. Wegen f ≠ 0 und f prim folgt nach Lemma 2.30, dass K[X]/(f) Körper ist. Also gilt K[α] = Q(K[α]) = K(α). Schließlich bilden die Restklassen von 1, X, …, X^(deg f − 1) eine K-Basis von K[X]/(f).",
+      "assumes": [
+        "algebraisch",
+        "Minimalpolynom",
+        "Körpererweiterung"
+      ],
+      "proved": true,
+      "cluster": "grad-algebraisch",
+      "family": "Körper",
+      "summary": "K[α]=K(α), K[X]/(f)≅K(α), [K(α):K]=deg f",
+      "prerequisites": [
+        "Sei K \\subset L eine Körpererweiterung und \\alpha \\in L algebraisch."
+      ],
+      "statement": "Dann ist K[\\alpha] schon ein Körper, d.h. es gilt K[\\alpha] = K(\\alpha). Der Homomorphismus \\varphi \\colon K[X] \\to L,\\ g \\mapsto g(\\alpha), induziert einen natürlichen Isomorphismus K[X]/(f) \\xrightarrow{\\sim} K(\\alpha), wobei f das Minimalpolynom von \\alpha über K ist. Es gilt [K(\\alpha) \\colon K] = \\deg(f), insbesondere ist K(\\alpha)/K eine endliche Körpererweiterung."
+    },
+    {
+      "id": "Satz 3.19",
+      "name": "",
+      "latex": "Jede endliche Körpererweiterung ist algebraisch.",
+      "proof": "Sei α ∈ L beliebig und n = [L ∶ K]. Dann sind die n + 1 vielen Elemente 1, α, …, α^n linear abhängig über K und wir finden eine Gleichung für α.",
+      "assumes": [
+        "endlich [L:K]",
+        "Körpererweiterung"
+      ],
+      "proved": true,
+      "cluster": "grad-algebraisch",
+      "family": "Körper",
+      "summary": "Endliche Körpererweiterungen sind algebraisch",
+      "prerequisites": [],
+      "statement": "Jede endliche Körpererweiterung ist algebraisch."
+    },
+    {
+      "id": "Korollar 3.21",
+      "name": "",
+      "latex": "Sei K \\subset L und \\alpha \\in L algebraisch über K. Dann ist die Körpererweiterung K(\\alpha)/K algebraisch.",
+      "proof": "Es gilt [K(α) ∶ K] < ∞ nach Satz 3.18 und Satz 3.19 zeigt das Ergebnis.",
+      "assumes": [
+        "algebraisch",
+        "Körpererweiterung"
+      ],
+      "proved": true,
+      "cluster": "grad-algebraisch",
+      "family": "Körper",
+      "summary": "K(α)/K ist algebraisch, wenn α es ist",
+      "prerequisites": [
+        "Sei K \\subset L und \\alpha \\in L algebraisch über K."
+      ],
+      "statement": "Dann ist die Körpererweiterung K(\\alpha)/K algebraisch."
+    },
+    {
+      "id": "Satz 3.23",
+      "name": "",
+      "latex": "Es sei L = K(\\alpha_1, \\ldots, \\alpha_n) eine endlich erzeugte Körpererweiterung von K. Sind \\alpha_1, \\ldots, \\alpha_n algebraisch, so gilt: (i) L = K(\\alpha_1, \\ldots, \\alpha_n) = K[\\alpha_1, \\ldots, \\alpha_n]. \\quad (ii) L/K ist endlich, insbesondere algebraisch.",
+      "proof": "Per Induktion nach n. Anfang: n = 1 war Satz 3.18 und Korollar 3.21. Schritt: Wir wissen, dass K(α1, …, αn−1) = K[α1, …, αn−1] endlich über K ist. Nach Satz 3.18 angewendet auf K[α1, …, αn−1] und αn ∈ L gilt: K[α1, …, αn] = K[α1, …, αn−1][αn] ist Körper (also gleich L = K(α1, …, αn)) und [K(α1, …, αn) ∶ K(α1, …, αn−1)] < ∞. Die Gradformel liefert [L ∶ K] = [K(α1, …, αn) ∶ K(α1, …, αn−1)] · [K(α1, …, αn−1) ∶ K] < ∞.",
+      "assumes": [
+        "algebraisch",
+        "Körpererweiterung",
+        "endlich [L:K]"
+      ],
+      "proved": true,
+      "cluster": "grad-algebraisch",
+      "family": "Körper",
+      "summary": "L endlich und algebraisch; L = K[α₁,…,αₙ]",
+      "prerequisites": [
+        "Es sei L = K(\\alpha_1, \\ldots, \\alpha_n) eine endlich erzeugte Körpererweiterung von K.",
+        "Sind \\alpha_1, \\ldots, \\alpha_n algebraisch,"
+      ],
+      "statement": "so gilt: (i) L = K(\\alpha_1, \\ldots, \\alpha_n) = K[\\alpha_1, \\ldots, \\alpha_n]. \\quad (ii) L/K ist endlich, insbesondere algebraisch.",
+      "statement_list": {
+        "intro": "Es gilt:",
+        "items": [
+          {
+            "label": "(i)",
+            "text": "L = K(\\alpha_1, \\ldots, \\alpha_n) = K[\\alpha_1, \\ldots, \\alpha_n]."
+          },
+          {
+            "label": "(ii)",
+            "text": "L/K ist endlich, insbesondere algebraisch."
+          }
+        ]
+      }
+    },
+    {
+      "id": "Korollar 3.24",
+      "name": "",
+      "latex": "Sei K \\subset L eine Körpererweiterung. Dann sind äquivalent: (i) L/K ist endlich. \\quad (ii) L wird über K von endlich vielen algebraischen Elementen erzeugt. \\quad (iii) L ist endlich erzeugte algebraische Körpererweiterung von K.",
+      "proof": "Sei S ⊂ L ein Erzeugendensystem der Körpererweiterung L/K (so etwas gibt es stets, z.B. S = L). In der Darstellung eines beliebigen Elements aus L kommen stets nur endlich viele Elemente aus S vor. Daher gilt L = ⋃_{T ⊂ S, T endl.} K(T). Sind alle Elemente aus S algebraisch über K, so ist L Vereinigung endlicher und damit algebraischer Erweiterungen, also algebraisch und endlich erzeugt; nach Satz 3.23 ist L/K endlich.",
+      "assumes": [
+        "endlich [L:K]",
+        "Körpererweiterung"
+      ],
+      "proved": true,
+      "cluster": "grad-algebraisch",
+      "family": "Körper",
+      "diagram": [
+        [
+          {
+            "n": "L/K endlich"
+          },
+          {
+            "a": "iff"
+          },
+          {
+            "n": "L = K(α₁,…,αₙ), αᵢ algebraisch"
+          },
+          {
+            "a": "iff"
+          },
+          {
+            "n": "endlich erzeugt und algebraisch"
+          }
+        ]
+      ],
+      "summary": "Endlich ⟺ endlich erzeugt von algebraischen Elementen",
+      "prerequisites": [
+        "Sei K \\subset L eine Körpererweiterung."
+      ],
+      "statement": "Dann sind äquivalent: (i) L/K ist endlich. \\quad (ii) L wird über K von endlich vielen algebraischen Elementen erzeugt. \\quad (iii) L ist endlich erzeugte algebraische Körpererweiterung von K.",
+      "equiv_intro": "Dann sind äquivalent:",
+      "equiv_items": [
+        {
+          "label": "(i)",
+          "text": "L/K ist endlich."
+        },
+        {
+          "label": "(ii)",
+          "text": "L wird über K von endlich vielen algebraischen Elementen erzeugt."
+        },
+        {
+          "label": "(iii)",
+          "text": "L ist endlich erzeugte algebraische Körpererweiterung von K."
+        }
+      ]
+    },
+    {
+      "id": "Korollar 3.25",
+      "name": "",
+      "latex": "Sei K \\subset L eine Körpererweiterung. Dann sind äquivalent: (i) L/K ist algebraisch. \\quad (ii) L/K wird von algebraischen Elementen erzeugt.",
+      "proof": "Sei S ⊂ L ein Erzeugendensystem der Körpererweiterung L/K (so etwas gibt es stets, z.B. S = L). In der Darstellung eines beliebigen Elements aus L kommen stets nur endlich viele Elemente aus S vor. Daher gilt L = ⋃_{T ⊂ S, T endl.} K(T). Sind alle Elemente aus S algebraisch über K, so ist L Vereinigung endlicher und damit algebraischer Erweiterungen, also algebraisch.",
+      "assumes": [
+        "algebraisch",
+        "Körpererweiterung"
+      ],
+      "proved": true,
+      "cluster": "grad-algebraisch",
+      "family": "Körper",
+      "diagram": [
+        [
+          {
+            "n": "L/K algebraisch"
+          },
+          {
+            "a": "iff"
+          },
+          {
+            "n": "L wird von algebraischen Elementen erzeugt"
+          }
+        ]
+      ],
+      "summary": "Algebraisch ⟺ erzeugt von algebraischen Elementen",
+      "prerequisites": [
+        "Sei K \\subset L eine Körpererweiterung."
+      ],
+      "statement": "Dann sind äquivalent: (i) L/K ist algebraisch. \\quad (ii) L/K wird von algebraischen Elementen erzeugt.",
+      "equiv_intro": "Dann sind äquivalent:",
+      "equiv_items": [
+        {
+          "label": "(i)",
+          "text": "L/K ist algebraisch."
+        },
+        {
+          "label": "(ii)",
+          "text": "L/K wird von algebraischen Elementen erzeugt."
+        }
+      ]
+    },
+    {
+      "id": "Korollar 3.26",
+      "name": "",
+      "latex": "Sei K \\subset L eine Körpererweiterung. Dann ist die Menge \\{\\alpha \\in L \\mid \\alpha \\text{ algebraisch über } K\\} ein Unterkörper von L.",
+      "proof": "Sei M diese Menge. Es gilt für α, β ∈ M ∶ α + β ∈ K(α, β). Wegen K(α, β)/K algebraisch folgt α + β ∈ M. Analog für αβ, α−1.",
+      "assumes": [
+        "algebraisch",
+        "Körpererweiterung"
+      ],
+      "proved": true,
+      "cluster": "grad-algebraisch",
+      "family": "Körper",
+      "summary": "In L algebraische Elemente über K bilden Unterkörper",
+      "prerequisites": [
+        "Sei K \\subset L eine Körpererweiterung."
+      ],
+      "statement": "Dann ist die Menge \\{\\alpha \\in L \\mid \\alpha \\text{ algebraisch über } K\\} ein Unterkörper von L."
+    },
+    {
+      "id": "Satz 3.28",
+      "name": "",
+      "latex": "Es seien K \\subset L \\subset M Körpererweiterungen. Ist \\alpha \\in M algebraisch über L und ist L/K algebraisch, so ist \\alpha algebraisch über K. Insbesondere ist M/K genau dann algebraisch, wenn L/K und M/L algebraisch sind.",
+      "proof": "Sei f = X^n + c_{n−1}X^{n−1} + ⋯ + c_0 das Minimalpolynom von α über L. Dann ist α schon algebraisch über dem Körper K(c_0, …, c_{n−1}) ⊂ L. Nach Satz 3.18 folgt: [K(α, c_0, …, c_{n−1}) ∶ K(c_0, …, c_{n−1})] < ∞ und wegen [K(c_0, …, c_{n−1}) ∶ K] < ∞ ist K(α, c_0, …, c_{n−1})/K endlich, also algebraisch ⇒ α algebraisch über K. Wir erhalten: M/K algebraisch, falls M/L algebraisch und L/K algebraisch. Die Umkehrung ist trivial.",
+      "assumes": [
+        "algebraisch",
+        "Körpererweiterung"
+      ],
+      "proved": true,
+      "cluster": "grad-algebraisch",
+      "family": "Körper",
+      "diagram": [
+        [
+          {
+            "n": "L/K algebraisch, α über L algebraisch"
+          },
+          {
+            "a": "imp"
+          },
+          {
+            "n": "α algebraisch über K"
+          }
+        ],
+        [
+          {
+            "n": "M/K algebraisch"
+          },
+          {
+            "a": "iff"
+          },
+          {
+            "n": "L/K algebraisch"
+          },
+          {
+            "a": "and"
+          },
+          {
+            "n": "M/L algebraisch"
+          }
+        ]
+      ],
+      "summary": "Algebraisch ⟺ transitiv über Zwischenkörper",
+      "prerequisites": [
+        "Es seien K \\subset L \\subset M Körpererweiterungen. Ist \\alpha \\in M algebraisch über L und ist L/K algebraisch,"
+      ],
+      "statement": "so ist \\alpha algebraisch über K. Insbesondere ist M/K genau dann algebraisch, wenn L/K und M/L algebraisch sind."
+    },
+    {
+      "id": "Satz 3.30",
+      "name": "",
+      "latex": "Sei K ein Körper und f \\in K[X] ein Polynom vom Grad \\geq 1. Dann existiert eine endliche (algebraische) Körpererweiterung L/K, so dass f eine Nullstelle in L besitzt.",
+      "proof": "OE sei f irreduzibel. Setze L = K[X]/(f) und betrachte die kanonische Abbildung K → K[X] ↠ K[X]/(f) = L. Diese ist injektiv (weil Körperhomomorphismus) und so wird L zum Erweiterungskörper von K vom Grad = deg f. Sei α das Bild von X ∈ K[X] in L. Dann gilt f(α) = 0, weil f(α) = p(f(X)) = 0 wegen f ∈ Kern(p).",
+      "assumes": [
+        "Polynomring",
+        "Körper"
+      ],
+      "proved": true,
+      "cluster": "grad-algebraisch",
+      "family": "Körper",
+      "summary": "Jedes Polynom besitzt Nullstelle in endlicher Erweiterung",
+      "prerequisites": [
+        "Sei K ein Körper und f \\in K[X] ein Polynom vom Grad \\geq 1."
+      ],
+      "statement": "Dann existiert eine endliche (algebraische) Körpererweiterung L/K, so dass f eine Nullstelle in L besitzt."
+    },
+    {
+      "id": "Lemma 3.33",
+      "name": "",
+      "latex": "K ist genau dann algebraisch abgeschlossen, wenn es keine echte (d.h. L \\neq K) endliche Erweiterung L/K gibt.",
+      "proof": "Sei K algebraisch abgeschlossen. Sei L/K eine endliche Erweiterung und α ∈ L. Sei f das Minimalpolynom von α über K. K algebraisch abgeschlossen und f irreduzibel ⇒ deg f = 1 ⇒ α ∈ K ⇒ L = K. Nun nehmen wir an, dass K keine echte algebraische Erweiterung besitzt. Sei f ∈ K[X]. Z.z. f hat Nullstelle in K. OE sei f irreduzibel. Dann ist L = K[X]/(f) eine algebraische Erweiterung vom Grad = deg f ⇒ deg f = 1 ⇒ f hat Nullstelle in K.",
+      "assumes": [
+        "algebraisch abgeschlossen",
+        "endlich [L:K]"
+      ],
+      "proved": true,
+      "cluster": "grad-algebraisch",
+      "family": "Körper",
+      "diagram": [
+        [
+          {
+            "n": "K algebraisch abgeschlossen"
+          },
+          {
+            "a": "iff"
+          },
+          {
+            "n": "keine echte endliche Erweiterung L/K"
+          }
+        ]
+      ],
+      "summary": "Algeb. abgeschlossen ⟺ keine echte endliche Erweiterung",
+      "prerequisites": [],
+      "statement": "K ist genau dann algebraisch abgeschlossen, wenn es keine echte (d.h. L \\neq K) endliche Erweiterung L/K gibt."
+    },
+    {
+      "id": "Theorem 3.34",
+      "name": "",
+      "latex": "Zu jedem Körper K gibt es einen algebraisch abgeschlossenen Erweiterungskörper L.",
+      "proof": "Wir betrachten die Menge I = {f ∈ K[X], deg f ≥ 1} und den Polynomring K[ℕ₀^(I)] = Polynomring in den Variablen (X_f)_{f ∈ I} und bezeichnen diesen Ring mit K[X]. Wir betrachten das Ideal 𝔞 = (f(X_f), f ∈ I), welches von der Familie der Polynome f(X_f) in K[X] erzeugt wird. Behauptung: 𝔞 ⊊ K[X]. Angenommen 1 ∈ 𝔞. Dann gibt es eine Gleichung in K[X] der Form 1 = Σ_{i=1}^n g_i f_i(X_{f_i}) mit f_1, …, f_n ∈ I und g_1, …, g_n ∈ K[X]. Nach n-maliger Anwendung von Satz 3.30 finden wir eine Erweiterung K′/K, so dass für i = 1, …, n das Polynom f_i eine Nullstelle α_i ∈ K′ besitzt. Wir betrachten den nach Universaleigenschaft eindeutigen Ringhomomorphismus ϕ ∶ K[X] → K′ mit ϕ|_K = die gegebene Einbettung K ↪ K′, ϕ(X_f) = α_i wenn f = f_i, i = 1, …, n, und ϕ(X_f) = 0 wenn f ∉ {f_1, …, f_n}. Dann gilt 1 = ϕ(1) = ϕ(Σ_{i=1}^n g_i f_i(X_{f_i})) = Σ_{i=1}^n ϕ(g_i)ϕ(f_i(X_{f_i})). Nun gilt aber ϕ(f_i(X_{f_i})) = f_i(ϕ(X_{f_i})) = f_i(α_i) = 0. Wir erhalten 1 = 0, Widerspruch. Also existiert ein Maximalideal 𝔪 ⊂ K[X] mit 𝔞 ⊆ 𝔪. Wir setzen L_1 = K[X]/𝔪 (Erweiterungskörper von K). Ist f ∈ I, so ist das Bild von X_f in L_1 eine Nullstelle von f in L_1, wegen f(X_f) ∈ 𝔞 ⊆ 𝔪. Also: Jedes nichtkonstante Polynom mit Koeffizienten in K hat eine Nullstelle in L_1. Jetzt wenden wir diesen Prozess auf L_1 anstelle von K an, erhalten L_2 u.s.w.: K ⊂ L_1 ⊂ L_2 ⊂ …. Setze L = ⋃_{i=1}^∞ L_i. Sei f ∈ L[X], deg f ≥ 1. Dann gibt es ein n ∈ ℕ, so dass alle Koeffizienten von f schon in L_n liegen. Also hat f eine Nullstelle in L_{n+1} und damit auch in L. Daher ist L algebraisch abgeschlossen.",
+      "assumes": [
+        "Körper"
+      ],
+      "proved": true,
+      "cluster": "grad-algebraisch",
+      "family": "Körper",
+      "summary": "Zu jedem Körper gibt es algeb. abgeschlossene Erweiterung",
+      "prerequisites": [],
+      "statement": "Zu jedem Körper K gibt es einen algebraisch abgeschlossenen Erweiterungskörper L."
+    },
+    {
+      "id": "Korollar 3.35",
+      "name": "Existenz des algebraischen Abschlusses",
+      "latex": "Sei K ein Körper. Dann gibt es einen algebraisch abgeschlossenen Erweiterungskörper \\bar{K} von K, so dass \\bar{K}/K algebraisch ist. Man nennt \\bar{K} einen algebraischen Abschluss von K.",
+      "proof": "1. Variante: Man überprüfe, dass der im Beweis von Theorem 3.34 konstruierte Körper L algebraisch über K ist. 2. Sei L/K irgendeine Erweiterung mit L algebraisch abgeschlossen (existiert nach Theorem 3.34). Sei \\bar{K} = { α ∈ L | α algebraisch über K } der algebraische Abschluss von K in L (siehe Korollar 3.26). Behauptung: \\bar{K} ist algebraisch abgeschlossen. Beweis der Behauptung: Sei f ∈ \\bar{K}[X], deg f ≥ 1. Dann hat f eine Nullstelle α in L. Das Element α ist algebraisch über K, also nach Satz 3.28 algebraisch über \\bar{K}, also α ∈ \\bar{K}.",
+      "assumes": [
+        "Körper"
+      ],
+      "proved": true,
+      "cluster": "abschluesse",
+      "family": "Körper",
+      "summary": "Existenz des algebraischen Abschlusses K̄/K",
+      "prerequisites": [
+        "Sei K ein Körper."
+      ],
+      "statement": "Dann gibt es einen algebraisch abgeschlossenen Erweiterungskörper \\bar{K} von K, so dass \\bar{K}/K algebraisch ist. Man nennt \\bar{K} einen algebraischen Abschluss von K."
+    },
+    {
+      "id": "Lemma 3.37",
+      "name": "Fortsetzungen auf einfache algebraische Erweiterungen",
+      "latex": "Sei K ein Körper und K' = K(α) eine einfache algebraische Körpererweiterung mit Minimalpolynom f ∈ K[X] zu α. Weiter sei \\sigma \\colon K \\to L ein Körperhomomorphismus. (i) Ist \\sigma' \\colon K' \\to L ein Körperhomomorphismus, der \\sigma fortsetzt (d.h. \\sigma'|_K = \\sigma), so ist \\sigma'(α) eine Nullstelle von f^{\\sigma} ∈ L[X]. \\quad (ii) Umgekehrt gibt es zu jeder Nullstelle β ∈ L von f^{\\sigma} ∈ L[X] genau eine Fortsetzung \\sigma' \\colon K' \\to L von \\sigma mit \\sigma'(α) = β. Daher ist die Anzahl der verschiedenen Fortsetzungen \\sigma' von \\sigma auf K' gleich der Anzahl der Nullstellen von f^{\\sigma} in L, insbesondere endlich und ≤ deg f.",
+      "proof": "Für jede Fortsetzung σ′ : K′ → L von σ folgt aus f(α) = 0, dass f^σ(σ′(α)) = σ′(f(α)) = 0. Außerdem gilt nach Satz 3.18: K′ = K[α], also ist σ′ schon durch σ′(α) eindeutig bestimmt. Bleibt z.z.: Zu gegebener Nullstelle β ∈ L von f^σ existiert eine Fortsetzung σ′ : K′ → L von σ mit σ′(α) = β. Der Kern des Homomorphismus φ : K[X] → L, X ↦ β, φ|_K = σ enthält f. Grund: φ(f) = φ(f(X)) = f^σ(φ(X)) = f^σ(β) = 0. Wir erhalten einen induzierten Homomorphismus ψ : K[X]/(f) → L, ψ(X + (f)) = β. Wir erinnern uns an den Isomorphismus ξ : K[X]/(f) → K′, X + (f) ↦ α, und erhalten das kommutative Diagramm K → K′, K → K[X]/(f) (kanonisch), K[X]/(f) → L via ψ, K′ → L via σ. Nun setzen wir σ′ = ψ ∘ ξ^{−1}.",
+      "assumes": [
+        "Körpererweiterung",
+        "Minimalpolynom"
+      ],
+      "proved": true,
+      "cluster": "abschluesse",
+      "family": "Körper",
+      "summary": "Fortsetzungen σ′ ⟺ Nullstellen β von f^σ, σ′(α)=β",
+      "prerequisites": [
+        "Sei K ein Körper und K' = K(α) eine einfache algebraische Körpererweiterung mit Minimalpolynom f ∈ K[X] zu α. Weiter sei \\sigma \\colon K \\to L ein Körperhomomorphismus."
+      ],
+      "statement": "(i) Ist \\sigma' \\colon K' \\to L ein Körperhomomorphismus, der \\sigma fortsetzt (d.h. \\sigma'|_K = \\sigma), so ist \\sigma'(α) eine Nullstelle von f^{\\sigma} ∈ L[X]. \\quad (ii) Umgekehrt gibt es zu jeder Nullstelle β ∈ L von f^{\\sigma} ∈ L[X] genau eine Fortsetzung \\sigma' \\colon K' \\to L von \\sigma mit \\sigma'(α) = β. Daher ist die Anzahl der verschiedenen Fortsetzungen \\sigma' von \\sigma auf K' gleich der Anzahl der Nullstellen von f^{\\sigma} in L, insbesondere endlich und ≤ deg f.",
+      "statement_list": {
+        "after": "Daher ist die Anzahl der verschiedenen Fortsetzungen \\sigma' von \\sigma auf K' gleich der Anzahl der Nullstellen von f^{\\sigma} in L, insbesondere endlich und \\leq \\deg f.",
+        "items": [
+          {
+            "label": "(i)",
+            "text": "Ist \\sigma' \\colon K' \\to L ein Körperhomomorphismus, der \\sigma fortsetzt (d.h. \\sigma'|_K = \\sigma), so ist \\sigma'(\\alpha) eine Nullstelle von f^{\\sigma} \\in L[X]."
+          },
+          {
+            "label": "(ii)",
+            "text": "Umgekehrt gibt es zu jeder Nullstelle \\beta \\in L von f^{\\sigma} \\in L[X] genau eine Fortsetzung \\sigma' \\colon K' \\to L von \\sigma mit \\sigma'(\\alpha) = \\beta."
+          }
+        ]
+      }
+    },
+    {
+      "id": "Satz 3.38",
+      "name": "Fortsetzungssatz für Körperhomomorphismen",
+      "latex": "Sei K \\subset K' eine algebraische Körpererweiterung und \\sigma \\colon K \\to L ein Körperhomomorphismus. Sei L algebraisch abgeschlossen. Dann besitzt \\sigma eine Fortsetzung \\sigma' \\colon K' \\to L. Ist K' algebraisch abgeschlossen und L algebraisch über \\sigma(K), so ist jede Fortsetzung \\sigma' ein Isomorphismus.",
+      "proof": "Wir wenden das Zornsche Lemma an. Sei Σ die Menge aller Paare (F, τ) mit einem Zwischenkörper K ⊂ F ⊂ K′ und einer Fortsetzung τ : F → L von σ. Wir setzen (F, τ) ≤ (F′, τ′) wenn F ⊂ F′ und τ′|_F = τ gilt. Dann ist Σ halbgeordnet. Wegen (K, σ) ∈ Σ ist Σ nichtleer. Jede Kette in Σ hat eine obere Schranke (man vereinige die Körper in der Kette). Nach Zorn existiert ein maximales Element (F, τ) ∈ Σ. Dann gilt F = K′: Ansonsten gäbe es ein α ∈ K′ \\ F, man könnte nach Lemma 3.37 τ von F auf F(α) fortsetzen und (F, τ) wäre nicht maximal. Dies zeigt die Existenz von σ′ : K′ → L. Ist nun K′ algebraisch abgeschlossen, so auch σ′(K′) ⊂ L. Ist L algebraisch über σ(K), so auch über σ′(K′) und deshalb L = σ′(K′). Körperhomomorphismen sind stets injektiv ⇒ σ′ : K′ → L ist Isomorphismus.",
+      "assumes": [
+        "algebraisch",
+        "algebraisch abgeschlossen"
+      ],
+      "proved": true,
+      "cluster": "abschluesse",
+      "family": "Körper",
+      "summary": "σ: K→L setzt sich auf algebraisches K′ fort",
+      "prerequisites": [
+        "Sei K \\subset K' eine algebraische Körpererweiterung und \\sigma \\colon K \\to L ein Körperhomomorphismus. Sei L algebraisch abgeschlossen."
+      ],
+      "statement": "Dann besitzt \\sigma eine Fortsetzung \\sigma' \\colon K' \\to L. Ist K' algebraisch abgeschlossen und L algebraisch über \\sigma(K), so ist jede Fortsetzung \\sigma' ein Isomorphismus."
+    },
+    {
+      "id": "Korollar 3.39",
+      "name": "Isomorphie algebraischer Abschlüsse",
+      "latex": "Es seien K_1 und K_2 zwei algebraische Abschlüsse von K. Dann existiert ein Isomorphismus K_1 \\xrightarrow{\\sim} K_2, der die Identität von K fortsetzt.",
+      "proof": "",
+      "assumes": [
+        "algebraisch abgeschlossen"
+      ],
+      "proved": false,
+      "cluster": "abschluesse",
+      "family": "Körper",
+      "summary": "Algebraische Abschlüsse von K sind K-isomorph",
+      "prerequisites": [
+        "Es seien K_1 und K_2 zwei algebraische Abschlüsse von K."
+      ],
+      "statement": "Dann existiert ein Isomorphismus K_1 \\xrightarrow{\\sim} K_2, der die Identität von K fortsetzt."
+    },
+    {
+      "id": "Satz 3.42",
+      "name": "Äquivalente Charakterisierungen der Ganzheit",
+      "latex": "Sei \\varphi \\colon A \\to B ein Ringhomomorphismus und b \\in B. Dann sind äquivalent: (i) Es existiert ein normiertes Polynom f ∈ A[X] so dass f(b) = 0 gilt. \\quad (ii) Der Unterring A[b] \\subset B (d.h. das Bild des kanonischen Homomorphismus \\psi \\colon A[X] \\to B, \\psi|_A = \\varphi, \\psi(X) = b) ist als A-Modul endlich erzeugt. \\quad (iii) Es existiert ein endlich erzeugter A-Untermodul M \\subset B mit 1 ∈ M und b \\cdot M \\subset M.",
+      "proof": "(i) ⇒ (ii) Es gelte f(b) = 0 mit f = X^n + a_{n−1}X^{n−1} + ⋯ + a_0. Dann gilt b^n = −φ(a_{n−1})b^{n−1} − ⋯ − φ(a_0). Sei M = ⟨1, b, …, b^{n−1}⟩ ⊂ B der von 1, …, b^{n−1} erzeugte A-Untermodul. Dann gilt b^n ∈ M und per Induktion b^m ∈ M für alle m ∈ N. Also A[b] ⊂ M, folglich A[b] = M. (ii) ⇒ (iii) Man wähle M = A[b]. (iii) ⇒ (i). Sei M = ⟨m_1, …, m_n⟩ ⊂ B ein endlich erzeugter A-Untermodul mit 1 ∈ M und bM ⊂ M. Dann existieren Gleichungen bm_1 = a_{11}m_1 + ⋯ + a_{1n}m_n, …, bm_n = a_{n1}m_1 + ⋯ + a_{nn}m_n. M.a.W. Q·(m_1, …, m_n)^t = 0 mit Q = (bδ_{ij} − φ(a_{ij}))_{i,j} ∈ M_{n,n}(B). Sei Q^{ad} die Adjunkte zu Q, d.h. Q^{ad}Q = det(Q) · E_n. Dann gilt (det(Q) · E_n) · (m_1, …, m_n)^t = Q^{ad}Q · (m_1, …, m_n)^t = 0, d.h. det(Q)m_i = 0, i = 1, …, n. Hieraus folgt det(Q) · m = 0 ∀ m ∈ M und wegen 1 ∈ M: det(Q) = 0. Die Leibniz-Regel für det gibt uns eine Gleichung der Form b^n + c_{n−1}b^{n−1} + ⋯ + c_0 = 0 mit c_0, …, c_{n−1} ∈ A.",
+      "assumes": [
+        "Ring"
+      ],
+      "proved": true,
+      "cluster": "ganzheit",
+      "family": "Körper",
+      "diagram": [
+        [
+          {
+            "n": "normiertes f ∈ A[X] mit f(b) = 0"
+          },
+          {
+            "a": "iff"
+          },
+          {
+            "n": "A[b] als A-Modul endlich erzeugt"
+          },
+          {
+            "a": "iff"
+          },
+          {
+            "n": "endlich erzeugtes M ∋ 1 mit b·M ⊆ M"
+          }
+        ]
+      ],
+      "summary": "Ganz ⟺ A[b] endlicher A-Modul ⟺ b·M⊆M für M⊇A",
+      "prerequisites": [
+        "Sei \\varphi \\colon A \\to B ein Ringhomomorphismus und b \\in B."
+      ],
+      "statement": "Dann sind äquivalent: (i) Es existiert ein normiertes Polynom f ∈ A[X] so dass f(b) = 0 gilt. \\quad (ii) Der Unterring A[b] \\subset B (d.h. das Bild des kanonischen Homomorphismus \\psi \\colon A[X] \\to B, \\psi|_A = \\varphi, \\psi(X) = b) ist als A-Modul endlich erzeugt. \\quad (iii) Es existiert ein endlich erzeugter A-Untermodul M \\subset B mit 1 ∈ M und b \\cdot M \\subset M.",
+      "equiv_intro": "Dann sind äquivalent:",
+      "equiv_items": [
+        {
+          "label": "(i)",
+          "text": "Es existiert ein normiertes Polynom f \\in A[X] so dass f(b) = 0 gilt."
+        },
+        {
+          "label": "(ii)",
+          "text": "Der Unterring A[b] \\subset B (d.h. das Bild des kanonischen Homomorphismus \\psi \\colon A[X] \\to B, \\psi|_A = \\varphi, \\psi(X) = b) ist als A-Modul endlich erzeugt."
+        },
+        {
+          "label": "(iii)",
+          "text": "Es existiert ein endlich erzeugter A-Untermodul M \\subset B mit 1 \\in M und b \\cdot M \\subset M."
+        }
+      ]
+    },
+    {
+      "id": "Korollar 3.44",
+      "name": "Endliche Ringhomomorphismen sind ganz",
+      "latex": "Jeder endliche Ringhomomorphismus \\varphi ist ganz.",
+      "proof": "Man setze M = B in Satz 3.42 (iii).",
+      "assumes": [
+        "Ring"
+      ],
+      "proved": true,
+      "cluster": "ganzheit",
+      "family": "Körper",
+      "summary": "Endliche Ringhomomorphismen sind ganz",
+      "prerequisites": [
+        "Jeder endliche Ringhomomorphismus \\varphi"
+      ],
+      "statement": "ist ganz."
+    },
+    {
+      "id": "Lemma 3.46",
+      "name": "Kompositum endlicher Ringhomomorphismen",
+      "latex": "Sind A \\to B und B \\to C endliche Ringhomomorphismen, so auch ihr Kompositum A \\to C.",
+      "proof": "Ist C als B-Modul durch c_1, …, c_n erzeugt und B als A-Modul durch b_1, …, b_m, so ist C als A-Modul durch die n·m Produkte (b_i c_j)_{i=1,…,m; j=1,…,n} erzeugt. Grund: Sei c ∈ C beliebig ⇒ es existieren β_1, …, β_n ∈ B mit c = β_1 c_1 + ⋯ + β_n c_n. Nun existieren zu jedem β_i Elemente a_{ij} ∈ A mit β_i = a_{i1}b_1 + ⋯ + a_{im}b_m. Benennen wir A → B → C mit φ bzw. ψ, so gilt c = β_1 c_1 + ⋯ + β_n c_n = ψ(β_1)c_1 + ⋯ + ψ(β_n)c_n = ψ(φ(a_{11})b_1)c_1 + ⋯ + ψ(φ(a_{1m})b_m)c_1 + ⋯ + ψ(φ(a_{n1})b_1)c_n + ⋯ + ψ(φ(a_{nm})b_m)c_n.",
+      "assumes": [
+        "Ring"
+      ],
+      "proved": true,
+      "cluster": "ganzheit",
+      "family": "Körper",
+      "summary": "Kompositum endlicher Ringhom. ist endlich",
+      "prerequisites": [
+        "Sind A \\to B und B \\to C endliche Ringhomomorphismen,"
+      ],
+      "statement": "so auch ihr Kompositum A \\to C."
+    },
+    {
+      "id": "Korollar 3.47",
+      "name": "Endliche Erzeugung durch ganze Elemente",
+      "latex": "Sei \\varphi \\colon A \\to B ein Ringhomomorphismus und b_1, \\ldots, b_n ∈ B so dass B = A[b_1, \\ldots, b_n]. Sind dann b_1, \\ldots, b_n ganz über A, so ist B endliche A-Algebra, insbesondere ist \\varphi ganz.",
+      "proof": "Wir betrachten die Kette von Ringerweiterungen φ(A) ⊂ φ(A)[b_1] ⊂ φ(A)[b_1, b_2] ⊂ ⋯ ⊂ φ(A)[b_1, …, b_n] = B. Nach Satz 3.42 ist jede Teilerweiterung endlich und nach Lemma 3.46 auch die Komposition.",
+      "assumes": [
+        "Ganzheit (ganz über A)",
+        "Ring"
+      ],
+      "proved": true,
+      "cluster": "ganzheit",
+      "family": "Körper",
+      "summary": "Ganz erzeugtes B ist endliche A-Algebra, φ ganz",
+      "prerequisites": [
+        "Sei \\varphi \\colon A \\to B ein Ringhomomorphismus und b_1, \\ldots, b_n ∈ B so dass B = A[b_1, \\ldots, b_n]. Sind dann b_1, \\ldots, b_n ganz über A,"
+      ],
+      "statement": "so ist B endliche A-Algebra, insbesondere ist \\varphi ganz."
+    },
+    {
+      "id": "Korollar 3.48",
+      "name": "Ganze Elemente bilden einen Ring",
+      "latex": "Sei \\varphi \\colon A \\to B ein Ringhomomorphismus und b_1, b_2 ∈ B ganz über A. Dann sind auch b_1 + b_2 und b_1 b_2 ganz über A.",
+      "proof": "b_1 b_2, b_1 + b_2 ∈ A[b_1, b_2] und dies ist eine endliche, also ganze A-Algebra.",
+      "assumes": [
+        "Ganzheit (ganz über A)",
+        "Ring"
+      ],
+      "proved": true,
+      "cluster": "ganzheit",
+      "family": "Körper",
+      "summary": "b₁+b₂ und b₁b₂ sind ganz, wenn b₁, b₂ ganz sind",
+      "prerequisites": [
+        "Sei \\varphi \\colon A \\to B ein Ringhomomorphismus und b_1, b_2 ∈ B ganz über A."
+      ],
+      "statement": "Dann sind auch b_1 + b_2 und b_1 b_2 ganz über A."
+    },
+    {
+      "id": "Korollar 3.49",
+      "name": "Transitivität der Ganzheit",
+      "latex": "Sind A \\to B und B \\to C ganz, so auch ihr Kompositum A \\to C.",
+      "proof": "Sei c ∈ C beliebig. Es ist c ganz über B, also existieren b_0, …, b_{n−1} ∈ B mit c^n + b_{n−1}c^{n−1} + ⋯ + b_0 = 0. Also ist c auch schon ganz über der endlichen A-Algebra A[b_0, …, b_{n−1}] ⊂ B, d.h. die A[b_0, …, b_{n−1}]-Algebra A[b_0, …, b_{n−1}][c] ⊂ C ist endlich. Diese ist nach Lemma 3.46 also eine endliche A-Algebra und c deshalb ganz über A.",
+      "assumes": [
+        "Ganzheit (ganz über A)",
+        "Ring"
+      ],
+      "proved": true,
+      "cluster": "ganzheit",
+      "family": "Körper",
+      "summary": "Ganzheit ist transitiv",
+      "prerequisites": [
+        "Sind A \\to B und B \\to C ganz,"
+      ],
+      "statement": "so auch ihr Kompositum A \\to C."
+    },
+    {
+      "id": "Satz 3.53",
+      "name": "Faktorielle Ringe sind ganzabgeschlossen",
+      "latex": "Jeder faktorielle Ring ist ganzabgeschlossen.",
+      "proof": "Sei K = Q(A) und α ∈ K mit α^n + c_{n−1}α^{n−1} + ⋯ + c_0 = 0, wobei c_0, …, c_{n−1} ∈ A. Z.z.: α ∈ A. Sei α = a/b, a, b ∈ A, ggT(a, b) = 1. Dann gilt a^n + c_{n−1}ba^{n−1} + ⋯ + c_0 b^n = 0. Ist nun p ∈ A ein Primelement mit p | b, so folgt p | a^n, also p | a, Widerspruch. Also existiert so ein p nicht und es gilt b ∈ A^×. Folglich gilt α ∈ A.",
+      "assumes": [
+        "faktoriell"
+      ],
+      "proved": true,
+      "cluster": "ganzheit",
+      "family": "Körper",
+      "summary": "Faktorielle Ringe sind ganzabgeschlossen",
+      "prerequisites": [],
+      "statement": "Jeder faktorielle Ring ist ganzabgeschlossen."
+    },
+    {
+      "id": "Korollar 3.56",
+      "name": "Ganz-algebraische rationale Zahlen",
+      "latex": "O ∩ \\mathbb{Q} = \\mathbb{Z}.",
+      "proof": "Z ist faktoriell und daher nach Satz 3.53 ganzabgeschlossen.",
+      "assumes": [
+        "faktoriell"
+      ],
+      "proved": true,
+      "cluster": "ganzheit",
+      "family": "Körper",
+      "summary": "O ∩ ℚ = ℤ",
+      "prerequisites": [],
+      "statement": "O ∩ \\mathbb{Q} = \\mathbb{Z}."
+    },
+    {
+      "id": "Satz 3.58",
+      "name": "Eindeutigkeit des Zerfällungskörpers",
+      "latex": "Seien L_1, L_2 zwei Zerfällungskörper der Familie F = (f_i)_{i \\in I} von Polynomen über K. Dann beschränkt sich jeder K-Homomorphismus \\sigma \\colon L_1 \\to L_2 in einen algebraischen Abschluss \\bar{L}_2 von L_2 zu einem Isomorphismus \\bar{\\sigma} \\colon L_1 \\xrightarrow{\\sim} \\bar{L}_2.",
+      "proof": "1. Schritt: F = (f) (einelementige Familie). O.E. f normiert. Weil f Koeffizienten in K hat, gilt f^σ = f. Sind a_1, …, a_n die Nullstellen (mit Vielfachheiten) von f in L̄1 und b_1, …, b_n die Nullstellen von f in L̄2 ⊂ L̄2, so folgt f^σ = ∏(X − σ(a_i)). Wegen f = ∏(X − b_i) folgt nach Umnummerierung b_i = σ(a_i), i = 1, …, n, und L̄2 = K(b_1, …, b_n) = K(σ(a_1), …, σ(a_n)) = σ(L̄1). 2. Schritt: F ist endliche Familie (f_1, …, f_n). Ersetze F durch die einelementige Familie f_1 ⋯ f_n und wende Schritt 1 an. 3. Schritt: F beliebige Familie. L̄1 und L̄2 sind Vereinigung von Zerfällungskörpern zu den endlichen Teilfamilien von F.",
+      "assumes": [
+        "Zerfällungskörper",
+        "Körper"
+      ],
+      "proved": true,
+      "cluster": "normalitaet",
+      "family": "Körper",
+      "summary": "Zerfällungskörper bis auf K-Isomorphie eindeutig",
+      "prerequisites": [
+        "Seien L_1, L_2 zwei Zerfällungskörper der Familie F = (f_i)_{i \\in I} von Polynomen über K."
+      ],
+      "statement": "Dann beschränkt sich jeder K-Homomorphismus \\sigma \\colon L_1 \\to L_2 in einen algebraischen Abschluss \\bar{L}_2 von L_2 zu einem Isomorphismus \\bar{\\sigma} \\colon L_1 \\xrightarrow{\\sim} \\bar{L}_2."
+    },
+    {
+      "id": "Korollar 3.59",
+      "name": "Zerfällungskörper sind K-isomorph",
+      "latex": "Je zwei Zerfällungskörper von F sind (unkanonisch) K-isomorph.",
+      "proof": "Nach Satz 3.38 setzt sich die Inklusion K ↪ L̄2 zu einem K-Homomorphismus σ : L̄1 → L̄2 fort. Nach Satz 3.58 erhalten wir einen Isomorphismus σ̄ : L̄1 → L̄2.",
+      "assumes": [
+        "Zerfällungskörper",
+        "Körper"
+      ],
+      "proved": true,
+      "cluster": "normalitaet",
+      "family": "Körper",
+      "summary": "Je zwei Zerfällungskörper von F sind K-isomorph",
+      "prerequisites": [],
+      "statement": "Je zwei Zerfällungskörper von F sind (unkanonisch) K-isomorph."
+    },
+    {
+      "id": "Satz 3.60",
+      "name": "Charakterisierungen normaler Erweiterungen",
+      "latex": "Es sei L/K eine algebraische Körpererweiterung. Dann sind äquivalent: (i) Jeder K-Homomorphismus L \\to \\bar{L} in einen algebraischen Abschluss \\bar{L} von L beschränkt sich zu einem Automorphismus von L. \\quad (ii) L ist Zerfällungskörper einer Familie von Polynomen über K. \\quad (iii) Jedes irreduzible Polynom aus K[X], das in L eine Nullstelle hat, zerfällt über L vollständig in Linearfaktoren.",
+      "proof": "(i) ⇒ (iii). Sei f ∈ K[X] irreduzibel und a ∈ L eine Nullstelle. Wir betrachten den Teilkörper K(a) ⊂ L. Sei b eine weitere Nullstelle von f in L̄. Z.z.: b ∈ L. Nach Lemma 3.37 finden wir einen K-Homomorphismus σ : K(a) → L̄ mit σ(a) = b. Nach Satz 3.38 finden wir eine Fortsetzung σ′ : L → L̄. Nach Voraussetzung gilt σ′(L) = L, also b = σ′(a) ∈ σ′(L) = L. (iii) ⇒ (ii) Sei (a_i)_{i∈I} eine Familie von Elementen aus L so dass L = K((a_i)_{i∈I}). Sei f_i das Minimalpolynom von a_i über K. Nach Voraussetzung zerfallen alle f_i über L in Linearfaktoren, also ist L Zerfällungskörper der Familie (f_i)_{i∈I}. (ii) ⇒ (i) Sei L Zerfällungskörper der Familie (f_i)_{i∈I} und σ : L → L̄ ein K-Homomorphismus. Dann ist auch σ(L) ⊂ L̄ Zerfällungskörper der Familie (f_i) (beide Körper sind K-isomorph). Aber L und σ(L) sind beide Teilkörper in L̄ und entstehen durch Adjunktion der Nullstellen der f_i. Also L = σ(L).",
+      "assumes": [
+        "algebraisch",
+        "Zerfällungskörper",
+        "Körper"
+      ],
+      "proved": true,
+      "cluster": "normalitaet",
+      "family": "Körper",
+      "diagram": [
+        [
+          {
+            "n": "jeder K-Hom. L → L̄ ist Automorphismus"
+          },
+          {
+            "a": "iff"
+          },
+          {
+            "n": "L ist Zerfällungskörper über K"
+          },
+          {
+            "a": "iff"
+          },
+          {
+            "n": "irreduzibles f mit Nullstelle in L zerfällt über L"
+          }
+        ]
+      ],
+      "summary": "Normal ⟺ Zerfällungskörper ⟺ Irreduzibles zerfällt über L",
+      "prerequisites": [
+        "Es sei L/K eine algebraische Körpererweiterung."
+      ],
+      "statement": "Dann sind äquivalent: (i) Jeder K-Homomorphismus L \\to \\bar{L} in einen algebraischen Abschluss \\bar{L} von L beschränkt sich zu einem Automorphismus von L. \\quad (ii) L ist Zerfällungskörper einer Familie von Polynomen über K. \\quad (iii) Jedes irreduzible Polynom aus K[X], das in L eine Nullstelle hat, zerfällt über L vollständig in Linearfaktoren.",
+      "equiv_intro": "Dann sind äquivalent:",
+      "equiv_items": [
+        {
+          "label": "(i)",
+          "text": "Jeder K-Homomorphismus L \\to \\bar{L} in einen algebraischen Abschluss \\bar{L} von L beschränkt sich zu einem Automorphismus von L."
+        },
+        {
+          "label": "(ii)",
+          "text": "L ist Zerfällungskörper einer Familie von Polynomen über K."
+        },
+        {
+          "label": "(iii)",
+          "text": "Jedes irreduzible Polynom aus K[X], das in L eine Nullstelle hat, zerfällt über L vollständig in Linearfaktoren."
+        }
+      ]
+    },
+    {
+      "id": "Korollar 3.65",
+      "name": "Erweiterungen vom Grad 2 sind normal",
+      "latex": "Jede Körpererweiterung vom Grad 2 ist normal.",
+      "proof": "Sei [L : K] = 2. Sei f ∈ K[X] irreduzibel und α ∈ L eine Nullstelle. Das Minimalpolynom von α über K hat Grad ≤ 2 und teilt f. Also deg f ≤ 2. f spaltet über L den Linearfaktor X − α ab und zerfällt deshalb in Linearfaktoren.",
+      "assumes": [
+        "endlich [L:K]"
+      ],
+      "proved": true,
+      "cluster": "normalitaet",
+      "family": "Körper",
+      "diagram": [
+        [
+          {
+            "n": "[L:K] = 2"
+          },
+          {
+            "a": "imp"
+          },
+          {
+            "n": "L/K normal"
+          }
+        ]
+      ],
+      "summary": "Erweiterungen vom Grad 2 sind normal",
+      "prerequisites": [],
+      "statement": "Jede Körpererweiterung vom Grad 2 ist normal."
+    },
+    {
+      "id": "Korollar 3.66",
+      "name": "Normalität von M/L",
+      "latex": "Sind M/L/K Körpererweiterungen und M/K normal, so auch M/L.",
+      "proof": "M ist Zerfällungskörper über K einer Familie F von Polynomen über K. Fassen wir F als Familie von Polynomen über L auf, so ist M auch Zerfällungskörper von F über L.",
+      "assumes": [
+        "normal",
+        "Körpererweiterung"
+      ],
+      "proved": true,
+      "cluster": "normalitaet",
+      "family": "Körper",
+      "summary": "M/K normal ⟹ M/L normal",
+      "prerequisites": [
+        "Sind M/L/K Körpererweiterungen und M/K normal,"
+      ],
+      "statement": "so auch M/L."
+    },
+    {
+      "id": "Satz 3.69",
+      "name": "Existenz und Eindeutigkeit der normalen Hülle",
+      "latex": "Sei L/K eine algebraische Körpererweiterung. (i) Zu L/K gibt es eine normale Hülle L'/L. Diese ist bis auf (unkanonischen) Isomorphismus über L eindeutig bestimmt. (ii) Ist L/K endlich, so auch L'/K. (iii) Ist M/L algebraisch und M/K normal, so kann man L \\subset L' \\subset M wählen. Als Teilkörper von M ist L' eindeutig bestimmt. Ist (\\sigma_j)_{j \\in J} das System aller K-Homomorphismen von L nach M, so gilt L' = K((\\sigma_j(L))_{j \\in J}).",
+      "proof": "Sei L = K((a_i)_{i \\in I}) wobei (a_i)_{i \\in I} eine Familie von Elementen aus L sei. Sei f_i \\in K[X] das Minimalpolynom von a_i über K. Sei M/L ein algebraischer Erweiterungskörper der normal über K ist (z.B. ein algebraischer Abschluss von L, der auch algebraischer Abschluss von K ist). Die f_i haben eine Nullstelle in L also in M und zerfallen daher in M[X] in Linearfaktoren. Sei L' der von den Nullstellen der f_i in M über K erzeugte Teilkörper von M. Es gilt K \\subset L \\subset L' \\subset M und L' ist eine normale Hülle von L über K. Ist nun L'' \\subset M eine weitere normale Hülle von L in M, so enthält L'' alle Nullstellen der f_i. Also gilt L' \\subset L'' und wegen der Minimalität gilt L' = L''. Wir haben somit den ersten Teil von (iii), die Existenzaussage von (i) und die Implikation „Eindeutigkeit in (i) ⇒ (ii)\" gezeigt. Eindeutigkeit in (i): Seien L'_1/L, L'_2/L zwei normale Hüllen von L/K. Dann sind L'_1, L'_2 Zerfällungskörper der Familie (f_i)_{i \\in I} über K, also auch über L. Aus Korollar 3.59 folgt die Existenz eines L-Isomorphismus L'_1 \\xrightarrow{\\sim} L'_2. Zweiter Teil von (iii). Sei also M/L mit M/K normal gegeben und L' die eindeutig bestimmte normale Hülle von L in M. Z.z. L' = K(\\sigma_j(L)_{j \\in J}) \\subset M wobei \\sigma_j die K-Homomorphismen von L nach M durchläuft. Sei \\sigma: L → M ein K-Homomorphismus. Dieser überführt die Nullstellen der f_i wieder in Nullstellen der f_i. Da L über K von den a_i erzeugt wird und L' von allen Nullstellen der f_i, gilt also \\sigma(L) \\subset L'. So erhalten wir L' \\supset K(\\sigma_j(L)_{j \\in J}). Sei nun \\alpha_i eine beliebige Nullstelle von f_i. Z.z.: \\alpha_i \\in \\sigma(L) für einen K-Homomorphismus L → M. Nach Lemma 3.37 finden wir einen K-Homomorphismus \\bar{\\sigma}: K(a_i) → L' mit \\bar{\\sigma}(a_i) = \\alpha_i. Nach Satz 3.38 finden wir eine Fortsetzung \\sigma': L' → L' von \\bar{\\sigma}. Nach Satz 3.60(i) gilt \\sigma'(L') = L'. Die Einschränkung von \\sigma' auf L gibt den gewünschten K-Homomorphismus \\sigma: L → L' \\subset M mit \\alpha_i \\in \\sigma(L).",
+      "assumes": [
+        "Körpererweiterung"
+      ],
+      "proved": true,
+      "cluster": "normalitaet",
+      "family": "Körper",
+      "summary": "Normale Hülle L′ existiert, bis auf Iso eindeutig",
+      "prerequisites": [
+        "Sei L/K eine algebraische Körpererweiterung."
+      ],
+      "statement": "(i) Zu L/K gibt es eine normale Hülle L'/L. Diese ist bis auf (unkanonischen) Isomorphismus über L eindeutig bestimmt. (ii) Ist L/K endlich, so auch L'/K. (iii) Ist M/L algebraisch und M/K normal, so kann man L \\subset L' \\subset M wählen. Als Teilkörper von M ist L' eindeutig bestimmt. Ist (\\sigma_j)_{j \\in J} das System aller K-Homomorphismen von L nach M, so gilt L' = K((\\sigma_j(L))_{j \\in J}).",
+      "statement_list": {
+        "after": "Als Teilkörper von M ist L' eindeutig bestimmt. Ist (\\sigma_j)_{j \\in J} das System aller K-Homomorphismen von L nach M, so gilt L' = K((\\sigma_j(L))_{j \\in J}).",
+        "items": [
+          {
+            "label": "(i)",
+            "text": "Zu L/K gibt es eine normale Hülle L'/L. Diese ist bis auf (unkanonischen) Isomorphismus über L eindeutig bestimmt."
+          },
+          {
+            "label": "(ii)",
+            "text": "Ist L/K endlich, so auch L'/K."
+          },
+          {
+            "label": "(iii)",
+            "text": "Ist M/L algebraisch und M/K normal, so kann man L \\subset L' \\subset M wählen."
+          }
+        ]
+      }
+    },
+    {
+      "id": "Lemma 3.70",
+      "name": "Invarianz des ggT unter Körpererweiterung",
+      "latex": "Seien f, g \\in K[X] und L/K ein Erweiterungskörper. Dann gilt ggT_{K[X]}(f, g) = ggT_{L[X]}(f, g).",
+      "proof": "Wegen (a) + (b) = ggT(a, b) (siehe Lemma 2.29) existieren F_1, G_1 \\in K[X] mit F_1 f + G_1 g = ggT_{K[X]}(f, g) =: h_1 und F_2, G_2 \\in L[X] mit F_2 f + G_2 g = ggT_{L[X]}(f, g) =: h_2. Wegen h_1 \\mid f und h_1 \\mid g (in K[X] also auch in L[X]) gilt h_1 \\mid h_2 in L[X]. Analog: h_2 \\mid h_1.",
+      "assumes": [
+        "Polynomring",
+        "Körper"
+      ],
+      "proved": true,
+      "cluster": "separabilitaet",
+      "family": "Körper",
+      "summary": "ggT(f,g) invariant unter Körpererweiterung",
+      "prerequisites": [
+        "Seien f, g \\in K[X] und L/K ein Erweiterungskörper."
+      ],
+      "statement": "Dann gilt ggT_{K[X]}(f, g) = ggT_{L[X]}(f, g)."
+    },
+    {
+      "id": "Lemma 3.73",
+      "name": "Mehrfachnullstellen und Ableitung",
+      "latex": "Sei f \\in K[X] nicht-konstant. (i) Die mehrfachen Nullstellen von f (in einem algebraischen Abschluss \\bar{K} von K) sind genau die gemeinsamen Nullstellen von f und f', d.h. die Nullstellen von ggT(f, f'). (ii) Ist f irreduzibel, so hat f genau dann Mehrfachnullstellen wenn f' = 0 gilt.",
+      "proof": "(i) OE \\bar{K} = K und f normiert. Dann gilt f = (X - a_1) \\cdots (X - a_n) und die Produktregel liefert f' = \\sum_{i=1}^n (X - a_1) \\cdots (X - \\hat{a_i}) \\cdots (X - a_n), (\\hat{ } bedeutet XXX auslassen) und damit die Aussage. (ii) (hier nicht OE \\bar{K} = K). Sei f irreduzibel über K und a \\in \\bar{K} eine Nullstelle von f. Dann ist f das Minimalpolynom von a über K. Ist a auch Nullstelle von f' so gilt f \\mid f' und wegen deg f' < deg f folgt f' = 0. Ist f' = 0 so folgt aus (i) dass jede Nullstelle Mehrfachnullstelle ist.",
+      "assumes": [
+        "Polynomring",
+        "algebraisch abgeschlossen"
+      ],
+      "proved": true,
+      "cluster": "separabilitaet",
+      "family": "Körper",
+      "diagram": [
+        [
+          {
+            "n": "a mehrfache Nullstelle von f"
+          },
+          {
+            "a": "iff"
+          },
+          {
+            "n": "f(a) = f′(a) = 0"
+          }
+        ],
+        [
+          {
+            "n": "f irreduzibel, Mehrfachnullstelle"
+          },
+          {
+            "a": "iff"
+          },
+          {
+            "n": "f′ = 0"
+          }
+        ]
+      ],
+      "summary": "Mehrfachnullstellen genau Nullstellen von ggT(f,f′)",
+      "prerequisites": [
+        "Sei f \\in K[X] nicht-konstant."
+      ],
+      "statement": "(i) Die mehrfachen Nullstellen von f (in einem algebraischen Abschluss \\bar{K} von K) sind genau die gemeinsamen Nullstellen von f und f', d.h. die Nullstellen von ggT(f, f'). (ii) Ist f irreduzibel, so hat f genau dann Mehrfachnullstellen wenn f' = 0 gilt.",
+      "statement_list": {
+        "items": [
+          {
+            "label": "(i)",
+            "text": "Die mehrfachen Nullstellen von f (in einem algebraischen Abschluss \\bar{K} von K) sind genau die gemeinsamen Nullstellen von f und f', d.h. die Nullstellen von \\operatorname{ggT}(f, f')."
+          },
+          {
+            "label": "(ii)",
+            "text": "Ist f irreduzibel, so hat f genau dann Mehrfachnullstellen, wenn f' = 0 gilt."
+          }
+        ]
+      }
+    },
+    {
+      "id": "Korollar 3.75",
+      "name": "Separabilität in Charakteristik 0",
+      "latex": "Ist char(K) = 0, so ist jedes irreduzible Polynom separabel.",
+      "proof": "Ist char(K) = 0 und deg f ≥ 1, so gilt deg f' = deg f - 1, insbesondere f' ≠ 0.",
+      "assumes": [
+        "Charakteristik 0",
+        "irreduzibel/Primelement"
+      ],
+      "proved": true,
+      "cluster": "separabilitaet",
+      "family": "Körper",
+      "summary": "In char 0 ist jedes irreduzible Polynom separabel",
+      "prerequisites": [
+        "Ist char(K) = 0,"
+      ],
+      "statement": "so ist jedes irreduzible Polynom separabel."
+    },
+    {
+      "id": "Satz 3.78",
+      "name": "Vielfachheiten von Nullstellen irreduzibler Polynome in Charakteristik p",
+      "latex": "Sei char K = p > 0 und f \\in K[X] irreduzibel. Sei r \\in \\mathbb{N}_0 maximal mit der Eigenschaft, dass f ein Polynom in X^{p^r} ist, d.h. dass es ein g \\in K[X] mit f(X) = g(X^{p^r}) gibt. Dann hat jede Nullstelle von f die Vielfachheit p^r und g ist ein irreduzibles separables Polynom. Die Nullstellen von f sind genau die p^r-ten Wurzeln der Nullstellen von g.",
+      "proof": "Sei f = \\sum_{i=0}^n c_i X^i, f' = \\sum_{i=1}^n i c_i X^{i-1}. Dann gilt f' = 0 ⇔ i c_i = 0, i = 1, ..., n ⇔ c_i = 0 für alle i mit (p, i) = 1 ⇔ f(X) = h(X^p) für ein h \\in K[X]. Sei nun g wie im Satz. Dann gilt (obige Überlegung auf g anwenden) g' ≠ 0 wegen der Maximalität von r. Wäre g reduzibel, so auch f, daher ist g irreduzibel und separabel. Seien OE f und g normiert und a_i die Nullstellen von g in \\bar{K}, d.h. g(X) = \\prod_i (X - a_i), a_i \\in \\bar{K}. Ist dann b^{p^r}_i = a_i in \\bar{K} so gilt f(X) = \\prod_i (X^{p^r} - b^{p^r}_i) = \\prod_i (X - b_i)^{p^r}. Also haben die Nullstellen von f alle die Vielfachheit p^r und sind genau die p^r-ten Wurzeln der Nullstellen von g.",
+      "assumes": [
+        "Charakteristik p",
+        "irreduzibel/Primelement"
+      ],
+      "proved": true,
+      "cluster": "separabilitaet",
+      "family": "Körper",
+      "summary": "Nullstellen haben Vielfachheit p^r; g irreduzibel separabel",
+      "prerequisites": [
+        "Sei char K = p > 0 und f \\in K[X] irreduzibel. Sei r \\in \\mathbb{N}_0 maximal mit der Eigenschaft, dass f ein Polynom in X^{p^r} ist, d.h. dass es ein g \\in K[X] mit f(X) = g(X^{p^r}) gibt."
+      ],
+      "statement": "Dann hat jede Nullstelle von f die Vielfachheit p^r und g ist ein irreduzibles separables Polynom. Die Nullstellen von f sind genau die p^r-ten Wurzeln der Nullstellen von g."
+    },
+    {
+      "id": "Korollar 3.80",
+      "name": "Körper der Charakteristik 0 sind vollkommen",
+      "latex": "Jeder Körper der Charakteristik 0 ist vollkommen.",
+      "proof": "",
+      "assumes": [
+        "Charakteristik 0",
+        "Körper"
+      ],
+      "proved": false,
+      "note": "Kein Beweis in den Noten; folgt unmittelbar aus Korollar 3.75 (deg f′ = deg f − 1 in Charakteristik 0).",
+      "cluster": "separabilitaet",
+      "family": "Körper",
+      "summary": "Körper der Charakteristik 0 sind vollkommen",
+      "prerequisites": [],
+      "statement": "Jeder Körper der Charakteristik 0 ist vollkommen."
+    },
+    {
+      "id": "Lemma 3.84",
+      "name": "Separabilitätsgrad einfacher Erweiterungen",
+      "latex": "Sei K \\subset K(\\alpha) = L eine einfache, algebraische Körpererweiterung und f \\in K[X] das Minimalpolynom von \\alpha über K. Dann gilt (i) [L:K]_s = Anzahl der verschiedenen Nullstellen von f in \\bar{K}. (ii) \\alpha separabel über K \\Leftrightarrow [L:K] = [L:K]_s. (iii) Gilt char(K) = p > 0 und ist p^r die Vielfachheit der Nullstelle \\alpha von f, so folgt [L:K] = p^r [L:K]_s.",
+      "proof": "(i) ist eine Umformulierung von Lemma 3.37. (ii) \\alpha separabel ⇔ f hat keine Mehrfachnullstelle ⇔ f hat genau n = deg f verschiedene Nullstellen ⇔ n = [L:K]_s. Nach Satz 3.18 gilt aber n = [L:K]. (iii) Dies folgt aus Satz 3.78 und aus (i).",
+      "assumes": [
+        "Körpererweiterung",
+        "Minimalpolynom"
+      ],
+      "proved": true,
+      "cluster": "separabilitaet",
+      "family": "Körper",
+      "summary": "[L:K]_s = Anzahl verschiedener Nullstellen von f",
+      "prerequisites": [
+        "Sei K \\subset K(\\alpha) = L eine einfache, algebraische Körpererweiterung und f \\in K[X] das Minimalpolynom von \\alpha über K."
+      ],
+      "statement": "Dann gilt (i) [L:K]_s = Anzahl der verschiedenen Nullstellen von f in \\bar{K}. (ii) \\alpha separabel über K \\Leftrightarrow [L:K] = [L:K]_s. (iii) Gilt char(K) = p > 0 und ist p^r die Vielfachheit der Nullstelle \\alpha von f, so folgt [L:K] = p^r [L:K]_s.",
+      "statement_list": {
+        "items": [
+          {
+            "label": "(i)",
+            "text": "[L:K]_s = Anzahl der verschiedenen Nullstellen von f in \\bar{K}."
+          },
+          {
+            "label": "(ii)",
+            "text": "\\alpha separabel über K \\Leftrightarrow [L:K] = [L:K]_s."
+          },
+          {
+            "label": "(iii)",
+            "text": "Gilt \\operatorname{char}(K) = p > 0 und ist p^r die Vielfachheit der Nullstelle \\alpha von f, so folgt [L:K] = p^r [L:K]_s."
+          }
+        ]
+      }
+    },
+    {
+      "id": "Satz 3.85",
+      "name": "Multiplikativität des Separabilitätsgrads",
+      "latex": "Für M/L/K algebraisch gilt [M:K]_s = [M:L]_s \\cdot [L:K]_s.",
+      "proof": "Sei \\bar{K} ein algebraischer Abschluss von M. (\\bar{K} ist auch algebraischer Abschluss von L und von K). Es gelte Hom_K(L, \\bar{K}) = {\\sigma_i \\mid i \\in I}, Hom_L(M, \\bar{K}) = {\\tau_j \\mid j \\in J}. Für jedes i \\in I wählen wir gemäß Satz 3.38 einen K-Homomorphismus \\tilde{\\sigma}_i: \\bar{K} → \\bar{K}, der \\sigma_i fortsetzt. Nach Satz 3.60 sind die \\tilde{\\sigma}_i K-Automorphismen von \\bar{K}. Es genügt nun, die folgenden Aussagen zu zeigen. (1) Die Abbildungen \\tilde{\\sigma}_i ∘ \\tau_j: M → \\bar{K}, i \\in I, j \\in J, sind paarweise verschieden. (2) Hom_K(M, \\bar{K}) = {\\tilde{\\sigma}_i ∘ \\tau_j \\mid i \\in I, j \\in J}. Zu (1): Sei \\tilde{\\sigma}_i ∘ \\tau_j = \\tilde{\\sigma}_{i'} ∘ \\tau_{j'}. Wegen \\tau_j|_L = id_L = \\tau_{j'}|_L gilt \\sigma_i = (\\tilde{\\sigma}_i ∘ \\tau_j)|_L = (\\tilde{\\sigma}_{i'} ∘ \\tau_{j'})|_L = \\sigma_{i'}, also i = i'. Also gilt \\tilde{\\sigma}_i = \\tilde{\\sigma}_{i'} und folglich \\tau_j = \\tau_{j'}. Zu (2): Sei nun \\tau: M → \\bar{K} ein K-Homomorphismus. Es gilt \\tau|_L \\in Hom_K(L, \\bar{K}) also \\tau|_L = \\sigma_i für ein i \\in I. Dann ist \\tilde{\\sigma}_i^{-1} ∘ \\tau \\in Hom_L(M, \\bar{K}), d.h. es existiert ein j \\in J mit \\tilde{\\sigma}_i^{-1} ∘ \\tau = \\tau_j. Dann gilt \\tau = \\tilde{\\sigma}_i ∘ \\tau_j.",
+      "assumes": [
+        "Körpererweiterung"
+      ],
+      "proved": true,
+      "cluster": "separabilitaet",
+      "family": "Körper",
+      "summary": "[M:K]_s = [M:L]_s·[L:K]_s",
+      "prerequisites": [
+        "Für M/L/K algebraisch"
+      ],
+      "statement": "gilt [M:K]_s = [M:L]_s \\cdot [L:K]_s."
+    },
+    {
+      "id": "Satz 3.86",
+      "name": "p-Potenzfaktor zwischen Grad und Separabilitätsgrad",
+      "latex": "Es sei K \\subset L eine endliche Körpererweiterung. (i) Falls char(K) = 0, so gilt [L:K] = [L:K]_s. (ii) Falls char(K) = p > 0, so existiert ein r \\in \\mathbb{N}_0 mit [L:K] = p^r [L:K]_s. Insbesondere teilt [L:K]_s stets [L:K].",
+      "proof": "Ist L = K(a)/K einfach, so folgt dies aus Lemma 3.84. Der allgemeine Fall L = K(a_1, ..., a_n)/K folgt hieraus per Induktion nach n mithilfe der Gradformeln Satz 3.85 und Satz 3.13.",
+      "assumes": [
+        "endlich [L:K]",
+        "Charakteristik 0",
+        "Charakteristik p"
+      ],
+      "proved": true,
+      "cluster": "separabilitaet",
+      "family": "Körper",
+      "summary": "[L:K] = p^r·[L:K]_s in char p; char 0: [L:K]=[L:K]_s",
+      "prerequisites": [
+        "Es sei K \\subset L eine endliche Körpererweiterung."
+      ],
+      "statement": "(i) Falls char(K) = 0, so gilt [L:K] = [L:K]_s. (ii) Falls char(K) = p > 0, so existiert ein r \\in \\mathbb{N}_0 mit [L:K] = p^r [L:K]_s. Insbesondere teilt [L:K]_s stets [L:K].",
+      "statement_list": {
+        "after": "Insbesondere teilt [L:K]_s stets [L:K].",
+        "items": [
+          {
+            "label": "(i)",
+            "text": "Falls \\operatorname{char}(K) = 0, so gilt [L:K] = [L:K]_s."
+          },
+          {
+            "label": "(ii)",
+            "text": "Falls \\operatorname{char}(K) = p > 0, so existiert ein r \\in \\mathbb{N}_0 mit [L:K] = p^r [L:K]_s."
+          }
+        ]
+      }
+    },
+    {
+      "id": "Satz 3.87",
+      "name": "Kriterien für Separabilität endlicher Erweiterungen",
+      "latex": "Sei L/K endlich. Dann sind äquivalent (i) L/K ist separabel. (ii) Es gibt über K separable Elemente a_1, ..., a_n mit L = K(a_1, ..., a_n). (iii) [L:K]_s = [L:K].",
+      "proof": "(i) ⇒ (ii) ist trivial. (ii) ⇒ (iii) K \\subset K(a_1) \\subset K(a_1, a_2) \\subset \\cdots \\subset K(a_1, ..., a_n) = L sind jeweils einfache Erweiterungen und für alle i ist a_i separabel über K(a_1, ..., a_{i-1}). Wir erhalten die Gleichung in (iii) aus Lemma 3.84 und den Gradformeln Satz 3.13, Satz 3.85. (iii) ⇒ (i). Sei a \\in L beliebig. Z.z. a separabel /K. OE sei char(K) = p > 0. Sei f \\in K[X] das Minimalpolynom von a. Nach Satz 3.78 existiert ein r \\in \\mathbb{N}_0 so dass jede Nullstelle von f die Vielfachheit p^r hat. Z.z. r = 0. Es gilt nach Lemma 3.84 [K(a):K] = p^r [K(a):K]_s. Wir erhalten [L:K]_s = [L:K] = [L:K(a)][K(a):K] ≥ [L:K(a)]_s \\cdot p^r \\cdot [K(a):K]_s = p^r [L:K]_s, und es folgt r = 0.",
+      "assumes": [
+        "endlich [L:K]",
+        "separabel"
+      ],
+      "proved": true,
+      "cluster": "separabilitaet",
+      "family": "Körper",
+      "diagram": [
+        [
+          {
+            "n": "L/K separabel"
+          },
+          {
+            "a": "iff"
+          },
+          {
+            "n": "L = K(α₁,…,αₙ), αᵢ separabel"
+          },
+          {
+            "a": "iff"
+          },
+          {
+            "n": "[L:K]ₛ = [L:K]"
+          }
+        ]
+      ],
+      "summary": "Separabel ⟺ [L:K]_s=[L:K] ⟺ von Separablen erzeugt",
+      "prerequisites": [
+        "Sei L/K endlich."
+      ],
+      "statement": "Dann sind äquivalent (i) L/K ist separabel. (ii) Es gibt über K separable Elemente a_1, ..., a_n mit L = K(a_1, ..., a_n). (iii) [L:K]_s = [L:K].",
+      "equiv_intro": "Dann sind äquivalent:",
+      "equiv_items": [
+        {
+          "label": "(i)",
+          "text": "L/K ist separabel."
+        },
+        {
+          "label": "(ii)",
+          "text": "Es gibt über K separable Elemente a_1, \\ldots, a_n mit L = K(a_1, \\ldots, a_n)."
+        },
+        {
+          "label": "(iii)",
+          "text": "[L:K]_s = [L:K]."
+        }
+      ]
+    },
+    {
+      "id": "Korollar 3.88",
+      "name": "Endliche Erweiterungen vom Grad prim zu p sind separabel",
+      "latex": "Sei char(K) = p > 0 und [L:K] endlich und nicht durch p teilbar. Dann ist L/K separabel.",
+      "proof": "[L:K] = p^r [L:K]_s, also r = 0.",
+      "assumes": [
+        "Charakteristik p",
+        "endlich [L:K]"
+      ],
+      "proved": true,
+      "cluster": "separabilitaet",
+      "family": "Körper",
+      "summary": "[L:K] nicht durch p teilbar ⟹ L/K separabel",
+      "prerequisites": [
+        "Sei char(K) = p > 0 und [L:K] endlich und nicht durch p teilbar."
+      ],
+      "statement": "Dann ist L/K separabel."
+    },
+    {
+      "id": "Korollar 3.89",
+      "name": "Separabilität bei Erzeugung durch separable Elemente",
+      "latex": "Sei L/K algebraisch, (a_i)_{i \\in I} eine Familie von Elementen aus L und L = K((a_i)_{i \\in I}). Dann sind äquivalent: (i) L/K ist separabel. (ii) a_i ist separabel über K für alle i. Sind die Bedingungen erfüllt, so gilt [L:K] = [L:K]_s.",
+      "proof": "Jedes a \\in L liegt schon in K(a_{i_1}, ..., a_{i_n}) für gewisse i_1, ..., i_n \\in I. Daher gilt (i) ⇔ (ii). Im Fall [L:K] < ∞ folgt [L:K] = [L:K]_s. Sei [L:K] = ∞, und E \\subset L ein Teilkörper mit [E:K] < ∞. Dann ist auch E/K separabel, also folgt [L:K]_s ≥ [E:K]_s = [E:K]. Da wir E mit beliebig großem Grad [E:K] wählen können, folgt [L:K]_s = ∞.",
+      "assumes": [
+        "Körpererweiterung",
+        "separabel"
+      ],
+      "proved": true,
+      "cluster": "separabilitaet",
+      "family": "Körper",
+      "diagram": [
+        [
+          {
+            "n": "L = K((aᵢ)), algebraisch"
+          },
+          {
+            "a": "iff"
+          },
+          {
+            "n": "alle aᵢ separabel über K"
+          }
+        ]
+      ],
+      "summary": "L/K separabel ⟺ alle a_i separabel über K",
+      "prerequisites": [
+        "Sei L/K algebraisch, (a_i)_{i \\in I} eine Familie von Elementen aus L und L = K((a_i)_{i \\in I})."
+      ],
+      "statement": "Dann sind äquivalent: (i) L/K ist separabel. (ii) a_i ist separabel über K für alle i. Sind die Bedingungen erfüllt, so gilt [L:K] = [L:K]_s.",
+      "equiv_intro": "Dann sind äquivalent:",
+      "equiv_items": [
+        {
+          "label": "(i)",
+          "text": "L/K ist separabel."
+        },
+        {
+          "label": "(ii)",
+          "text": "a_i ist separabel über K für alle i."
+        }
+      ],
+      "equiv_after": "Sind die Bedingungen erfüllt, so gilt [L:K] = [L:K]_s."
+    },
+    {
+      "id": "Korollar 3.90",
+      "name": "Transitivität der Separabilität",
+      "latex": "Es seien M/L/K algebraische Körpererweiterungen. Dann ist M/K genau dann separabel, wenn M/L und L/K separabel sind.",
+      "proof": "Die Implikation „M/K separabel ⇒ M/L separabel + L/K separabel\" folgt direkt aus den Definitionen. Seien nun M/L und L/K separabel. Sei a \\in M beliebig und f = X^n + c_{n-1} X^{n-1} \\cdots + c_0 \\in L[X] das Minimalpolynom von a über L. Sei L' = K(c_0, ..., c_{n-1}). Da M/L separabel ist, ist f separabel. Also ist L'(a)/L' separabel und wegen L' \\subset L ist auch L'/K separabel. Beide Erweiterungen L'(a)/L' und L'/K sind endlich. Es folgt [L'(a):K] = [L'(a):L'] \\cdot [L':K] = [L'(a):L']_s \\cdot [L':K]_s = [L'(a):K]_s. Also ist L'(a)/K separabel, insbesondere ist a separabel über K.",
+      "assumes": [
+        "Körpererweiterung",
+        "separabel"
+      ],
+      "proved": true,
+      "cluster": "separabilitaet",
+      "family": "Körper",
+      "diagram": [
+        [
+          {
+            "n": "M/K separabel"
+          },
+          {
+            "a": "iff"
+          },
+          {
+            "n": "M/L separabel"
+          },
+          {
+            "a": "and"
+          },
+          {
+            "n": "L/K separabel"
+          }
+        ]
+      ],
+      "summary": "Separabilität ist transitiv",
+      "prerequisites": [
+        "Es seien M/L/K algebraische Körpererweiterungen."
+      ],
+      "statement": "Dann ist M/K genau dann separabel, wenn M/L und L/K separabel sind."
+    },
+    {
+      "id": "Satz 3.93",
+      "name": "Existenz und Eindeutigkeit des separablen Abschlusses",
+      "latex": "Sei K ein Körper. Dann gibt es einen separabel abgeschlossenen Erweiterungskörper K^{sep} von K, so dass K^{sep}/K algebraisch und separabel ist. Man nennt K^{sep} einen separablen Abschluss von K. K^{sep} ist bis auf (unkanonische) K-Isomorphie eindeutig bestimmt.",
+      "proof": "Sei \\bar{K} ein algebraischer Abschluss von K und K^{sep} = {a \\in \\bar{K} \\mid a separabel über K}. K^{sep} ist ein Körper (adjungiere alle separablen Elemente aus \\bar{K} zu K), algebraisch und separabel über K und besitzt keine separable Erweiterung. Eindeutigkeit: K^{sep} ist ein Zerfällungskörper der Familie der separablen Polynome über K und nach Korollar 3.59 eindeutig bis auf K-Isomorphie.",
+      "assumes": [
+        "Körper",
+        "algebraisch",
+        "separabel"
+      ],
+      "proved": true,
+      "cluster": "separabilitaet",
+      "family": "Körper",
+      "summary": "Existenz und Eindeutigkeit des separablen Abschlusses K^sep",
+      "prerequisites": [
+        "Sei K ein Körper."
+      ],
+      "statement": "Dann gibt es einen separabel abgeschlossenen Erweiterungskörper K^{sep} von K, so dass K^{sep}/K algebraisch und separabel ist. Man nennt K^{sep} einen separablen Abschluss von K. K^{sep} ist bis auf (unkanonische) K-Isomorphie eindeutig bestimmt."
+    },
+    {
+      "id": "Lemma 3.95",
+      "name": "Struktur endlicher Körper",
+      "latex": "Sei F ein endlicher Körper. Dann gilt char(F) = p > 0 für eine Primzahl p. Der Primkörper von F ist \\mathbb{F}_p und F enthält genau q = p^n Elemente, wobei n = [F:\\mathbb{F}_p]. F ist Zerfällungskörper des Polynoms X^q - X über \\mathbb{F}_p. Die Erweiterung F/\\mathbb{F}_p ist daher normal.",
+      "proof": "F endlich ⇒ P(F) endlich ⇒ P(F) = \\mathbb{F}_p für eine Primzahl p (nach Lemma 3.6). F endlich ⇒ [F:\\mathbb{F}_p] =: n < ∞. Es ist F ist n-dimensionaler \\mathbb{F}_p-Vektorraum, also #F = p^n =: q. Folglich gilt #F^× = q - 1, also a^{q-1} = 1 für alle a \\in F^×, und a^q - a = 0 für alle a \\in F. Das Polynom X^q - X hat also über F genau q verschiedene Nullstellen, d.h. es zerfällt vollständig in Linearfaktoren. Also ist F ein Zerfällungskörper von X^q - X über \\mathbb{F}_p.",
+      "assumes": [
+        "endlicher Körper",
+        "Charakteristik p",
+        "Zerfällungskörper"
+      ],
+      "proved": true,
+      "cluster": "endliche-koerper",
+      "family": "Körper",
+      "summary": "|F|=p^n, Zerfällungskörper von X^q−X, normal über 𝔽ₚ",
+      "prerequisites": [
+        "Sei F ein endlicher Körper."
+      ],
+      "statement": "Dann gilt char(F) = p > 0 für eine Primzahl p. Der Primkörper von F ist \\mathbb{F}_p und F enthält genau q = p^n Elemente, wobei n = [F:\\mathbb{F}_p]. F ist Zerfällungskörper des Polynoms X^q - X über \\mathbb{F}_p. Die Erweiterung F/\\mathbb{F}_p ist daher normal."
+    },
+    {
+      "id": "Satz 3.96",
+      "name": "Existenz und Eindeutigkeit endlicher Körper",
+      "latex": "Sei p eine Primzahl. Dann existiert zu jedem n \\in \\mathbb{N} ein Erweiterungskörper \\mathbb{F}_q/\\mathbb{F}_p mit q = p^n Elementen. \\mathbb{F}_q ist als Zerfällungskörper des Polynoms X^q - X bis auf Isomorphie eindeutig bestimmt, \\mathbb{F}_q besteht genau aus den (q vielen) Nullstellen von X^q - X. Jeder endliche Körper der Charakteristik p ist zu genau einem Körper des Typus \\mathbb{F}_q isomorph.",
+      "proof": "Sei f = X^q - X \\in \\mathbb{F}_p[X]. Wegen f' = -1 hat f keine Mehrfachnullstellen, also genau q Nullstellen in einem algebraischen Abschluss \\bar{\\mathbb{F}}_p von \\mathbb{F}_p. Sind dann a, b \\in \\bar{\\mathbb{F}}_p zwei Nullstellen von f, so gilt (a ± b)^q = a^q ± b^q = a ± b, so dass a ± b wieder Nullstelle von f ist. Genauso gilt (ab)^q = a^q b^q = ab und für b ≠ 0 ist mit b auch b^{-1} Nullstelle von f. Daher bilden die q vielen Nullstellen von f einen Teilkörper in \\bar{\\mathbb{F}}_p, den in \\bar{\\mathbb{F}}_p gebildeten Zerfällungskörper von X^q - X. Die Eindeutigkeitsaussagen folgen aus Lemma 3.95.",
+      "assumes": [
+        "endlicher Körper",
+        "Charakteristik p",
+        "Zerfällungskörper"
+      ],
+      "proved": true,
+      "cluster": "endliche-koerper",
+      "family": "Körper",
+      "summary": "𝔽_q existiert eindeutig als Zerfällungskörper von X^q−X",
+      "prerequisites": [
+        "Sei p eine Primzahl."
+      ],
+      "statement": "Dann existiert zu jedem n \\in \\mathbb{N} ein Erweiterungskörper \\mathbb{F}_q/\\mathbb{F}_p mit q = p^n Elementen. \\mathbb{F}_q ist als Zerfällungskörper des Polynoms X^q - X bis auf Isomorphie eindeutig bestimmt, \\mathbb{F}_q besteht genau aus den (q vielen) Nullstellen von X^q - X. Jeder endliche Körper der Charakteristik p ist zu genau einem Körper des Typus \\mathbb{F}_q isomorph."
+    },
+    {
+      "id": "Satz 3.97",
+      "name": "Multiplikative Gruppe endlicher Körper ist zyklisch",
+      "latex": "Sei q = p^n. Die multiplikative Gruppe \\mathbb{F}_q^× von \\mathbb{F}_q ist zyklisch (von der Ordnung q - 1).",
+      "proof": "Satz 3.97 folgt als Spezialfall aus dem folgenden Satz 3.99: F_q^× ist eine endliche Untergruppe von K^× (K ein Zerfällungskörper von X^q − X).",
+      "assumes": [
+        "endlicher Körper",
+        "zyklische Gruppe"
+      ],
+      "proved": true,
+      "cluster": "endliche-koerper",
+      "family": "Körper",
+      "summary": "𝔽_q^× ist zyklisch der Ordnung q−1",
+      "prerequisites": [
+        "Sei q = p^n."
+      ],
+      "statement": "Die multiplikative Gruppe \\mathbb{F}_q^× von \\mathbb{F}_q ist zyklisch (von der Ordnung q - 1)."
+    },
+    {
+      "id": "Satz 3.99",
+      "name": "Endliche Untergruppen von Körpern sind zyklisch",
+      "latex": "Sei K ein Körper und H \\subset K^× eine endliche Untergruppe. Dann ist H zyklisch.",
+      "proof": "Nach dem Hauptsatz über endlich erzeugte abelsche Gruppen gilt H ≅ \\mathbb{Z}/a_1\\mathbb{Z} ⊕ \\cdots ⊕ \\mathbb{Z}/a_r\\mathbb{Z}, mit a_1 \\mid a_2 \\mid \\cdots \\mid a_r und a_1 \\cdots a_r = h := #H. Insbesondere gilt x^{a_r} = 1 für jedes der h vielen Elemente x \\in H. Da die Gleichung X^{a_r} - 1 = 0 in K höchstens a_r viele Nullstellen hat, folgt h ≤ a_r und wegen h = a_1 \\cdots a_r folgt a_r = h, a_1 = ... = a_{r-1} = 1, und H ist zyklisch.",
+      "assumes": [
+        "endliche Gruppe",
+        "Körper",
+        "zyklische Gruppe"
+      ],
+      "proved": true,
+      "cluster": "endliche-koerper",
+      "family": "Körper",
+      "summary": "Endliche Untergruppen von K^× sind zyklisch",
+      "prerequisites": [
+        "Sei K ein Körper und H \\subset K^× eine endliche Untergruppe."
+      ],
+      "statement": "Dann ist H zyklisch."
+    },
+    {
+      "id": "Lemma 3.16",
+      "name": "Minimalpolynom",
+      "latex": "Sei K \\subset L eine Körpererweiterung und \\alpha \\in L algebraisch über K. Dann existiert ein eindeutig bestimmtes normiertes Polynom kleinsten Grades f \\in K[X] mit f(\\alpha) = 0; für den Substitutionshomomorphismus \\varphi \\colon K[X] \\to L,\\ g \\mapsto g(\\alpha) gilt \\Kern(\\varphi) = (f). Insbesondere ist (f) ein Primideal, also f irreduzibel. Man nennt f das Minimalpolynom von \\alpha.",
+      "proof": "g(α) = 0 ⇔ g ∈ Kern(φ). Kern(φ) ist ein Primideal ≠ (0) im Hauptidealring K[X], also von der Form (f) mit einem eindeutig bestimmten normierten irreduziblen Polynom f.",
+      "assumes": [
+        "algebraisch",
+        "Minimalpolynom"
+      ],
+      "proved": true,
+      "cluster": "grad-algebraisch",
+      "family": "Körper",
+      "summary": "Minimalpolynom eindeutig, irreduzibel; Kern φ = (f)",
+      "prerequisites": [
+        "Sei K \\subset L eine Körpererweiterung und \\alpha \\in L algebraisch über K."
+      ],
+      "statement": "Dann existiert ein eindeutig bestimmtes normiertes Polynom kleinsten Grades f \\in K[X] mit f(\\alpha) = 0; für den Substitutionshomomorphismus \\varphi \\colon K[X] \\to L,\\ g \\mapsto g(\\alpha) gilt \\Kern(\\varphi) = (f). Insbesondere ist (f) ein Primideal, also f irreduzibel. Man nennt f das Minimalpolynom von \\alpha."
+    },
+    {
+      "id": "Satz 2.40",
+      "name": "Lemma von Gauß (v_p)",
+      "latex": "Es sei R ein faktorieller Ring und p \\in R ein Primelement. Dann gilt für f, g \\in Q(R)[T]: \\quad v_p(fg) = v_p(f) + v_p(g).",
+      "proof": "1. Die Gleichung ist richtig, falls f oder g konstant ist (eindeutige Primzerlegung in R). 2. Nach Schritt 1 können wir f und g mit Konstanten ≠ 0 aus R multiplizieren, also o.E. f, g ∈ R[T]. 3. Dividiert man f durch den ggT seiner Koeffizienten, erhält man v_p(f) = 0. Analog v_p(g) = 0. Also z.z.: f, g ∈ R[T] und v_p(f) = 0 = v_p(g) ⇒ v_p(fg) = 0. Wir betrachten den natürlichen Projektionshomomorphismus φ : R[T] ↠ R/(p)[T] mit Kern(φ) = {h ∈ R[T] | v_p(h) > 0}. Wegen v_p(f) = 0 = v_p(g) gilt φ(f) ≠ 0, φ(g) ≠ 0. Da p Primelement ist, ist R/(p) nullteilerfrei und nach Korollar 2.32 auch R/(p)[T]. Wir erhalten 0 ≠ φ(f)φ(g) = φ(fg). Also fg ∉ Kern(φ), v_p(fg) = 0.",
+      "assumes": [
+        "faktoriell",
+        "irreduzibel/Primelement",
+        "Polynomring"
+      ],
+      "proved": true,
+      "cluster": "faktoriell-polynome",
+      "family": "Ringe",
+      "summary": "vₚ(fg) = vₚ(f) + vₚ(g) (Lemma von Gauß)",
+      "prerequisites": [
+        "Es sei R ein faktorieller Ring und p \\in R ein Primelement."
+      ],
+      "statement": "Dann gilt für f, g \\in Q(R)[T]: \\quad v_p(fg) = v_p(f) + v_p(g)."
+    },
+    {
+      "id": "Korollar 3.100",
+      "latex": "Es seien q=p^n und q\\prime=p^{n\\prime} für eine Primzahl p und n,n\\prime\\in\\mathbb{N}. Dann ist \\mathbb{F}_q\\subset\\mathbb{F}_{q\\prime} genau dann, wenn n\\mid n\\prime. Erweiterungen dieses Typs sind bis auf Isomorphie die einzigen Erweiterungen zwischen endlichen Körpern der Charakteristik p.",
+      "prerequisites": [
+        "Seien q=p^n und q′=p^{n′} für eine Primzahl p und n,n′∈ℕ."
+      ],
+      "statement": "Dann gilt \\mathbb{F}_q\\subset\\mathbb{F}_{q\\prime} genau dann, wenn n\\mid n\\prime. Bis auf Isomorphie sind dies die einzigen Erweiterungen zwischen endlichen Körpern der Charakteristik p.",
+      "proof": "Ist \\mathbb{F}_q\\subset\\mathbb{F}_{q\\prime} und m=[\\mathbb{F}_{q\\prime}:\\mathbb{F}_q], so ist p^{n\\prime}=p^{nm}, also n\\mid n′. Gilt umgekehrt n′=nm, so folgt aus a^q=a auch a^{q′}=a; damit liegt \\mathbb{F}_q in \\mathbb{F}_{q′}. Die letzte Aussage folgt durch Einbettung beider endlicher Körper in einen algebraischen Abschluss von \\mathbb{F}_p.",
+      "proved": true,
+      "summary": "Inklusion endlicher Körper",
+      "cluster": "endliche-koerper",
+      "family": "Körper",
+      "assumes": [
+        "endlicher Körper"
+      ]
+    },
+    {
+      "id": "Korollar 3.101",
+      "latex": "Jede algebraische Erweiterung eines endlichen Körpers ist separabel und normal. Insbesondere sind endliche Körper vollkommen.",
+      "prerequisites": [
+        "Sei K/F eine algebraische Erweiterung und F ein endlicher Körper."
+      ],
+      "statement": "Jede algebraische Erweiterung eines endlichen Körpers ist separabel und normal. Insbesondere sind endliche Körper vollkommen.",
+      "proof": "Für endliche K=\\mathbb{F}_q ist K Zerfällungskörper des separablen Polynoms X^q-X. Im allgemeinen Fall schöpfen wir K durch endliche Erweiterungen von F aus.",
+      "proved": true,
+      "summary": "Endliche Körper sind vollkommen",
+      "cluster": "endliche-koerper",
+      "family": "Körper",
+      "assumes": [
+        "endlicher Körper"
+      ]
+    },
+    {
+      "id": "Satz 3.102",
+      "latex": "Sei \\mathbb{F}_q ein endlicher Körper, q=p^r, sowie F/\\mathbb{F}_q eine endliche Körpererweiterung vom Grad n. Dann ist \\operatorname{Aut}_{\\mathbb{F}_q}(F) eine zyklische Gruppe der Ordnung n und wird vom relativen Frobeniusautomorphismus \\sigma^r:F\\to F, a\\mapsto a^q, erzeugt.",
+      "prerequisites": [
+        "Sei \\mathbb{F}_q ein endlicher Körper mit q=p^r.",
+        "F/\\mathbb{F}_q sei eine endliche Körpererweiterung vom Grad n."
+      ],
+      "statement": "Dann ist \\operatorname{Aut}_{\\mathbb{F}_q}(F) zyklisch von Ordnung n und wird vom relativen Frobeniusautomorphismus \\sigma^r:F\\to F,\\ a\\mapsto a^q, erzeugt.",
+      "proof": "Nach Korollar 3.101 ist F/\\mathbb{F}_q normal und separabel, also hat die Automorphismengruppe n Elemente. Der relative Frobenius liegt in dieser Gruppe. Hätte er Ordnung kleiner als n, so wären alle Elemente von F Nullstellen eines Polynoms X^{p^e}-X mit p^e<|F|, ein Widerspruch.",
+      "proved": true,
+      "summary": "Galoisgruppe endlicher Körpererweiterungen",
+      "cluster": "endliche-koerper",
+      "family": "Körper",
+      "assumes": [
+        "endlicher Körper"
+      ]
+    },
+    {
+      "id": "Lemma 3.104",
+      "latex": "Ein Polynom f\\in K[X] ist genau dann rein inseparabel, wenn es bis auf einen Faktor in K^\\times eine Potenz eines Polynoms der Form X^{p^n}-c mit n\\in\\mathbb{N}_0 und c\\in K ist.",
+      "prerequisites": [
+        "K sei ein Körper mit \\operatorname{char}(K)=p>0."
+      ],
+      "statement": "Ein Polynom f\\in K[X] ist genau dann rein inseparabel, wenn es bis auf einen Faktor in K^\\times eine Potenz eines Polynoms der Form X^{p^n}-c mit n\\in\\mathbb{N}_0 und c\\in K ist.",
+      "proof": "Für ein rein inseparables f ist sein Minimalpolynom über einer Nullstelle nach Satz 3.78 eine Potenz-in-p-Substitution eines separablen irreduziblen Polynoms. Da es nur eine Nullstelle hat, ist dieses Polynom X-c. Die Umkehrung folgt daraus, dass X^{p^n}-c genau eine Nullstelle in einem algebraischen Abschluss hat.",
+      "proved": true,
+      "summary": "Kriterium für rein inseparable Polynome",
+      "cluster": "grad-algebraisch",
+      "family": "Körper",
+      "assumes": [
+        "Charakteristik p"
+      ]
+    },
+    {
+      "id": "Lemma 3.106",
+      "latex": "Jede rein inseparable Körpererweiterung ist normal.",
+      "prerequisites": [
+        "L/K sei eine rein inseparable Körpererweiterung."
+      ],
+      "statement": "Jede rein inseparable Körpererweiterung ist normal.",
+      "proof": "Schreibe L=K((a_i)_{i\\in I}) und sei f_i das Minimalpolynom von a_i über K. Wegen der Rein-Inseparabilität ist f_i=(X-a_i)^{p^{n_i}} in L[X]. Somit zerfallen alle f_i vollständig in L und L ist Zerfällungskörper dieser Familie.",
+      "proved": true,
+      "summary": "Rein inseparabel impliziert normal",
+      "cluster": "grad-algebraisch",
+      "family": "Körper",
+      "assumes": [
+        "algebraisch"
+      ]
+    },
+    {
+      "id": "Satz 3.107",
+      "latex": "Sei L/K algebraisch. Es sind äquivalent: (i) L/K ist rein inseparabel. (ii) L=K((a_i)_{i\\in I}) mit a_i rein inseparabel über K für alle i. (iii) [L:K]_s=1. (iv) Zu jedem a\\in L gibt es ein n\\in\\mathbb{N}_0 mit a^{p^n}\\in K.",
+      "prerequisites": [
+        "L/K sei algebraisch."
+      ],
+      "statement": "Es sind die folgenden Bedingungen äquivalent.",
+      "proof": "(i)⇒(ii) ist klar. Für (ii)⇒(iii) ist jeder K-Homomorphismus durch seine Werte auf den Erzeugern bestimmt; deren Minimalpolynome haben je nur eine Nullstelle. Für (iii)⇒(iv) hat K(a)/K Separabilitätsgrad 1, also ist das Minimalpolynom von a eine Potenz von X^{p^n}-c. Für (iv)⇒(i) teilt das Minimalpolynom von a ein Polynom X^{p^n}-c und hat daher genau eine Nullstelle.",
+      "proved": true,
+      "summary": "Vier Kriterien für rein inseparable Erweiterungen",
+      "cluster": "grad-algebraisch",
+      "family": "Körper",
+      "assumes": [
+        "algebraisch"
+      ],
+      "equiv_intro": "Es sind äquivalent:",
+      "equiv_items": [
+        {
+          "label": "(i)",
+          "text": "L/K ist rein inseparabel."
+        },
+        {
+          "label": "(ii)",
+          "text": "L=K((a_i)_{i\\in I}) mit a_i rein inseparabel über K für alle i."
+        },
+        {
+          "label": "(iii)",
+          "text": "[L:K]_s=1."
+        },
+        {
+          "label": "(iv)",
+          "text": "Zu jedem a\\in L gibt es ein n\\in\\mathbb{N}_0 mit a^{p^n}\\in K."
+        }
+      ]
+    },
+    {
+      "id": "Bemerkung 3.108",
+      "latex": "Jede endliche rein inseparable Körpererweiterung hat einen p-Potenzgrad.",
+      "prerequisites": [
+        "Die Charakteristik sei p>0."
+      ],
+      "statement": "Jede endliche rein inseparable Körpererweiterung hat einen p-Potenzgrad.",
+      "proof": "Für eine endliche rein inseparable Erweiterung gilt [L:K]_s=1 nach Satz 3.107. Daher ist [L:K] eine Potenz von p.",
+      "proved": true,
+      "summary": "Grad rein inseparabler Erweiterungen",
+      "cluster": "grad-algebraisch",
+      "family": "Körper",
+      "assumes": [
+        "Charakteristik p"
+      ]
+    },
+    {
+      "id": "Korollar 3.109",
+      "latex": "Ist L/K sowohl separabel als auch rein inseparabel, so gilt L=K.",
+      "prerequisites": [
+        "L/K sei sowohl separabel als auch rein inseparabel."
+      ],
+      "statement": "Dann gilt L=K.",
+      "proof": "Nach Satz 3.107 ist [L:K]_s=1. Wegen der Separabilität ist [L:K]=[L:K]_s=1, also L=K.",
+      "proved": true,
+      "summary": "Separabel und rein inseparabel zugleich",
+      "cluster": "grad-algebraisch",
+      "family": "Körper",
+      "assumes": [
+        "separabel"
+      ]
+    },
+    {
+      "id": "Korollar 3.110",
+      "latex": "Seien M/L/K algebraische Körpererweiterungen. Dann ist M/K genau dann rein inseparabel, wenn M/L und L/K rein inseparabel sind.",
+      "prerequisites": [
+        "Seien M/L/K algebraische Körpererweiterungen."
+      ],
+      "statement": "M/K ist genau dann rein inseparabel, wenn M/L und L/K rein inseparabel sind.",
+      "proof": "Nach Satz 3.85 gilt [M:K]_s=[M:L]_s[L:K]_s. Nun folgt die Äquivalenz aus Satz 3.107.",
+      "proved": true,
+      "summary": "Rein-Inseparabilität in Türmen",
+      "cluster": "grad-algebraisch",
+      "family": "Körper",
+      "assumes": [
+        "algebraisch"
+      ]
+    },
+    {
+      "id": "Satz 3.111",
+      "latex": "Sei L/K algebraisch. Dann existiert ein eindeutig bestimmter Zwischenkörper K\\subset K_s\\subset L, so dass L/K_s rein inseparabel und K_s/K separabel ist. Es ist K_s={a\\in L\\mid a\\text{ separabel über }K}, [L:K]_s=[K_s:K]. Ist L/K normal, so ist auch K_s/K normal.",
+      "prerequisites": [
+        "L/K sei eine algebraische Körpererweiterung."
+      ],
+      "statement": "Dann gibt es einen eindeutig bestimmten Zwischenkörper K\\subset K_s\\subset L, für den L/K_s rein inseparabel und K_s/K separabel ist. Dabei gilt K_s={a\\in L\\mid a\\text{ separabel über }K} und [L:K]_s=[K_s:K]. Ist L/K normal, so ist auch K_s/K normal.",
+      "proof": "Setze K_s={a\\in L\\mid a\\text{ separabel über }K}. Korollar 3.89 zeigt, dass K_s ein Körper und die maximale separable Teilerweiterung ist. Mit Satz 3.78 folgt, dass L/K_s rein inseparabel ist. Der Grad folgt aus der Multiplikativität des Separabilitätsgrades. Eindeutigkeit folgt aus Korollar 3.109. Im normalen Fall setzt sich jeder K-Homomorphismus K_s→L zu einem Automorphismus von L fort; die Eindeutigkeit von K_s liefert die Normalität.",
+      "proved": true,
+      "summary": "Maximal separabler Zwischenkörper",
+      "cluster": "separabilitaet",
+      "family": "Körper",
+      "assumes": [
+        "algebraisch"
+      ]
+    },
+    {
+      "id": "Satz 3.112",
+      "latex": "Sei L/K eine normale algebraische Erweiterung. Dann gibt es einen eindeutig bestimmten Zwischenkörper K\\subset K_i\\subset L, so dass L/K_i separabel und K_i/K rein inseparabel ist.",
+      "prerequisites": [
+        "L/K sei eine normale algebraische Körpererweiterung."
+      ],
+      "statement": "Dann existiert ein eindeutig bestimmter Zwischenkörper K\\subset K_i\\subset L, so dass L/K_i separabel und K_i/K rein inseparabel ist.",
+      "proof": "Setze K_i={a\\in L\\mid \\sigma(a)=a\\text{ für alle }\\sigma\\in\\operatorname{Aut}_K(L)}. Dieser Körper ist die maximale rein inseparable Teilerweiterung. Für jedes a∈L bilden die verschiedenen Konjugierten eine Menge, deren elementarsymmetrische Polynome in K_i liegen; dadurch ist a separabel über K_i. Eindeutigkeit folgt aus Korollar 3.109.",
+      "proved": true,
+      "summary": "Maximal rein inseparabler Zwischenkörper",
+      "cluster": "grad-algebraisch",
+      "family": "Körper",
+      "assumes": [
+        "normal"
+      ]
+    },
+    {
+      "id": "Satz 3.113",
+      "latex": "Sei L/K eine endliche separable Körpererweiterung. Dann gibt es ein a\\in L mit L=K(a).",
+      "prerequisites": [
+        "L/K sei eine endliche separable Körpererweiterung."
+      ],
+      "statement": "Dann existiert ein a\\in L mit L=K(a).",
+      "proof": "Ist K endlich, so ist L endlich und L^× zyklisch; ein Erzeuger erzeugt L über K. Ist K unendlich, genügt Induktion der Erzeugerzahl auf L=K(a,b). Man wählt c∈K so, dass die Konjugierten von a+cb paarweise verschieden sind. Dann hat das Minimalpolynom von a+cb mindestens [L:K] Nullstellen, also L=K(a+cb).",
+      "proved": true,
+      "summary": "Satz vom primitiven Element",
+      "cluster": "separabilitaet",
+      "family": "Körper",
+      "assumes": [
+        "endlich [L:K]"
+      ]
+    },
+    {
+      "id": "Lemma 4.2",
+      "latex": "Sei L/K eine Galoiserweiterung und E ein Zwischenkörper. (i) L/E ist galoissch und \\operatorname{Gal}(L/E) ist eine Untergruppe von \\operatorname{Gal}(L/K). (ii) Ist E/K ebenfalls galoissch, so ist die Einschränkung \\operatorname{Gal}(L/K)\\to\\operatorname{Gal}(E/K) surjektiv mit Kern \\operatorname{Gal}(L/E).",
+      "prerequisites": [
+        "L/K sei galoissch und E ein Zwischenkörper."
+      ],
+      "statement": "Es gelten die folgenden Aussagen.",
+      "proof": "(i) L/E ist separabel nach Korollar 3.90 und normal nach Korollar 3.66. Für (ii) folgt die Wohldefiniertheit aus der Normalität von E/K. Der Kern der Einschränkung besteht genau aus den E-Automorphismen von L. Surjektivität folgt durch Fortsetzung eines K-Automorphismus von E zu L mit Satz 3.38.",
+      "proved": true,
+      "summary": "Galoisgruppen und Zwischenkörper",
+      "cluster": "normalitaet",
+      "family": "Körper",
+      "assumes": [
+        "normal"
+      ],
+      "statement_list": {
+        "items": [
+          {
+            "label": "(i)",
+            "text": "L/E ist galoissch und \\operatorname{Gal}(L/E) ist in natürlicher Weise eine Untergruppe von \\operatorname{Gal}(L/K)."
+          },
+          {
+            "label": "(ii)",
+            "text": "Ist auch E/K galoissch, so beschränkt sich jeder K-Automorphismus von L zu einem K-Automorphismus von E. Die Einschränkung \\operatorname{Gal}(L/K)\\to\\operatorname{Gal}(E/K) ist surjektiv und hat Kern \\operatorname{Gal}(L/E)."
+          }
+        ]
+      }
+    }
+  ],
+  "defs": [
+    {
+      "id": "Definition 1.1",
+      "name": "Monoid",
+      "latex": "Eine Menge M zusammen mit einer Verknüpfung M \\times M \\to M, (a,b) \\mapsto ab heißt Monoid, wenn die folgenden Eigenschaften erfüllt sind: (i) Assoziativität: (ab)c = a(bc), \\forall a,b,c \\in M. (ii) neutrales Element: es existiert ein e \\in M mit em = m = me für alle m \\in M.",
+      "defines": "Monoid",
+      "cluster": "untergruppen",
+      "family": "Gruppen"
+    },
+    {
+      "id": "Definition 1.3",
+      "name": "Inverses Element",
+      "latex": "Sei (M, \\cdot) ein Monoid und a \\in M. Ein b \\in M heißt invers zu a, wenn ab = e = ba gilt.",
+      "defines": "Inverses Element (in einem Monoid)",
+      "cluster": "untergruppen",
+      "family": "Gruppen"
+    },
+    {
+      "id": "Definition 1.5",
+      "name": "Gruppe",
+      "latex": "Ein Monoid (G, \\cdot) heißt Gruppe, wenn jedes Element ein Inverses hat.",
+      "defines": "Gruppe",
+      "cluster": "untergruppen",
+      "family": "Gruppen"
+    },
+    {
+      "id": "Definition 1.7",
+      "name": "kommutativ",
+      "latex": "Ein Monoid (eine Gruppe) heißt kommutativ, wenn ab = ba für beliebige a, b gilt.",
+      "defines": "kommutative Gruppe (kommutatives Monoid)",
+      "cluster": "untergruppen",
+      "family": "Gruppen"
+    },
+    {
+      "id": "Definition 1.8",
+      "name": "Untermonoid / Untergruppe",
+      "latex": "Sei G ein Monoid. Eine Teilmenge H \\subset G heißt Untermonoid, falls (i) e \\in H. (ii) a, b \\in H \\Rightarrow ab \\in H. Ist G eine Gruppe, so heißt H Untergruppe wenn zusätzlich gilt (iii) a \\in H \\Rightarrow a^{-1} \\in H.",
+      "defines": "Untergruppe (bzw. Untermonoid)",
+      "cluster": "untergruppen",
+      "family": "Gruppen"
+    },
+    {
+      "id": "Definition 1.9",
+      "name": "Monoidhomomorphismus",
+      "latex": "Seien G, G' Monoide mit neutralen Elementen e, e'. Eine Abbildung \\varphi \\colon G \\to G' heißt Monoidhomomorphismus wenn (i) \\varphi(e) = e'. (ii) \\varphi(ab) = \\varphi(a)\\varphi(b) \\forall a, b \\in G.",
+      "defines": "Monoidhomomorphismus (bzw. Gruppenhomomorphismus)",
+      "cluster": "untergruppen",
+      "family": "Gruppen"
+    },
+    {
+      "id": "Definition 1.15",
+      "name": "Linksnebenklasse",
+      "latex": "Sei G eine Gruppe und H \\subset G eine Untergruppe. Eine Linksnebenklasse von H in G ist eine Teilmenge der Gestalt aH := \\{ah \\mid h \\in H\\}.",
+      "defines": "Nebenklassen (Linksnebenklasse)",
+      "cluster": "untergruppen",
+      "family": "Gruppen"
+    },
+    {
+      "id": "Definition 1.20",
+      "name": "Index und Ordnung",
+      "latex": "Der Index von H in G ist die Anzahl der Links- (Rechts)nebenklassen von H in G. Bezeichnung: (G : H). Die Ordnung von G ist die Anzahl der Elemente von G. Bezeichnung: ord(G). (Sowohl Index als auch Ordnung können \\infty sein.)",
+      "defines": "Ordnung (und Index)",
+      "cluster": "untergruppen",
+      "family": "Gruppen"
+    },
+    {
+      "id": "Definition 1.22",
+      "name": "Normalteiler",
+      "latex": "Eine Untergruppe H \\subset G heißt Normalteiler, wenn aH = Ha für alle a \\in G gilt. In diesem Fall bezeichnet man die Nebenklasse aH = Ha als die Restklasse von a modulo H.",
+      "defines": "Normalteiler",
+      "cluster": "faktorgruppen",
+      "family": "Gruppen"
+    },
+    {
+      "id": "Definition 1.28",
+      "name": "Faktorgruppe",
+      "latex": "Sei H \\trianglelefteq G. Dann heißt G/H mit der Verknüpfung (aH)(a'H) = aa'H die Faktorgruppe von G nach H.",
+      "defines": "Faktorgruppe",
+      "cluster": "faktorgruppen",
+      "family": "Gruppen"
+    },
+    {
+      "id": "Definition 1.32",
+      "name": "Produkt von Untergruppen",
+      "latex": "Sind H_1, H_2 \\subset G Untergruppen, so bezeichnet H_1 H_2 die Menge H_1 H_2 = \\{h_1 h_2 \\mid h_1 \\in H_1, h_2 \\in H_2\\}.",
+      "defines": "Produkt H_1 H_2 von Untergruppen",
+      "cluster": "faktorgruppen",
+      "family": "Gruppen"
+    },
+    {
+      "id": "Definition 1.38",
+      "name": "Erzeugte Untergruppe",
+      "latex": "Sei G eine Gruppe und X \\subset G eine Teilmenge. Der Durchschnitt aller Untergruppen H \\subset G mit X \\subset H heißt die von X erzeugte Untergruppe, Bezeichnung \\langle X \\rangle. Diese ist die kleinste Untergruppe von G, die X enthält. Man sagt G werde von X erzeugt, wenn \\langle X \\rangle = G gilt.",
+      "defines": "von X erzeugte Untergruppe",
+      "cluster": "untergruppen",
+      "family": "Gruppen"
+    },
+    {
+      "id": "Definition 1.42",
+      "name": "Zyklische Gruppe",
+      "latex": "Eine Gruppe G heißt zyklisch, wenn sie von einem Element erzeugt wird. Äquivalent: Es gibt einen surjektiven Gruppenhomomorphismus \\mathbb{Z} \\to G.",
+      "defines": "zyklische Gruppe",
+      "cluster": "zyklisch",
+      "family": "Gruppen"
+    },
+    {
+      "id": "Definition 1.45",
+      "name": "Ordnung eines Elements",
+      "latex": "Sei G eine Gruppe und a \\in G. Die Ordnung \\operatorname{ord}(a) von a ist die kleinste natürliche Zahl, so dass a^{\\operatorname{ord}(a)} = e gilt. Existiert eine solche Zahl nicht, so setzt man \\operatorname{ord}(a) = \\infty.",
+      "defines": "Ordnung eines Gruppenelements",
+      "cluster": "zyklisch",
+      "family": "Gruppen"
+    },
+    {
+      "id": "Definition 2.1",
+      "name": "Ring",
+      "latex": "Ein Ring (mit 1) ist eine Menge R mit zwei binären Operatoren „+“ und „\\cdot“ und Elementen 0, 1 \\in R, so dass: (i) (R, +, 0) ist eine kommutative Gruppe, \\quad (ii) (R, \\cdot, 1) ist ein Monoid, \\quad (iii) es gilt (a+b)c = ac + bc, \\; c(a+b) = ca + cb für alle a, b, c \\in R. R heißt kommutativ, wenn die Multiplikation kommutativ ist. Eine Teilmenge S \\subset R heißt Unterring, wenn (S, +) eine Untergruppe in (R, +) und (S, \\cdot) ein Untermonoid in (R, \\cdot) ist. Eine Abbildung f \\colon R \\to R' heißt Ringhomomorphismus, wenn f(a+b) = f(a) + f(b), f(ab) = f(a)f(b) und f(1) = 1 gilt.",
+      "defines": "Ring, Unterring, Ringhomomorphismus",
+      "cluster": "ringe-ideale",
+      "family": "Ringe"
+    },
+    {
+      "id": "Definition 2.3",
+      "name": "Ideal",
+      "latex": "Ein Ideal \\mathfrak{a} in einem Ring R ist eine Teilmenge \\mathfrak{a} \\subset R, so dass: (i) (\\mathfrak{a}, +) \\subset (R, +) ist Untergruppe, \\quad (ii) r \\in R, a \\in \\mathfrak{a} \\Rightarrow ra \\in \\mathfrak{a}.",
+      "defines": "Ideal",
+      "cluster": "ringe-ideale",
+      "family": "Ringe"
+    },
+    {
+      "id": "Definition 2.6",
+      "name": "Nullteiler, Einheit, Hauptideal, Hauptidealring",
+      "latex": "x \\in R heißt Nullteiler, wenn ein y \\in R, y \\neq 0 mit xy = 0 existiert. R heißt nullteilerfrei, wenn R \\neq 0 und 0 \\in R der einzige Nullteiler ist. x \\in R heißt Einheit, wenn ein y \\in R mit xy = 1 existiert. Die Menge R^{\\times} der Einheiten von R bildet eine abelsche Gruppe bzgl. Multiplikation. Jedes Element x \\in R definiert das Hauptideal (x) = Rx = \\{rx \\mid r \\in R\\}. x \\in R ist Einheit \\iff (x) = R. Ein Ideal \\mathfrak{a} \\subset R heißt Hauptideal, wenn \\mathfrak{a} = (x) für ein x \\in R. R heißt Hauptidealring, wenn R nullteilerfrei ist und jedes Ideal in R Hauptideal ist.",
+      "defines": "Nullteiler, nullteilerfrei, Einheit, Hauptideal, Hauptidealring",
+      "cluster": "ringe-ideale",
+      "family": "Ringe"
+    },
+    {
+      "id": "Definition 2.8",
+      "name": "Körper",
+      "latex": "R heißt Körper, wenn R^{\\times} = R \\setminus \\{0\\} (insbesondere ist R = 0 kein Körper).",
+      "defines": "Körper",
+      "cluster": "ringe-ideale",
+      "family": "Ringe"
+    },
+    {
+      "id": "Definition 2.10",
+      "name": "Primideal und Maximalideal",
+      "latex": "Ein Ideal \\mathfrak{p} \\subset R heißt Primideal, wenn \\mathfrak{p} \\neq R und xy \\in \\mathfrak{p} \\Rightarrow x \\in \\mathfrak{p} oder y \\in \\mathfrak{p}. Ein Ideal heißt Maximalideal, wenn \\mathfrak{m} \\neq R und es gibt kein Ideal \\mathfrak{a} mit \\mathfrak{m} \\subsetneq \\mathfrak{a} \\subsetneq R.",
+      "defines": "Primideal, Maximalideal",
+      "cluster": "ringe-ideale",
+      "family": "Ringe"
+    },
+    {
+      "id": "Definition 2.16",
+      "name": "Primelement, irreduzibel, assoziiert",
+      "latex": "Ein Element 0 \\neq \\pi \\in R \\setminus R^{\\times} heißt Primelement \\iff (\\pi) ist Primideal; irreduzibel \\iff aus ab = \\pi folgt a \\in R^{\\times} oder b \\in R^{\\times}. Wir sagen a \\mid b in R, wenn ein c \\in R mit ac = b existiert. Also: \\pi ist Primelement, falls \\pi \\mid ab \\Rightarrow \\pi \\mid a oder \\pi \\mid b. Elemente a, b \\in R heißen assoziiert, wenn a \\mid b und b \\mid a. Notation: a \\widehat{=} b.",
+      "defines": "Primelement, irreduzibel/Primelement, assoziiert",
+      "cluster": "irreduzibel",
+      "family": "Ringe"
+    },
+    {
+      "id": "Definition 2.21",
+      "name": "Faktorieller Ring",
+      "latex": "Ein nullteilerfreier Ring, der die äquivalenten Bedingungen von Satz 2.20 erfüllt, heißt faktoriell.",
+      "defines": "faktoriell",
+      "cluster": "irreduzibel",
+      "family": "Ringe"
+    },
+    {
+      "id": "Definition 2.23",
+      "name": "Euklidischer Ring",
+      "latex": "Ein nullteilerfreier Ring R heißt euklidischer Ring, wenn es eine Abbildung v \\colon R \\setminus \\{0\\} \\to \\mathbb{N}_0 gibt, so dass gilt: zu f, g \\in R, g \\neq 0 gibt es stets Elemente q, r \\in R mit f = qg + r mit v(r) < v(g) oder r = 0.",
+      "defines": "euklidisch",
+      "cluster": "euklidisch",
+      "family": "Ringe"
+    },
+    {
+      "id": "Definition 2.33",
+      "name": "Quotientenkörper",
+      "latex": "Sei R ein nullteilerfreier Ring. Die Menge der Äquivalenzklassen von M = \\{(a,b) \\mid a, b \\in R,\\ b \\neq 0\\} bzgl. der Äquivalenzrelation (a_1, b_1) \\sim (a_2, b_2) :\\Leftrightarrow a_1 b_2 = a_2 b_1 wird mit Q(R) bezeichnet. Q(R) mit den vertreterweise definierten Operationen (a_1, b_1) + (a_2, b_2) = (a_1 b_2 + a_2 b_1,\\ b_1 b_2) und (a_1, b_1) \\cdot (a_2, b_2) = (a_1 a_2,\\ b_1 b_2) heißt der Quotientenkörper von R. Die Äquivalenzklasse von (a,b) \\in M in Q(R) wird mit \\frac{a}{b} \\in Q(R) bezeichnet.",
+      "defines": "Quotientenkörper (Q(R))",
+      "cluster": "nullteilerfrei",
+      "family": "Ringe"
+    },
+    {
+      "id": "Definition 2.42",
+      "name": "primitiv",
+      "latex": "Sei R faktoriell. Ein Polynom f \\in R[T] heißt primitiv, wenn der ggT seiner Koeffizienten = 1 ist, d.h. wenn v_p(f) = 0 für alle Primelemente p \\in R gilt.",
+      "defines": "primitives Polynom",
+      "cluster": "faktoriell-polynome",
+      "family": "Ringe"
+    },
+    {
+      "id": "Definition 2.50",
+      "name": "Polynomring über M",
+      "latex": "Sei R ein Ring und M ein kommutatives Monoid, dessen Operator wir als \"+\" schreiben. Dann nennt man R[M] = R(M) = \\{(r_m)_{m \\in M} \\mid r_m = 0 \\text{ f.f.a. } m \\in M\\} mit den Operationen (r_m)_{m \\in M} + (s_m)_{m \\in M} = (r_m + s_m)_{m \\in M} und (r_m)_{m \\in M} \\cdot (s_m)_{m \\in M} = (t_m)_{m \\in M},\\ t_m = \\sum_{m_1 + m_2 = m} r_{m_1} \\cdot s_{m_2}, den Polynomring über M mit Koeffizienten in R. Nullelement: (r_m)_{m \\in M} mit r_m = 0 für alle m \\in M. Einselement: (r_m)_{m \\in M} mit r_m = 1 für m = 0 \\in M und r_m = 0 sonst.",
+      "defines": "Polynomring über einem Monoid",
+      "cluster": "faktoriell-polynome",
+      "family": "Ringe"
+    },
+    {
+      "id": "Definition 2.54",
+      "name": "algebraisch unabhängig / transzendent",
+      "latex": "Es sei R \\subset R' eine Ringerweiterung (d.h. ein injektiver Ringhomomorphismus) und (x_1, \\ldots, x_n) ein System von Elementen aus R'. Dieses System heißt algebraisch unabhängig oder transzendent über R, wenn der nach Korollar 2.53 assoziierte Ringhomomorphismus R[X_1, \\ldots, X_n] \\to R',\\ X_i \\mapsto x_i injektiv ist. Ansonsten heißt das System algebraisch abhängig.",
+      "defines": "algebraische Unabhängigkeit (Transzendenz) eines Elementsystems über R",
+      "cluster": "faktoriell-polynome",
+      "family": "Ringe"
+    },
+    {
+      "id": "Definition 3.1",
+      "name": "Charakteristik",
+      "latex": "Sei R ein nullteilerfreier Ring und \\varphi \\colon \\mathbb{Z} \\to R,\\ n \\mapsto n \\cdot 1_R, der kanonische Homomorphismus. Das eindeutig bestimmte Element n \\in \\mathbb{N}_0 mit (n) = \\Kern(\\varphi) heißt die Charakteristik von R. Bezeichnung: \\mathrm{char}(R).",
+      "defines": "Charakteristik eines nullteilerfreien Ringes",
+      "cluster": "charakteristik",
+      "family": "Körper"
+    },
+    {
+      "id": "Definition 3.4",
+      "name": "Primkörper",
+      "latex": "Sei K ein Körper. Der Durchschnitt aller Teilkörper von K heißt der Primkörper von K.",
+      "defines": "Primkörper eines Körpers",
+      "cluster": "charakteristik",
+      "family": "Körper"
+    },
+    {
+      "id": "Definition 3.7",
+      "name": "Frobeniushomomorphismus",
+      "latex": "Sei K ein Körper mit \\mathrm{char}(K) = p > 0. Dann heißt der Körperhomomorphismus \\sigma \\colon K \\to K,\\ a \\mapsto a^p, der Frobeniushomomorphismus von K.",
+      "defines": "Frobenius",
+      "cluster": "charakteristik",
+      "family": "Körper"
+    },
+    {
+      "id": "Definition 3.11",
+      "name": "Grad einer Körpererweiterung",
+      "latex": "Seien K \\subset L Körper (L ist Erweiterungskörper von K; vermöge K \\times L \\to L,\\ (x,y) \\mapsto xy, wird L zu einem K-Vektorraum). Dann heißt \\dim_K L der Grad der Körpererweiterung L über K. Notation: [L \\colon K] \\in \\mathbb{N} \\cup \\{\\infty\\}.",
+      "defines": "Grad [L:K] der Körpererweiterung",
+      "cluster": "grad-algebraisch",
+      "family": "Körper"
+    },
+    {
+      "id": "Definition 3.15",
+      "name": "algebraische Körpererweiterung",
+      "latex": "Sei K \\subset L eine Körpererweiterung. Ein Element \\alpha \\in L ist algebraisch über K, wenn \\alpha eine Gleichung \\alpha^n + c_{n-1}\\alpha^{n-1} + \\cdots + c_0 = 0 mit c_0, \\ldots, c_{n-1} \\in K erfüllt (anderenfalls ist \\alpha transzendent). L heißt algebraisch über K, wenn jedes Element von L algebraisch über K ist.",
+      "defines": "algebraisch (Element bzw. Körpererweiterung)",
+      "cluster": "grad-algebraisch",
+      "family": "Körper"
+    },
+    {
+      "id": "Definition 3.17",
+      "name": "erzeugter Teilring und erzeugter Teilkörper",
+      "latex": "Sei K \\subset L eine Körpererweiterung und \\alpha \\in L. Der Teilring K[\\alpha] = \\{c_0 + c_1\\alpha + \\cdots + c_n\\alpha^n \\mid n \\in \\mathbb{N}_0,\\ c_i \\in K\\} ist der kleinste Teilring von L, der K und \\alpha umfasst, und heißt der von \\alpha über K erzeugte Teilring von L. Der Quotientenkörper K(\\alpha) = Q(K[\\alpha]) \\subset L ist der kleinste Teilkörper von L, der K und \\alpha umfasst, und heißt der von \\alpha über K erzeugte Teilkörper von L (man liest K(\\alpha) als „K adjungiert \\alpha“).",
+      "defines": "von α über K erzeugter Teilring K[α] bzw. erzeugter Teilkörper K(α) = Q(K[α])",
+      "cluster": "grad-algebraisch",
+      "family": "Körper"
+    },
+    {
+      "id": "Definition 3.22",
+      "name": "Grad eines Elements, einfache und endlich erzeugte Erweiterung",
+      "latex": "Sei K \\subset L und \\alpha \\in L. Der Grad [K(\\alpha) \\colon K] heißt der Grad von \\alpha über K (= Grad des Minimalpolynoms). L/K heißt einfach, wenn es ein \\alpha \\in L mit L = K(\\alpha) gibt. L/K heißt endlich erzeugt, wenn es endlich viele Elemente \\alpha_1, \\ldots, \\alpha_n \\in L mit L = K(\\alpha_1, \\ldots, \\alpha_n) gibt.",
+      "defines": "Grad eines Elements über K; einfache Körpererweiterung; endlich erzeugte Körpererweiterung",
+      "cluster": "grad-algebraisch",
+      "family": "Körper"
+    },
+    {
+      "id": "Definition 3.27",
+      "name": "relativer algebraischer Abschluss",
+      "latex": "Sei K \\subset L eine Körpererweiterung. Die Menge \\{\\alpha \\in L \\mid \\alpha \\text{ algebraisch über } K\\} ist ein Unterkörper von L (Korollar 3.26); man nennt diesen Körper den (relativen) algebraischen Abschluss von K in L.",
+      "defines": "algebraischer Abschluss von K in L",
+      "cluster": "grad-algebraisch",
+      "family": "Körper"
+    },
+    {
+      "id": "Definition 3.31",
+      "name": "algebraisch abgeschlossen",
+      "latex": "Ein Körper K heißt algebraisch abgeschlossen, wenn jedes f \\in K[X], \\deg f \\geq 1, eine Nullstelle in K besitzt.",
+      "defines": "algebraisch abgeschlossen",
+      "cluster": "grad-algebraisch",
+      "family": "Körper"
+    },
+    {
+      "id": "Definition 3.41",
+      "name": "endliche A-Algebra (endlicher Ringhomomorphismus)",
+      "latex": "Sei \\varphi \\colon A \\to B ein Ringhomomorphismus. \\varphi hei\\ss t endlich (und B endliche A-Algebra), wenn B als A-Modul endlich erzeugt ist.",
+      "defines": "endliche A-Algebra",
+      "cluster": "ganzheit",
+      "family": "Körper"
+    },
+    {
+      "id": "Definition 3.43",
+      "name": "ganz über A",
+      "latex": "Sei \\varphi \\colon A \\to B ein Ringhomomorphismus. Ein Element b \\in B hei\\ss t ganz über A (bzgl. \\varphi), wenn b die äquivalenten Bedingungen von Satz 3.42 erfüllt. Man sagt B ist ganz über A (bzw. \\varphi sei ganz), wenn jedes b \\in B ganz über A ist.",
+      "defines": "Ganzheit (ganz über A)",
+      "cluster": "ganzheit",
+      "family": "Körper"
+    },
+    {
+      "id": "Definition 3.50",
+      "name": "Ganzabschluss und ganzabgeschlossen",
+      "latex": "Sei A nullteilerfrei und K = Q(A). Sei L/K eine Körpererweiterung. Die Menge A_L = \\{ c \\in L \\mid c \\text{ ist ganz über } A \\} hei\\ss t der Ganzabschluss von A in L. A hei\\ss t ganzabgeschlossen, wenn A = A_K gilt.",
+      "defines": "Ganzheit (ganz über A)",
+      "cluster": "ganzheit",
+      "family": "Körper"
+    },
+    {
+      "id": "Definition 3.55",
+      "name": "Ring der ganz-algebraischen Zahlen",
+      "latex": "O = \\{ \\alpha \\in \\mathbb{C} \\mid \\alpha \\text{ ganz über } \\mathbb{Z} \\} hei\\ss t der Ring der ganz-algebraischen Zahlen.",
+      "defines": "Ganzheit (ganz über A)",
+      "cluster": "ganzheit",
+      "family": "Körper"
+    },
+    {
+      "id": "Definition 3.57",
+      "name": "Zerfällungskörper",
+      "latex": "Sei F = (f_i)_{i \\in I} eine Familie nichtkonstanter Polynome über einem Körper K. Ein Erweiterungskörper L/K hei\\ss t Zerfällungskörper (über K) der Familie F, wenn gilt: (i) Jedes f_i zerfällt über L vollständig in Linearfaktoren. \\quad (ii) L/K wird von den Nullstellen der f_i erzeugt.",
+      "defines": "Zerfällungskörper",
+      "cluster": "normalitaet",
+      "family": "Körper"
+    },
+    {
+      "id": "Definition 3.63",
+      "name": "normale Körpererweiterung",
+      "latex": "Eine algebraische Körpererweiterung L/K hei\\ss t normal, wenn sie die äquivalenten Bedingungen von Satz 3.60 erfüllt.",
+      "defines": "normal",
+      "cluster": "normalitaet",
+      "family": "Körper"
+    },
+    {
+      "id": "Definition 3.68",
+      "name": "normale Hülle",
+      "latex": "Sei L/K algebraisch. Eine Körpererweiterung L'/K heißt normale Hülle von L/K, wenn (i) L'/K normal ist. (ii) kein echter Teilkörper L \\subset M \\subsetneq L' normal über K ist. Man sagt auch: L'/K ist eine normale Hülle von L/K.",
+      "defines": "normal",
+      "cluster": "normalitaet",
+      "family": "Körper"
+    },
+    {
+      "id": "Definition 3.71",
+      "name": "Ableitung",
+      "latex": "Sei f = a_n X^n + \\cdots + a_0 \\in K[X]. Wir nennen das Polynom f' = n a_n X^{n-1} + \\cdots + a_1 \\in K[X] die Ableitung von f.",
+      "defines": "Minimalpolynom",
+      "cluster": "separabilitaet",
+      "family": "Körper"
+    },
+    {
+      "id": "Definition 3.74",
+      "name": "separables Polynom",
+      "latex": "f \\in K[X] heißt separabel, wenn es keine Mehrfachnullstelle hat.",
+      "defines": "separabel",
+      "cluster": "separabilitaet",
+      "family": "Körper"
+    },
+    {
+      "id": "Definition 3.79",
+      "name": "separabel über K, separable Körpererweiterung, vollkommen",
+      "latex": "Sei L/K eine algebraische Körpererweiterung. Ein Element a \\in L heißt separabel über K, wenn es Nullstelle eines separablen Polynoms über K ist (\\Leftrightarrow das Minimalpolynom von a über K ist separabel). L/K heißt separable Körpererweiterung, wenn jedes a \\in L separabel über K ist. K heißt vollkommen (oder perfekt) wenn jede algebraische Erweiterung von K separabel ist.",
+      "defines": "separabel",
+      "cluster": "separabilitaet",
+      "family": "Körper"
+    },
+    {
+      "id": "Definition 3.82",
+      "name": "Separabilitätsgrad",
+      "latex": "Sei L/K eine algebraische Körpererweiterung und \\bar{K}/K ein algebraischer Abschluss. Der Separabilitätsgrad [L:K]_s von L über K ist durch die Gleichung [L:K]_s := \\#\\mathrm{Hom}_K(L, \\bar{K}) gegeben.",
+      "defines": "algebraisch",
+      "cluster": "separabilitaet",
+      "family": "Körper"
+    },
+    {
+      "id": "Definition 3.91",
+      "name": "separabel abgeschlossen",
+      "latex": "Ein Körper K heißt separabel abgeschlossen wenn es keine nicht-triviale algebraische separable Erweiterung von K gibt.",
+      "defines": "algebraisch abgeschlossen",
+      "cluster": "separabilitaet",
+      "family": "Körper"
+    },
+    {
+      "id": "Definition 3.103",
+      "name": "rein inseparables Polynom",
+      "defines": "rein inseparables Polynom",
+      "latex": "Ein Polynom f\\in K[X] heißt rein inseparabel, wenn es genau eine Nullstelle in einem algebraischen Abschluss von K hat.",
+      "cluster": "grad-algebraisch",
+      "family": "Körper"
+    },
+    {
+      "id": "Definition 3.105",
+      "name": "rein inseparable Erweiterung",
+      "defines": "rein inseparabel über K",
+      "latex": "Sei L/K algebraisch. Ein Element a\\in L heißt rein inseparabel über K, wenn a Nullstelle eines rein inseparablen Polynoms über K ist. Äquivalent dazu hat sein Minimalpolynom die Form X^{p^n}-c mit n\\in\\mathbb{N}_0 und c\\in K. Die Erweiterung L/K heißt rein inseparabel, wenn jedes a\\in L rein inseparabel über K ist.",
+      "cluster": "grad-algebraisch",
+      "family": "Körper"
+    },
+    {
+      "id": "Definition 4.1",
+      "name": "Galoiserweiterung",
+      "defines": "galoissche Erweiterung",
+      "latex": "Eine algebraische Körpererweiterung L/K heißt galoissch, wenn sie normal und separabel ist. Man bezeichnet \\operatorname{Gal}(L/K):=\\operatorname{Aut}_K(L) als die Galoisgruppe der Erweiterung L/K.",
+      "cluster": "normalitaet",
+      "family": "Körper"
+    }
+  ],
+  "edges": [
+    {
+      "from": "Satz 1.16",
+      "to": "Lemma 1.17",
+      "evidence": "Beweis: „Die zweite Behauptung folgt aus dem nächsten Lemma.“"
+    },
+    {
+      "from": "Satz 1.21",
+      "to": "Satz 1.16",
+      "evidence": "„ergibt sich aus Satz 1.16 sofort“ — Lagrange folgt aus der Zerlegung in Nebenklassen."
+    },
+    {
+      "from": "Satz 1.35",
+      "to": "Satz 1.31",
+      "evidence": "Beweis: „Der Homomorphiesatz impliziert einen natürlichen Isomorphismus H/Kern(f) ≅ Bild(f).“"
+    },
+    {
+      "from": "Satz 1.36",
+      "to": "Satz 1.31",
+      "evidence": "Beweis: „Der Homomorphiesatz impliziert das Resultat.“"
+    },
+    {
+      "from": "Satz 1.37",
+      "to": "Satz 1.31",
+      "evidence": "Beweis: „Nach dem Homomorphiesatz induziert φ einen Isomorphismus Z ≅ nZ.“"
+    },
+    {
+      "from": "Lemma 1.41",
+      "to": "Lemma 1.39",
+      "evidence": "Beweis: „Das folgt aus Lemma 1.39 mit X = {x}.“"
+    },
+    {
+      "from": "Korollar 1.43",
+      "to": "Satz 1.37",
+      "evidence": "Beweis: „Nach Satz 1.37 gilt Kern(φ) = 0 oder nZ mit n∈N.“"
+    },
+    {
+      "from": "Korollar 1.43",
+      "to": "Satz 1.31",
+      "evidence": "Beweis: „Der Homomorphiesatz liefert nun das Ergebnis.“"
+    },
+    {
+      "from": "Satz 1.44",
+      "to": "Satz 1.37",
+      "evidence": "Beweis: „nach Satz 1.37 ist φ⁻¹(H) = 0 oder nZ … also zyklisch.“"
+    },
+    {
+      "from": "Korollar 1.47",
+      "to": "Satz 1.21",
+      "evidence": "Beweis: „Es gilt nach dem Satz von Lagrange: ord(G) = (G:⟨a⟩)·ord(a).“"
+    },
+    {
+      "from": "Satz 1.48",
+      "to": "Korollar 1.47",
+      "evidence": "Beweis benutzt ord(a) ∣ ord(G) und a^ord(a) = e (Aussage von Korollar 1.47)."
+    },
+    {
+      "from": "Satz 1.49",
+      "to": "Korollar 1.47",
+      "evidence": "Beweis: „ord(a) > 1 und ord(a) ∣ ord(G) = p. Also ord(a) = p.“"
+    },
+    {
+      "from": "Satz 2.5",
+      "to": "Satz 1.30",
+      "evidence": "Beweis: „Analog wie Satz 1.30.“"
+    },
+    {
+      "from": "Satz 2.11",
+      "to": "Satz 2.5",
+      "evidence": "Beweis (ii): „Nach Satz 2.5 entsprechen die Ideale m ⫋ a ⫋ R den Idealen ≠ 0, (1) in R/m.“"
+    },
+    {
+      "from": "Satz 2.11",
+      "to": "Satz 2.9",
+      "evidence": "Beweis (ii): „Nach Satz 2.9 ist R/m genau dann ein Körper, wenn es solche Ideale nicht gibt.“"
+    },
+    {
+      "from": "Korollar 2.15",
+      "to": "Satz 2.14",
+      "evidence": "Beweis (i): „Nach Satz 2.14 erhalten wir ein Maximalideal in R/a…“"
+    },
+    {
+      "from": "Korollar 2.15",
+      "to": "Satz 2.5",
+      "evidence": "Beweis (i): „…dessen Urbild in R nach Satz 2.5 ein Maximalideal ist, das a umfasst.“"
+    },
+    {
+      "from": "Satz 2.20",
+      "to": "Lemma 2.19",
+      "evidence": "Beweis: „Die Implikation (ii)⇒(i) folgt direkt aus Lemma 2.19.“"
+    },
+    {
+      "from": "Korollar 2.22",
+      "to": "Satz 2.20",
+      "evidence": "Beweis von Satz 2.20: „Die Eindeutigkeitsaussage von Satz 2.20(i) impliziert … Dies zeigt (i)⇒(ii) und Korollar 2.22.“"
+    },
+    {
+      "from": "Satz 2.26",
+      "to": "Satz 2.20",
+      "evidence": "Beweis: „Es genügt nach Satz 2.20 die Existenz einer Zerlegung in Primelemente zu zeigen.“"
+    },
+    {
+      "from": "Satz 2.26",
+      "to": "Lemma 2.18",
+      "evidence": "Beweis: „Nach Lemma 2.18 sind Primelemente und Irreduzible in R dasselbe.“"
+    },
+    {
+      "from": "Satz 2.26",
+      "to": "Lemma 2.27",
+      "evidence": "Beweis: Idealkette (a₁)⫋(a₂)⫋… „steht im Widerspruch zu Lemma 2.27.“"
+    },
+    {
+      "from": "Satz 2.30",
+      "to": "Lemma 2.29",
+      "evidence": "Beweis benutzt „(ggT(a,b)) = (a)+(b)“ (Lemma 2.29)."
+    },
+    {
+      "from": "Korollar 2.32",
+      "to": "Lemma 2.31",
+      "evidence": "Beweis: „Dies folgt aus deg(fg) = deg(f) + deg(g)“ (Lemma 2.31)."
+    },
+    {
+      "from": "Satz 2.40",
+      "to": "Korollar 2.32",
+      "evidence": "Beweis (Schritt 3): „Da p Primelement ist, ist R/(p) nullteilerfrei und nach Korollar 2.32 auch R/(p)[T].“"
+    },
+    {
+      "from": "Korollar 2.41",
+      "to": "Satz 2.40",
+      "evidence": "Beweis nutzt Multiplikativität von v_p: „Wegen 0 = v_p(h) = v_p(f) + v_p(g) …“ (Satz 2.40)."
+    },
+    {
+      "from": "Satz 2.45",
+      "to": "Satz 2.20",
+      "evidence": "Beweis: „Nach Satz 2.20 genügt es zu zeigen: Jedes f zerfällt in ein Produkt von Primelementen.“"
+    },
+    {
+      "from": "Satz 2.45",
+      "to": "Satz 2.40",
+      "evidence": "Beweis: „nach dem Lemma von Gauß gilt v_p(f̃) = v_p(c) + v_p(f̃₁) + … + v_p(f̃ᵣ)“ (Satz 2.40)."
+    },
+    {
+      "from": "Korollar 2.46",
+      "to": "Satz 2.45",
+      "evidence": "Beweis: „Man wende den Satz von Gauß n-mal an“ auf R[T₁,…,Tₙ] = R[T₁][T₂]⋯[Tₙ]."
+    },
+    {
+      "from": "Korollar 2.53",
+      "to": "Satz 2.52",
+      "evidence": "Beweis: „Die Existenz und Eindeutigkeit von Φ folgt nun aus Satz 2.52.“"
+    },
+    {
+      "from": "Korollar 3.14",
+      "to": "Satz 3.13",
+      "evidence": "„Aus Satz 3.13 folgt [M:L] = 1 oder [L:K] = 1.“"
+    },
+    {
+      "from": "Satz 3.18",
+      "to": "Satz 2.30",
+      "evidence": "„Wegen f ≠ 0 und f prim folgt nach Lemma 2.30 [sic; gemeint Satz 2.30], dass K[X]/(f) Körper ist.“"
+    },
+    {
+      "from": "Satz 3.18",
+      "to": "Satz 1.31",
+      "evidence": "„Nach dem Homomorphiesatz induziert φ einen Isomorphismus K[X]/(f) → K[α].“"
+    },
+    {
+      "from": "Korollar 3.21",
+      "to": "Satz 3.18",
+      "evidence": "„Es gilt [K(α):K] < ∞ nach Satz 3.18.“"
+    },
+    {
+      "from": "Korollar 3.21",
+      "to": "Satz 3.19",
+      "evidence": "„und Satz 3.19 zeigt das Ergebnis.“"
+    },
+    {
+      "from": "Satz 3.23",
+      "to": "Satz 3.18",
+      "evidence": "„Anfang: n = 1 war Satz 3.18“ und „Nach Satz 3.18 angewendet auf K[α₁,…,α_{n−1}] und αₙ.“"
+    },
+    {
+      "from": "Satz 3.23",
+      "to": "Korollar 3.21",
+      "evidence": "„Anfang: n = 1 war Satz 3.18 und Korollar 3.21.“"
+    },
+    {
+      "from": "Satz 3.23",
+      "to": "Satz 3.13",
+      "evidence": "Die Gradformel (Gradsatz) liefert [L:K] = [K(α₁,…,αₙ):K(α₁,…,α_{n−1})]·[K(α₁,…,α_{n−1}):K] < ∞."
+    },
+    {
+      "from": "Satz 3.28",
+      "to": "Satz 3.18",
+      "evidence": "„Nach Satz 3.18 folgt: [K(α,c₀,…,c_{n−1}):K(c₀,…,c_{n−1})] < ∞.“"
+    },
+    {
+      "from": "Theorem 3.34",
+      "to": "Satz 3.30",
+      "evidence": "„Nach n-maliger Anwendung von Satz 3.30 finden wir eine Erweiterung K′/K, so dass … fᵢ eine Nullstelle αᵢ ∈ K′ besitzt.“"
+    },
+    {
+      "from": "Korollar 3.35",
+      "to": "Theorem 3.34",
+      "evidence": "Beweis Variante 1: „der im Beweis von Theorem 3.34 konstruierte Körper L ist algebraisch über K“; Variante 2: „L algebraisch abgeschlossen (existiert nach Theorem 3.34).“"
+    },
+    {
+      "from": "Korollar 3.35",
+      "to": "Korollar 3.26",
+      "evidence": "„Sei K̄ = {α ∈ L ∣ α algebraisch über K} der algebraische Abschluss von K in L (siehe Korollar 3.26).“"
+    },
+    {
+      "from": "Korollar 3.35",
+      "to": "Satz 3.28",
+      "evidence": "„α ist algebraisch über K, also nach Satz 3.28 algebraisch über K, also α ∈ K̄.“"
+    },
+    {
+      "from": "Lemma 3.37",
+      "to": "Satz 3.18",
+      "evidence": "„Außerdem gilt nach Satz 3.18: K′ = K[α], also ist σ′ schon durch σ′(α) eindeutig bestimmt.“"
+    },
+    {
+      "from": "Satz 3.38",
+      "to": "Lemma 3.37",
+      "evidence": "„Ansonsten gäbe es ein α ∈ K′ ∖ F, man könnte nach Lemma 3.37 τ von F auf F(α) fortsetzen.“"
+    },
+    {
+      "from": "Korollar 3.44",
+      "to": "Satz 3.42",
+      "evidence": "„Man setze M = B in Satz 3.42 (iii).“"
+    },
+    {
+      "from": "Korollar 3.47",
+      "to": "Satz 3.42",
+      "evidence": "„Nach Satz 3.42 ist jede Teilerweiterung endlich.“"
+    },
+    {
+      "from": "Korollar 3.47",
+      "to": "Lemma 3.46",
+      "evidence": "„und nach Lemma 3.46 auch die Komposition.“"
+    },
+    {
+      "from": "Korollar 3.48",
+      "to": "Korollar 3.47",
+      "evidence": "„b₁b₂, b₁+b₂ ∈ A[b₁,b₂] und dies ist eine endliche A-Algebra“ — Endlichkeit nach Korollar 3.47."
+    },
+    {
+      "from": "Korollar 3.48",
+      "to": "Korollar 3.44",
+      "evidence": "„dies ist eine endliche, also ganze A-Algebra“ — endliche ⇒ ganz nach Korollar 3.44."
+    },
+    {
+      "from": "Korollar 3.49",
+      "to": "Satz 3.42",
+      "evidence": "„c ist auch schon ganz über der endlichen A-Algebra A[b₀,…,b_{n−1}]“ — nach Satz 3.42 (i)⇒(ii)."
+    },
+    {
+      "from": "Korollar 3.49",
+      "to": "Lemma 3.46",
+      "evidence": "„Diese ist nach Lemma 3.46 also eine endliche A-Algebra und c deshalb ganz über A.“"
+    },
+    {
+      "from": "Korollar 3.56",
+      "to": "Satz 3.53",
+      "evidence": "„Z ist faktoriell und daher nach Satz 3.53 ganzabgeschlossen.“"
+    },
+    {
+      "from": "Korollar 3.59",
+      "to": "Satz 3.38",
+      "evidence": "„Nach Satz 3.38 setzt sich die Inklusion K ↪ L₂ zu einem K-Homomorphismus σ: L₁ → L₂ fort.“"
+    },
+    {
+      "from": "Korollar 3.59",
+      "to": "Satz 3.58",
+      "evidence": "„Nach Satz 3.58 erhalten wir einen Isomorphismus σ̃: L₁ → L₂.“"
+    },
+    {
+      "from": "Satz 3.60",
+      "to": "Lemma 3.37",
+      "evidence": "„Nach Lemma 3.37 finden wir einen K-Homomorphismus σ: K(a) → L̄ mit σ(a) = b.“"
+    },
+    {
+      "from": "Satz 3.60",
+      "to": "Satz 3.38",
+      "evidence": "„Nach Satz 3.38 finden wir eine Fortsetzung σ′: L → L̄.“"
+    },
+    {
+      "from": "Satz 3.69",
+      "to": "Korollar 3.59",
+      "evidence": "Eindeutigkeit: „L′₁, L′₂ sind Zerfällungskörper der Familie (fᵢ) über L. Aus Korollar 3.59 folgt die Existenz eines L-Isomorphismus L′₁ → L′₂.“"
+    },
+    {
+      "from": "Satz 3.69",
+      "to": "Lemma 3.37",
+      "evidence": "„Nach Lemma 3.37 finden wir einen K-Homomorphismus σ̄: K(aᵢ) → L′ mit σ̄(aᵢ) = αᵢ.“"
+    },
+    {
+      "from": "Satz 3.69",
+      "to": "Satz 3.38",
+      "evidence": "„Nach Satz 3.38 finden wir eine Fortsetzung σ′: L′ → L″ von σ̄.“"
+    },
+    {
+      "from": "Satz 3.69",
+      "to": "Satz 3.60",
+      "evidence": "„Nach Satz 3.60(i) gilt σ′(L′) = L′.“"
+    },
+    {
+      "from": "Lemma 3.70",
+      "to": "Lemma 2.29",
+      "evidence": "„Wegen (a)+(b) = ggT(a,b) (siehe Lemma 2.29) existieren F₁, G₁ ∈ K[X] mit F₁f + G₁g = ggT(f,g).“"
+    },
+    {
+      "from": "Lemma 3.84",
+      "to": "Lemma 3.37",
+      "evidence": "„(i) ist eine Umformulierung von Lemma 3.37.“"
+    },
+    {
+      "from": "Lemma 3.84",
+      "to": "Satz 3.18",
+      "evidence": "„(ii) … Nach Satz 3.18 gilt aber n = [L:K].“"
+    },
+    {
+      "from": "Lemma 3.84",
+      "to": "Satz 3.78",
+      "evidence": "„(iii) Dies folgt aus Satz 3.78 und aus (i).“"
+    },
+    {
+      "from": "Satz 3.85",
+      "to": "Satz 3.38",
+      "evidence": "„Für jedes i ∈ I wählen wir gemäß Satz 3.38 einen K-Homomorphismus σ̄ᵢ, der σᵢ fortsetzt.“"
+    },
+    {
+      "from": "Satz 3.85",
+      "to": "Satz 3.60",
+      "evidence": "„Nach Satz 3.60 sind die σ̄ᵢ K-Automorphismen von K̄.“"
+    },
+    {
+      "from": "Satz 3.86",
+      "to": "Lemma 3.84",
+      "evidence": "„Ist L = K(a)/K einfach, so folgt dies aus Lemma 3.84.“"
+    },
+    {
+      "from": "Satz 3.86",
+      "to": "Satz 3.85",
+      "evidence": "„Der allgemeine Fall folgt per Induktion … mithilfe der Gradformeln Satz 3.85 und Satz 3.13.“"
+    },
+    {
+      "from": "Satz 3.86",
+      "to": "Satz 3.13",
+      "evidence": "„… mithilfe der Gradformeln Satz 3.85 und Satz 3.13.“"
+    },
+    {
+      "from": "Satz 3.87",
+      "to": "Lemma 3.84",
+      "evidence": "„(ii)⇒(iii): Wir erhalten die Gleichung in (iii) aus Lemma 3.84 …; (iii)⇒(i): ‚nach Lemma 3.84 [K(a):K] = p^r·[K(a):K]ₛ.‘“"
+    },
+    {
+      "from": "Satz 3.87",
+      "to": "Satz 3.13",
+      "evidence": "„Wir erhalten die Gleichung in (iii) aus Lemma 3.84 und den Gradformeln Satz 3.13, Satz 3.85.“"
+    },
+    {
+      "from": "Satz 3.87",
+      "to": "Satz 3.85",
+      "evidence": "„… und den Gradformeln Satz 3.13, Satz 3.85.“"
+    },
+    {
+      "from": "Satz 3.87",
+      "to": "Satz 3.78",
+      "evidence": "„(iii)⇒(i): Nach Satz 3.78 existiert ein r ∈ N₀, so dass jede Nullstelle von f die Vielfachheit p^r hat.“"
+    },
+    {
+      "from": "Satz 3.93",
+      "to": "Korollar 3.59",
+      "evidence": "„K^sep ist ein Zerfällungskörper der Familie der separablen Polynome über K und nach Korollar 3.59 eindeutig bis auf K-Isomorphie.“"
+    },
+    {
+      "from": "Lemma 3.95",
+      "to": "Lemma 3.6",
+      "evidence": "„P(F) endlich ⇒ P(F) = 𝔽_p für eine Primzahl p (nach Lemma 3.6).“"
+    },
+    {
+      "from": "Satz 3.96",
+      "to": "Lemma 3.95",
+      "evidence": "„Die Eindeutigkeitsaussagen folgen aus Lemma 3.95.“"
+    },
+    {
+      "from": "Satz 3.97",
+      "to": "Satz 3.99",
+      "evidence": "„Satz 3.97 folgt als Spezialfall aus dem folgenden Satz 3.99“ (F_q^× ist endliche Untergruppe von K^×)."
+    },
+    {
+      "from": "Korollar 3.65",
+      "to": "Satz 3.60",
+      "evidence": "Beweis benutzt die Charakterisierung von Normalität über Zerfällungskörper (Satz 3.60) und zerlegt f in Linearfaktoren."
+    },
+    {
+      "from": "Korollar 3.66",
+      "to": "Satz 3.60",
+      "evidence": "Beweis: „M ist Zerfällungskörper über K … so ist M auch Zerfällungskörper von F über L“ — benutzt die Charakterisierung (Satz 3.60)."
+    },
+    {
+      "from": "Satz 3.99",
+      "to": "Korollar 2.35",
+      "evidence": "Beweis: „Da die Gleichung X^{a_r} − 1 = 0 in K höchstens a_r viele Nullstellen hat“ — Nullstellenabschranke aus Korollar 2.35."
+    },
+    {
+      "from": "Lemma 3.16",
+      "to": "Lemma 2.18",
+      "evidence": "Beweis: „Kern(φ) ist ein Primideal ≠ (0) im Hauptidealring K[X], also von der Form (f) mit einem normierten irreduziblen Polynom f“ — benutzt die HIR-Eigenschaften (Lemma 2.18)."
+    }
+  ]
+}

@@ -1,0 +1,1140 @@
+{
+ "nodes": [
+  {
+   "id": "Satz 1.12",
+   "name": "Satz von Cayley",
+   "week": 1,
+   "proved": true,
+   "short": "Jede endliche Gruppe G mit n Elementen embeddet injektiv in die symmetrische Gruppe S_n."
+  },
+  {
+   "id": "Satz 1.16",
+   "name": "",
+   "week": 1,
+   "proved": true,
+   "short": "Linksnebenklassen sind gleichmächtig, disjunkt oder gleich; G ist disjunkte Vereinigung von ihnen."
+  },
+  {
+   "id": "Lemma 1.17",
+   "name": "",
+   "week": 1,
+   "proved": true,
+   "short": "Für Nebenklassen gilt aH=bH ⇔ aH∩bH≠∅ ⇔ a∈bH ⇔ b⁻¹a∈H."
+  },
+  {
+   "id": "Lemma 1.19",
+   "name": "",
+   "week": 1,
+   "proved": true,
+   "short": "Inversion a↦a⁻¹ induziert eine Bijektion G/H → H/G."
+  },
+  {
+   "id": "Satz 1.21",
+   "name": "Satz von Lagrange",
+   "week": 1,
+   "proved": true,
+   "short": "Für Untergruppe H⊂G gilt ord(G) = ord(H)·(G:H)."
+  },
+  {
+   "id": "Lemma 1.23",
+   "name": "",
+   "week": 1,
+   "proved": true,
+   "short": "H Normalteiler ⇔ aHa⁻¹=H ∀a ⇔ aHa⁻¹⊂H ∀a."
+  },
+  {
+   "id": "Lemma 1.25",
+   "name": "",
+   "week": 1,
+   "proved": true,
+   "short": "Jede Untergruppe vom Index 2 ist ein Normalteiler."
+  },
+  {
+   "id": "Lemma 1.26",
+   "name": "",
+   "week": 1,
+   "proved": true,
+   "short": "Der Kern eines Gruppenhomomorphismus ist ein Normalteiler."
+  },
+  {
+   "id": "Satz 1.30",
+   "name": "",
+   "week": 1,
+   "proved": true,
+   "short": "U↦φ⁻¹(U) bijectet Untergruppen von G/H auf Untergruppen von G, die H enthalten; respektiert Normalteiler."
+  },
+  {
+   "id": "Satz 1.31",
+   "name": "Homomorphiesatz",
+   "week": 1,
+   "proved": false,
+   "note": "Beweis siehe Satz 8.25 der LA-Vorlesung (in den Noten nicht geführt).",
+   "short": "f: G→G′ faktorisiert eindeutig als G/Kern(f) ≅ Bild(f) ↪ G′."
+  },
+  {
+   "id": "Lemma 1.33",
+   "name": "",
+   "week": 1,
+   "proved": true,
+   "short": "Ist H₁ oder H₂ Normalteiler, so ist H₁H₂ Untergruppe; sind beide Normalteiler, auch H₁H₂."
+  },
+  {
+   "id": "Lemma 1.34",
+   "name": "",
+   "week": 1,
+   "proved": true,
+   "short": "Für N⊲G und Untergruppe H ist N⊲HN und H∩N⊲H."
+  },
+  {
+   "id": "Satz 1.35",
+   "name": "1. Isomorphiesatz",
+   "week": 1,
+   "proved": true,
+   "short": "Für H≤G, N⊲G gilt H/(H∩N) ≅ HN/N."
+  },
+  {
+   "id": "Satz 1.36",
+   "name": "2. Isomorphiesatz",
+   "week": 1,
+   "proved": true,
+   "short": "Für N⊲H⊲G gilt (G/N)/(H/N) ≅ G/H."
+  },
+  {
+   "id": "Satz 1.37",
+   "name": "",
+   "week": 1,
+   "proved": true,
+   "short": "Untergruppen von Z sind genau {0} und nZ; nZ ≅ Z für n∈N."
+  },
+  {
+   "id": "Lemma 1.39",
+   "name": "",
+   "week": 2,
+   "proved": true,
+   "short": "⟨X⟩ besteht aus allen Produkten x₁^ε₁…xₙ^εₙ mit xᵢ∈X, εᵢ∈{±1}"
+  },
+  {
+   "id": "Lemma 1.41",
+   "name": "",
+   "week": 2,
+   "proved": true,
+   "short": "⟨x⟩ ist das Bild des Homomorphismus Z→G, n↦xⁿ."
+  },
+  {
+   "id": "Korollar 1.43",
+   "name": "",
+   "week": 2,
+   "proved": true,
+   "short": "Zyklische G: G≅Z falls ord G=∞, sonst G≅Z/nZ."
+  },
+  {
+   "id": "Satz 1.44",
+   "name": "",
+   "week": 2,
+   "proved": true,
+   "short": "Untergruppen und Faktorgruppen zyklischer Gruppen sind zyklisch."
+  },
+  {
+   "id": "Lemma 1.46",
+   "name": "",
+   "week": 2,
+   "proved": true,
+   "short": "Für a∈G gilt ord(a) = ord(⟨a⟩)."
+  },
+  {
+   "id": "Korollar 1.47",
+   "name": "",
+   "week": 2,
+   "proved": true,
+   "short": "Für a∈G gilt ord(a) ∣ ord(G)."
+  },
+  {
+   "id": "Satz 1.48",
+   "name": "Kleiner Fermatscher Satz",
+   "week": 2,
+   "proved": true,
+   "short": "In endlicher Gruppe gilt a^ord(G) = e für alle a∈G."
+  },
+  {
+   "id": "Satz 1.49",
+   "name": "",
+   "week": 2,
+   "proved": true,
+   "short": "Gruppe G von Primzahlordnung p ist zyklisch und G≅Z/pZ."
+  },
+  {
+   "id": "Satz 2.5",
+   "name": "",
+   "week": 2,
+   "proved": true,
+   "short": "Ideale in R/a entsprechen inklusionserhaltend den Idealen in R, die a enthalten."
+  },
+  {
+   "id": "Satz 2.9",
+   "name": "",
+   "week": 2,
+   "proved": true,
+   "short": "R≠0 Körper ⟺ nur Ideale (0),(1) ⟺ jeder Hom R→S≠0 injektiv."
+  },
+  {
+   "id": "Satz 2.11",
+   "name": "",
+   "week": 2,
+   "proved": true,
+   "short": "p prim ⟺ R/p nullteilerfrei; m maximal ⟺ R/m Körper; Maximalideale sind prim."
+  },
+  {
+   "id": "Satz 2.14",
+   "name": "",
+   "week": 2,
+   "proved": true,
+   "short": "Jeder Ring R≠0 besitzt ein Maximalideal."
+  },
+  {
+   "id": "Korollar 2.15",
+   "name": "",
+   "week": 2,
+   "proved": true,
+   "short": "Jedes echte Ideal und jede Nichteinheit liegt in einem Maximalideal."
+  },
+  {
+   "id": "Lemma 2.17",
+   "name": "",
+   "week": 2,
+   "proved": true,
+   "short": "a~b ⟺ a=be mit Einheit e ⟺ (a)=(b)."
+  },
+  {
+   "id": "Lemma 2.18",
+   "name": "",
+   "week": 2,
+   "proved": true,
+   "short": "Primelemente sind irreduzibel; im Hauptidealring ist jedes Irreduzible prim."
+  },
+  {
+   "id": "Lemma 2.19",
+   "name": "",
+   "week": 2,
+   "proved": true,
+   "short": "Zerlegung in Primelemente und Irreduzible: gleich lang, Faktoren assoziiert."
+  },
+  {
+   "id": "Satz 2.20",
+   "name": "",
+   "week": 2,
+   "proved": true,
+   "short": "Eindeutige Zerlegung in Irreduzible ⟺ Zerlegung in Primelemente."
+  },
+  {
+   "id": "Korollar 2.22",
+   "name": "",
+   "week": 2,
+   "proved": true,
+   "short": "In faktoriellen Ringen ist jedes irreduzible Element Primelement."
+  },
+  {
+   "id": "Satz 2.25",
+   "name": "",
+   "week": 2,
+   "proved": true,
+   "short": "Jeder euklidische Ring ist ein Hauptidealring."
+  },
+  {
+   "id": "Satz 2.26",
+   "name": "",
+   "week": 2,
+   "proved": true,
+   "short": "Jeder Hauptidealring ist faktoriell."
+  },
+  {
+   "id": "Lemma 2.27",
+   "name": "",
+   "week": 2,
+   "proved": true,
+   "short": "Im Hauptidealring wird jede aufsteigende Idealkette stationär."
+  },
+  {
+   "id": "Lemma 2.29",
+   "name": "",
+   "week": 2,
+   "proved": true,
+   "short": "Im HIR: (a)+(b)=(ggT(a,b)) und (a)∩(b)=(kgV(a,b))."
+  },
+  {
+   "id": "Satz 2.30",
+   "name": "",
+   "week": 3,
+   "proved": true,
+   "short": "In einem Hauptidealring ist jedes Primideal ≠ (0) maximal."
+  },
+  {
+   "id": "Lemma 2.31",
+   "name": "",
+   "week": 3,
+   "proved": true,
+   "short": "Über nullteilerfreiem R gilt deg(f·g) = deg(f) + deg(g)."
+  },
+  {
+   "id": "Korollar 2.32",
+   "name": "",
+   "week": 3,
+   "proved": true,
+   "short": "Ist R nullteilerfrei, so ist auch der Polynomring R[T] nullteilerfrei."
+  },
+  {
+   "id": "Korollar 2.35",
+   "name": "",
+   "week": 3,
+   "proved": true,
+   "short": "Ein Polynom f ≠ 0 über nullteilerfreiem R hat höchstens deg f viele Nullstellen in R."
+  },
+  {
+   "id": "Satz 2.37",
+   "name": "",
+   "week": 3,
+   "proved": true,
+   "short": "Injektiver Homomorphismus R → K in Körper K erweitert sich eindeutig zu Q(R) ↪ K."
+  },
+  {
+   "id": "Satz 2.40",
+   "name": "Lemma von Gauß (vp)",
+   "week": 3,
+   "proved": true,
+   "short": "Für Primelement p in faktoriellem R gilt v_p(fg) = v_p(f) + v_p(g) für f, g ∈ Q(R)[T]."
+  },
+  {
+   "id": "Korollar 2.41",
+   "name": "",
+   "week": 3,
+   "proved": true,
+   "short": "Zerfällt ein normiertes h ∈ R[T] in Q(R)[T] in normierte Faktoren, so liegen diese in R[T]."
+  },
+  {
+   "id": "Lemma 2.44",
+   "name": "",
+   "week": 3,
+   "proved": true,
+   "short": "Jedes 0 ≠ f ∈ Q(R)[T] ist a·f̃ mit 0 ≠ a ∈ Q(R) und primitivem f̃ ∈ R[T]."
+  },
+  {
+   "id": "Satz 2.45",
+   "name": "Satz von Gauß",
+   "week": 3,
+   "proved": true,
+   "short": "Ist R faktoriell, so ist R[T] faktoriell; Primelemente haben genau die Typen (i) und (ii)."
+  },
+  {
+   "id": "Korollar 2.46",
+   "name": "",
+   "week": 3,
+   "proved": true,
+   "short": "Ist R faktoriell, so ist R[T₁,…,Tₙ] faktoriell für alle n ∈ ℕ."
+  },
+  {
+   "id": "Satz 2.47",
+   "name": "Eisensteinsches Irreduzibilitätskriterium",
+   "week": 3,
+   "proved": true,
+   "short": "Primitives f mit p ∤ aₙ, p ∣ aᵢ (i<n), p² ∤ a₀ ist irreduzibel in R[T] und Q(R)[T]."
+  },
+  {
+   "id": "Satz 2.48",
+   "name": "Reduktionskriterium",
+   "week": 3,
+   "proved": true,
+   "short": "Ist ϕ(f) ∈ R/(p)[T] irreduzibel, so ist f irreduzibel in Q(R)[T]; bei Primitivität auch in R[T]."
+  },
+  {
+   "id": "Satz 2.52",
+   "name": "Universaleigenschaft des Polynomrings",
+   "week": 3,
+   "proved": true,
+   "short": "Ringhomomorphismus ϕ: R → R′ und Monoidhomomorphismus σ: M → R′× induzieren eindeutig Φ: R[M] → R′."
+  },
+  {
+   "id": "Korollar 2.53",
+   "name": "",
+   "week": 3,
+   "proved": true,
+   "short": "ϕ: R → R′ und x₁,…,xₙ ∈ R′ induzieren eindeutig Φ: R[X₁,…,Xₙ] → R′ mit Φ(Xᵢ) = xᵢ."
+  },
+  {
+   "id": "Lemma 3.3",
+   "name": "",
+   "week": 4,
+   "proved": true,
+   "short": "Bei char(K) ≠ char(L) gibt es keinen Körperhomomorphismus K → L."
+  },
+  {
+   "id": "Lemma 3.6",
+   "name": "",
+   "week": 4,
+   "proved": true,
+   "short": "char(K)=0 ⟺ Primkörper P ≅ ℚ; char(K)=p>0 ⟺ P ≅ 𝔽_p."
+  },
+  {
+   "id": "Lemma 3.9",
+   "name": "",
+   "week": 4,
+   "proved": true,
+   "short": "Bei endlichem Körper K ist der Frobeniushomomorphismus ein Automorphismus."
+  },
+  {
+   "id": "Lemma 3.10",
+   "name": "",
+   "week": 4,
+   "proved": true,
+   "short": "Bei char(K)=p ist der Primkörper P = {a ∈ K ∣ a^p = a}."
+  },
+  {
+   "id": "Satz 3.13",
+   "name": "Gradsatz",
+   "week": 4,
+   "proved": true,
+   "short": "Für Körpererweiterungen K ⊂ L ⊂ M gilt [M:K] = [M:L]·[L:K]."
+  },
+  {
+   "id": "Korollar 3.14",
+   "name": "",
+   "week": 4,
+   "proved": true,
+   "short": "Ist [M:K] prim, so gilt bei K ⊂ L ⊂ M schon L = K oder L = M."
+  },
+  {
+   "id": "Lemma 3.16",
+   "name": "Minimalpolynom",
+   "week": 4,
+   "proved": true,
+   "short": "Algebraisches α hat eindeutiges normiertes Minimalpolynom f mit Kern(φ) = (f), f irreduzibel."
+  },
+  {
+   "id": "Satz 3.18",
+   "name": "",
+   "week": 4,
+   "proved": true,
+   "short": "Für algebraisches α gilt K[α] = K(α) ≅ K[X]/(f) und [K(α):K] = deg f."
+  },
+  {
+   "id": "Satz 3.19",
+   "name": "",
+   "week": 4,
+   "proved": true,
+   "short": "Jede endliche Körpererweiterung ist algebraisch."
+  },
+  {
+   "id": "Korollar 3.21",
+   "name": "",
+   "week": 4,
+   "proved": true,
+   "short": "Für algebraisches α über K ist auch K(α)/K algebraisch."
+  },
+  {
+   "id": "Satz 3.23",
+   "name": "",
+   "week": 4,
+   "proved": true,
+   "short": "Sind endlich viele Erzeuger αᵢ algebraisch, so L = K[α₁,…,αₙ] und L/K endlich, also algebraisch."
+  },
+  {
+   "id": "Korollar 3.24",
+   "name": "",
+   "week": 4,
+   "proved": true,
+   "short": "L/K endlich ⟺ endlich von algebraischen Elementen erzeugt ⟺ endlich erzeugte algebraische Erweiterung."
+  },
+  {
+   "id": "Korollar 3.25",
+   "name": "",
+   "week": 4,
+   "proved": true,
+   "short": "L/K ist genau dann algebraisch, wenn L/K von algebraischen Elementen erzeugt wird."
+  },
+  {
+   "id": "Korollar 3.26",
+   "name": "",
+   "week": 4,
+   "proved": true,
+   "short": "Die in L über K algebraischen Elemente bilden einen Unterkörper von L."
+  },
+  {
+   "id": "Satz 3.28",
+   "name": "",
+   "week": 4,
+   "proved": true,
+   "short": "α über L algebraisch und L/K algebraisch ⇒ α über K algebraisch; Transitivität der Algebraizität."
+  },
+  {
+   "id": "Satz 3.30",
+   "name": "",
+   "week": 4,
+   "proved": true,
+   "short": "Zu f ∈ K[X], deg f ≥ 1, gibt es endliche Erweiterung L/K, in der f eine Nullstelle hat."
+  },
+  {
+   "id": "Lemma 3.33",
+   "name": "",
+   "week": 4,
+   "proved": true,
+   "short": "K ist genau dann algebraisch abgeschlossen, wenn es keine echte endliche Erweiterung L/K gibt."
+  },
+  {
+   "id": "Theorem 3.34",
+   "name": "Existenz algebraischer Hülle",
+   "week": 4,
+   "proved": true,
+   "short": "Zu jedem Körper K gibt es einen algebraisch abgeschlossenen Erweiterungskörper L."
+  },
+  {
+   "id": "Korollar 3.35",
+   "name": "Algebraischer Abschluss",
+   "week": 5,
+   "proved": true,
+   "short": "Zu jedem Körper K existiert ein algebraischer Abschluss K̄ mit K̄/K algebraisch."
+  },
+  {
+   "id": "Lemma 3.37",
+   "name": "",
+   "week": 5,
+   "proved": true,
+   "short": "Fortsetzungen σ′: K(α)→L von σ entsprechen bijektiv den Nullstellen von f^σ."
+  },
+  {
+   "id": "Satz 3.38",
+   "name": "Fortsetzungssatz",
+   "week": 5,
+   "proved": true,
+   "short": "Körperhomomorphismen σ: K→L setzen sich auf algebraische Erweiterungen K′ fort; bei Abgeschlossenheit Isomorphismus."
+  },
+  {
+   "id": "Korollar 3.39",
+   "name": "",
+   "week": 5,
+   "proved": false,
+   "short": "Zwei algebraische Abschlüsse von K sind isomorph über der Identität auf K."
+  },
+  {
+   "id": "Satz 3.42",
+   "name": "Kriterien für Ganzheit",
+   "week": 5,
+   "proved": true,
+   "short": "Äquivalenz von Ganzheit, endlich erzeugtem A[b] und invariantem endlich erzeugtem Untermodul."
+  },
+  {
+   "id": "Korollar 3.44",
+   "name": "",
+   "week": 5,
+   "proved": true,
+   "short": "Jeder endliche Ringhomomorphismus ϕ: A→B ist ganz."
+  },
+  {
+   "id": "Lemma 3.46",
+   "name": "",
+   "week": 5,
+   "proved": true,
+   "short": "Komposition endlicher Ringhomomorphismen A→B→C ist endlich."
+  },
+  {
+   "id": "Korollar 3.47",
+   "name": "",
+   "week": 5,
+   "proved": true,
+   "short": "Sind b₁,…,bₙ ganz über A, so ist A[b₁,…,bₙ] endlich und ganz über A."
+  },
+  {
+   "id": "Korollar 3.48",
+   "name": "",
+   "week": 5,
+   "proved": true,
+   "short": "Sind b₁,b₂ ganz über A, so auch b₁+b₂ und b₁b₂."
+  },
+  {
+   "id": "Korollar 3.49",
+   "name": "Transitivität der Ganzheit",
+   "week": 5,
+   "proved": true,
+   "short": "Komposition ganzer Ringhomomorphismen A→B→C ist ganz."
+  },
+  {
+   "id": "Satz 3.53",
+   "name": "",
+   "week": 5,
+   "proved": true,
+   "short": "Jeder faktorielle Ring ist ganzabgeschlossen."
+  },
+  {
+   "id": "Korollar 3.56",
+   "name": "",
+   "week": 5,
+   "proved": true,
+   "short": "Der Schnitt des Ringes O ganz-algebraischer Zahlen mit Q ist Z."
+  },
+  {
+   "id": "Satz 3.58",
+   "name": "",
+   "week": 5,
+   "proved": true,
+   "short": "Jeder K-Homomorphismus zwischen Zerfällungskörpern von F beschränkt sich zu einem Isomorphismus."
+  },
+  {
+   "id": "Korollar 3.59",
+   "name": "Eindeutigkeit Zerfällungskörper",
+   "week": 5,
+   "proved": true,
+   "short": "Je zwei Zerfällungskörper von F sind unkanonisch K-isomorph."
+  },
+  {
+   "id": "Satz 3.60",
+   "name": "Charakterisierung Normalität",
+   "week": 5,
+   "proved": true,
+   "short": "Äquivalenz von Automorphismuseigenschaft, Zerfällungskörper und Zerfallen irreduzibler Polynome (Normalität)."
+  },
+  {
+   "id": "Korollar 3.65",
+   "name": "",
+   "week": 5,
+   "proved": true,
+   "short": "Jede Körpererweiterung vom Grad 2 ist normal."
+  },
+  {
+   "id": "Korollar 3.66",
+   "name": "",
+   "week": 5,
+   "proved": true,
+   "short": "Ist M/K normal, so auch M/L für Zwischenkörper L."
+  },
+  {
+   "id": "Satz 3.69",
+   "name": "Normale Hülle",
+   "week": 6,
+   "proved": true,
+   "short": "Existenz und Eindeutigkeit normaler Hüllen; L′ = K(σⱼ(L)) bei normalem M/K."
+  },
+  {
+   "id": "Lemma 3.70",
+   "name": "",
+   "week": 6,
+   "proved": true,
+   "short": "Der ggT zweier Polynome ändert sich nicht unter Körpererweiterung L/K."
+  },
+  {
+   "id": "Lemma 3.73",
+   "name": "",
+   "week": 6,
+   "proved": true,
+   "short": "Mehrfachnullstellen von f sind Nullstellen von ggT(f,f′); irreduzibel: Mehrfachnullstellen ⇔ f′=0."
+  },
+  {
+   "id": "Korollar 3.75",
+   "name": "",
+   "week": 6,
+   "proved": true,
+   "short": "In Charakteristik 0 ist jedes irreduzible Polynom separabel."
+  },
+  {
+   "id": "Satz 3.78",
+   "name": "",
+   "week": 6,
+   "proved": true,
+   "short": "Irreduzibles f mit f = g(X^(p^r)) maximal: Nullstellen haben Vielfachheit p^r, g irreduzibel separabel."
+  },
+  {
+   "id": "Korollar 3.80",
+   "name": "",
+   "week": 6,
+   "proved": true,
+   "short": "Jeder Körper der Charakteristik 0 ist vollkommen."
+  },
+  {
+   "id": "Lemma 3.84",
+   "name": "",
+   "week": 6,
+   "proved": true,
+   "short": "Für L=K(α): [L:K]ₛ = #Nullstellen von f; separabel ⇔ [L:K]=[L:K]ₛ; sonst [L:K]=p^r·[L:K]ₛ."
+  },
+  {
+   "id": "Satz 3.85",
+   "name": "Multiplikativität Separabilitätsgrad",
+   "week": 6,
+   "proved": true,
+   "short": "Der Separabilitätsgrad ist multiplikativ: [M:K]ₛ = [M:L]ₛ · [L:K]ₛ."
+  },
+  {
+   "id": "Satz 3.86",
+   "name": "",
+   "week": 6,
+   "proved": true,
+   "short": "Endlich: char 0 ⇒ [L:K]=[L:K]ₛ; char p ⇒ [L:K]=p^r·[L:K]ₛ; [L:K]ₛ teilt [L:K]."
+  },
+  {
+   "id": "Satz 3.87",
+   "name": "Charakterisierung Separabilität",
+   "week": 6,
+   "proved": true,
+   "short": "L/K endlich separabel ⇔ von separablen Elementen erzeugt ⇔ [L:K]ₛ = [L:K]."
+  },
+  {
+   "id": "Korollar 3.88",
+   "name": "",
+   "week": 6,
+   "proved": true,
+   "short": "char p, p teilt [L:K] nicht ⇒ L/K ist separabel."
+  },
+  {
+   "id": "Korollar 3.89",
+   "name": "",
+   "week": 6,
+   "proved": true,
+   "short": "L=K((aᵢ)) separabel ⇔ alle aᵢ separabel über K; dann [L:K]=[L:K]ₛ."
+  },
+  {
+   "id": "Korollar 3.90",
+   "name": "",
+   "week": 6,
+   "proved": true,
+   "short": "M/K ist genau dann separabel, wenn M/L und L/K separabel sind."
+  },
+  {
+   "id": "Satz 3.93",
+   "name": "Separabler Abschluss",
+   "week": 6,
+   "proved": true,
+   "short": "Existenz und Eindeutigkeit des separablen Abschlusses K^sep von K."
+  },
+  {
+   "id": "Lemma 3.95",
+   "name": "",
+   "week": 6,
+   "proved": true,
+   "short": "Endlicher Körper F: char p, #F = pⁿ, Zerfällungskörper von X^q − X, normal über 𝔽_p."
+  },
+  {
+   "id": "Satz 3.96",
+   "name": "Existenz endlicher Körper",
+   "week": 6,
+   "proved": true,
+   "short": "Zu jedem q=pⁿ existiert ein Körper F_q mit q Elementen, eindeutig als Zerfällungskörper von X^q−X."
+  },
+  {
+   "id": "Satz 3.97",
+   "name": "",
+   "week": 6,
+   "proved": true,
+   "short": "Die multiplikative Gruppe F_q^× ist zyklisch von der Ordnung q−1."
+  },
+  {
+   "id": "Satz 3.99",
+   "name": "Endliche Untergruppen von K×",
+   "week": 6,
+   "proved": true,
+   "short": "Jede endliche Untergruppe H ⊂ K^× ist zyklisch."
+  }
+ ],
+ "edges": [
+  {
+   "from": "Satz 1.16",
+   "to": "Lemma 1.17",
+   "evidence": "Beweis: „Die zweite Behauptung folgt aus dem nächsten Lemma.“"
+  },
+  {
+   "from": "Satz 1.21",
+   "to": "Satz 1.16",
+   "evidence": "„ergibt sich aus Satz 1.16 sofort“ — Lagrange folgt aus der Zerlegung in Nebenklassen."
+  },
+  {
+   "from": "Satz 1.35",
+   "to": "Satz 1.31",
+   "evidence": "Beweis: „Der Homomorphiesatz impliziert einen natürlichen Isomorphismus H/Kern(f) ≅ Bild(f).“"
+  },
+  {
+   "from": "Satz 1.36",
+   "to": "Satz 1.31",
+   "evidence": "Beweis: „Der Homomorphiesatz impliziert das Resultat.“"
+  },
+  {
+   "from": "Satz 1.37",
+   "to": "Satz 1.31",
+   "evidence": "Beweis: „Nach dem Homomorphiesatz induziert φ einen Isomorphismus Z ≅ nZ.“"
+  },
+  {
+   "from": "Lemma 1.41",
+   "to": "Lemma 1.39",
+   "evidence": "Beweis: „Das folgt aus Lemma 1.39 mit X = {x}.“"
+  },
+  {
+   "from": "Korollar 1.43",
+   "to": "Satz 1.37",
+   "evidence": "Beweis: „Nach Satz 1.37 gilt Kern(φ) = 0 oder nZ mit n∈N.“"
+  },
+  {
+   "from": "Korollar 1.43",
+   "to": "Satz 1.31",
+   "evidence": "Beweis: „Der Homomorphiesatz liefert nun das Ergebnis.“"
+  },
+  {
+   "from": "Satz 1.44",
+   "to": "Satz 1.37",
+   "evidence": "Beweis: „nach Satz 1.37 ist φ⁻¹(H) = 0 oder nZ … also zyklisch.“"
+  },
+  {
+   "from": "Korollar 1.47",
+   "to": "Satz 1.21",
+   "evidence": "Beweis: „Es gilt nach dem Satz von Lagrange: ord(G) = (G:⟨a⟩)·ord(a).“"
+  },
+  {
+   "from": "Satz 1.48",
+   "to": "Korollar 1.47",
+   "evidence": "Beweis benutzt ord(a) ∣ ord(G) und a^ord(a) = e (Aussage von Korollar 1.47)."
+  },
+  {
+   "from": "Satz 1.49",
+   "to": "Korollar 1.47",
+   "evidence": "Beweis: „ord(a) > 1 und ord(a) ∣ ord(G) = p. Also ord(a) = p.“"
+  },
+  {
+   "from": "Satz 2.5",
+   "to": "Satz 1.30",
+   "evidence": "Beweis: „Analog wie Satz 1.30.“"
+  },
+  {
+   "from": "Satz 2.11",
+   "to": "Satz 2.5",
+   "evidence": "Beweis (ii): „Nach Satz 2.5 entsprechen die Ideale m ⫋ a ⫋ R den Idealen ≠ 0, (1) in R/m.“"
+  },
+  {
+   "from": "Satz 2.11",
+   "to": "Satz 2.9",
+   "evidence": "Beweis (ii): „Nach Satz 2.9 ist R/m genau dann ein Körper, wenn es solche Ideale nicht gibt.“"
+  },
+  {
+   "from": "Korollar 2.15",
+   "to": "Satz 2.14",
+   "evidence": "Beweis (i): „Nach Satz 2.14 erhalten wir ein Maximalideal in R/a…“"
+  },
+  {
+   "from": "Korollar 2.15",
+   "to": "Satz 2.5",
+   "evidence": "Beweis (i): „…dessen Urbild in R nach Satz 2.5 ein Maximalideal ist, das a umfasst.“"
+  },
+  {
+   "from": "Satz 2.20",
+   "to": "Lemma 2.19",
+   "evidence": "Beweis: „Die Implikation (ii)⇒(i) folgt direkt aus Lemma 2.19.“"
+  },
+  {
+   "from": "Korollar 2.22",
+   "to": "Satz 2.20",
+   "evidence": "Beweis von Satz 2.20: „Die Eindeutigkeitsaussage von Satz 2.20(i) impliziert … Dies zeigt (i)⇒(ii) und Korollar 2.22.“"
+  },
+  {
+   "from": "Satz 2.26",
+   "to": "Satz 2.20",
+   "evidence": "Beweis: „Es genügt nach Satz 2.20 die Existenz einer Zerlegung in Primelemente zu zeigen.“"
+  },
+  {
+   "from": "Satz 2.26",
+   "to": "Lemma 2.18",
+   "evidence": "Beweis: „Nach Lemma 2.18 sind Primelemente und Irreduzible in R dasselbe.“"
+  },
+  {
+   "from": "Satz 2.26",
+   "to": "Lemma 2.27",
+   "evidence": "Beweis: Idealkette (a₁)⫋(a₂)⫋… „steht im Widerspruch zu Lemma 2.27.“"
+  },
+  {
+   "from": "Satz 2.30",
+   "to": "Lemma 2.29",
+   "evidence": "Beweis benutzt „(ggT(a,b)) = (a)+(b)“ (Lemma 2.29)."
+  },
+  {
+   "from": "Korollar 2.32",
+   "to": "Lemma 2.31",
+   "evidence": "Beweis: „Dies folgt aus deg(fg) = deg(f) + deg(g)“ (Lemma 2.31)."
+  },
+  {
+   "from": "Satz 2.40",
+   "to": "Korollar 2.32",
+   "evidence": "Beweis (Schritt 3): „Da p Primelement ist, ist R/(p) nullteilerfrei und nach Korollar 2.32 auch R/(p)[T].“"
+  },
+  {
+   "from": "Korollar 2.41",
+   "to": "Satz 2.40",
+   "evidence": "Beweis nutzt Multiplikativität von v_p: „Wegen 0 = v_p(h) = v_p(f) + v_p(g) …“ (Satz 2.40)."
+  },
+  {
+   "from": "Satz 2.45",
+   "to": "Satz 2.20",
+   "evidence": "Beweis: „Nach Satz 2.20 genügt es zu zeigen: Jedes f zerfällt in ein Produkt von Primelementen.“"
+  },
+  {
+   "from": "Satz 2.45",
+   "to": "Satz 2.40",
+   "evidence": "Beweis: „nach dem Lemma von Gauß gilt v_p(f̃) = v_p(c) + v_p(f̃₁) + … + v_p(f̃ᵣ)“ (Satz 2.40)."
+  },
+  {
+   "from": "Korollar 2.46",
+   "to": "Satz 2.45",
+   "evidence": "Beweis: „Man wende den Satz von Gauß n-mal an“ auf R[T₁,…,Tₙ] = R[T₁][T₂]⋯[Tₙ]."
+  },
+  {
+   "from": "Korollar 2.53",
+   "to": "Satz 2.52",
+   "evidence": "Beweis: „Die Existenz und Eindeutigkeit von Φ folgt nun aus Satz 2.52.“"
+  },
+  {
+   "from": "Korollar 3.14",
+   "to": "Satz 3.13",
+   "evidence": "„Aus Satz 3.13 folgt [M:L] = 1 oder [L:K] = 1.“"
+  },
+  {
+   "from": "Satz 3.18",
+   "to": "Satz 2.30",
+   "evidence": "„Wegen f ≠ 0 und f prim folgt nach Lemma 2.30 [sic; gemeint Satz 2.30], dass K[X]/(f) Körper ist.“"
+  },
+  {
+   "from": "Satz 3.18",
+   "to": "Satz 1.31",
+   "evidence": "„Nach dem Homomorphiesatz induziert φ einen Isomorphismus K[X]/(f) → K[α].“"
+  },
+  {
+   "from": "Korollar 3.21",
+   "to": "Satz 3.18",
+   "evidence": "„Es gilt [K(α):K] < ∞ nach Satz 3.18.“"
+  },
+  {
+   "from": "Korollar 3.21",
+   "to": "Satz 3.19",
+   "evidence": "„und Satz 3.19 zeigt das Ergebnis.“"
+  },
+  {
+   "from": "Satz 3.23",
+   "to": "Satz 3.18",
+   "evidence": "„Anfang: n = 1 war Satz 3.18“ und „Nach Satz 3.18 angewendet auf K[α₁,…,α_{n−1}] und αₙ.“"
+  },
+  {
+   "from": "Satz 3.23",
+   "to": "Korollar 3.21",
+   "evidence": "„Anfang: n = 1 war Satz 3.18 und Korollar 3.21.“"
+  },
+  {
+   "from": "Satz 3.23",
+   "to": "Satz 3.13",
+   "evidence": "Die Gradformel (Gradsatz) liefert [L:K] = [K(α₁,…,αₙ):K(α₁,…,α_{n−1})]·[K(α₁,…,α_{n−1}):K] < ∞."
+  },
+  {
+   "from": "Satz 3.28",
+   "to": "Satz 3.18",
+   "evidence": "„Nach Satz 3.18 folgt: [K(α,c₀,…,c_{n−1}):K(c₀,…,c_{n−1})] < ∞.“"
+  },
+  {
+   "from": "Theorem 3.34",
+   "to": "Satz 3.30",
+   "evidence": "„Nach n-maliger Anwendung von Satz 3.30 finden wir eine Erweiterung K′/K, so dass … fᵢ eine Nullstelle αᵢ ∈ K′ besitzt.“"
+  },
+  {
+   "from": "Korollar 3.35",
+   "to": "Theorem 3.34",
+   "evidence": "Beweis Variante 1: „der im Beweis von Theorem 3.34 konstruierte Körper L ist algebraisch über K“; Variante 2: „L algebraisch abgeschlossen (existiert nach Theorem 3.34).“"
+  },
+  {
+   "from": "Korollar 3.35",
+   "to": "Korollar 3.26",
+   "evidence": "„Sei K̄ = {α ∈ L ∣ α algebraisch über K} der algebraische Abschluss von K in L (siehe Korollar 3.26).“"
+  },
+  {
+   "from": "Korollar 3.35",
+   "to": "Satz 3.28",
+   "evidence": "„α ist algebraisch über K, also nach Satz 3.28 algebraisch über K, also α ∈ K̄.“"
+  },
+  {
+   "from": "Lemma 3.37",
+   "to": "Satz 3.18",
+   "evidence": "„Außerdem gilt nach Satz 3.18: K′ = K[α], also ist σ′ schon durch σ′(α) eindeutig bestimmt.“"
+  },
+  {
+   "from": "Satz 3.38",
+   "to": "Lemma 3.37",
+   "evidence": "„Ansonsten gäbe es ein α ∈ K′ ∖ F, man könnte nach Lemma 3.37 τ von F auf F(α) fortsetzen.“"
+  },
+  {
+   "from": "Korollar 3.44",
+   "to": "Satz 3.42",
+   "evidence": "„Man setze M = B in Satz 3.42 (iii).“"
+  },
+  {
+   "from": "Korollar 3.47",
+   "to": "Satz 3.42",
+   "evidence": "„Nach Satz 3.42 ist jede Teilerweiterung endlich.“"
+  },
+  {
+   "from": "Korollar 3.47",
+   "to": "Lemma 3.46",
+   "evidence": "„und nach Lemma 3.46 auch die Komposition.“"
+  },
+  {
+   "from": "Korollar 3.48",
+   "to": "Korollar 3.47",
+   "evidence": "„b₁b₂, b₁+b₂ ∈ A[b₁,b₂] und dies ist eine endliche A-Algebra“ — Endlichkeit nach Korollar 3.47."
+  },
+  {
+   "from": "Korollar 3.48",
+   "to": "Korollar 3.44",
+   "evidence": "„dies ist eine endliche, also ganze A-Algebra“ — endliche ⇒ ganz nach Korollar 3.44."
+  },
+  {
+   "from": "Korollar 3.49",
+   "to": "Satz 3.42",
+   "evidence": "„c ist auch schon ganz über der endlichen A-Algebra A[b₀,…,b_{n−1}]“ — nach Satz 3.42 (i)⇒(ii)."
+  },
+  {
+   "from": "Korollar 3.49",
+   "to": "Lemma 3.46",
+   "evidence": "„Diese ist nach Lemma 3.46 also eine endliche A-Algebra und c deshalb ganz über A.“"
+  },
+  {
+   "from": "Korollar 3.56",
+   "to": "Satz 3.53",
+   "evidence": "„Z ist faktoriell und daher nach Satz 3.53 ganzabgeschlossen.“"
+  },
+  {
+   "from": "Korollar 3.59",
+   "to": "Satz 3.38",
+   "evidence": "„Nach Satz 3.38 setzt sich die Inklusion K ↪ L₂ zu einem K-Homomorphismus σ: L₁ → L₂ fort.“"
+  },
+  {
+   "from": "Korollar 3.59",
+   "to": "Satz 3.58",
+   "evidence": "„Nach Satz 3.58 erhalten wir einen Isomorphismus σ̃: L₁ → L₂.“"
+  },
+  {
+   "from": "Satz 3.60",
+   "to": "Lemma 3.37",
+   "evidence": "„Nach Lemma 3.37 finden wir einen K-Homomorphismus σ: K(a) → L̄ mit σ(a) = b.“"
+  },
+  {
+   "from": "Satz 3.60",
+   "to": "Satz 3.38",
+   "evidence": "„Nach Satz 3.38 finden wir eine Fortsetzung σ′: L → L̄.“"
+  },
+  {
+   "from": "Satz 3.69",
+   "to": "Korollar 3.59",
+   "evidence": "Eindeutigkeit: „L′₁, L′₂ sind Zerfällungskörper der Familie (fᵢ) über L. Aus Korollar 3.59 folgt die Existenz eines L-Isomorphismus L′₁ → L′₂.“"
+  },
+  {
+   "from": "Satz 3.69",
+   "to": "Lemma 3.37",
+   "evidence": "„Nach Lemma 3.37 finden wir einen K-Homomorphismus σ̄: K(aᵢ) → L′ mit σ̄(aᵢ) = αᵢ.“"
+  },
+  {
+   "from": "Satz 3.69",
+   "to": "Satz 3.38",
+   "evidence": "„Nach Satz 3.38 finden wir eine Fortsetzung σ′: L′ → L″ von σ̄.“"
+  },
+  {
+   "from": "Satz 3.69",
+   "to": "Satz 3.60",
+   "evidence": "„Nach Satz 3.60(i) gilt σ′(L′) = L′.“"
+  },
+  {
+   "from": "Lemma 3.70",
+   "to": "Lemma 2.29",
+   "evidence": "„Wegen (a)+(b) = ggT(a,b) (siehe Lemma 2.29) existieren F₁, G₁ ∈ K[X] mit F₁f + G₁g = ggT(f,g).“"
+  },
+  {
+   "from": "Lemma 3.84",
+   "to": "Lemma 3.37",
+   "evidence": "„(i) ist eine Umformulierung von Lemma 3.37.“"
+  },
+  {
+   "from": "Lemma 3.84",
+   "to": "Satz 3.18",
+   "evidence": "„(ii) … Nach Satz 3.18 gilt aber n = [L:K].“"
+  },
+  {
+   "from": "Lemma 3.84",
+   "to": "Satz 3.78",
+   "evidence": "„(iii) Dies folgt aus Satz 3.78 und aus (i).“"
+  },
+  {
+   "from": "Satz 3.85",
+   "to": "Satz 3.38",
+   "evidence": "„Für jedes i ∈ I wählen wir gemäß Satz 3.38 einen K-Homomorphismus σ̄ᵢ, der σᵢ fortsetzt.“"
+  },
+  {
+   "from": "Satz 3.85",
+   "to": "Satz 3.60",
+   "evidence": "„Nach Satz 3.60 sind die σ̄ᵢ K-Automorphismen von K̄.“"
+  },
+  {
+   "from": "Satz 3.86",
+   "to": "Lemma 3.84",
+   "evidence": "„Ist L = K(a)/K einfach, so folgt dies aus Lemma 3.84.“"
+  },
+  {
+   "from": "Satz 3.86",
+   "to": "Satz 3.85",
+   "evidence": "„Der allgemeine Fall folgt per Induktion … mithilfe der Gradformeln Satz 3.85 und Satz 3.13.“"
+  },
+  {
+   "from": "Satz 3.86",
+   "to": "Satz 3.13",
+   "evidence": "„… mithilfe der Gradformeln Satz 3.85 und Satz 3.13.“"
+  },
+  {
+   "from": "Satz 3.87",
+   "to": "Lemma 3.84",
+   "evidence": "„(ii)⇒(iii): Wir erhalten die Gleichung in (iii) aus Lemma 3.84 …; (iii)⇒(i): ‚nach Lemma 3.84 [K(a):K] = p^r·[K(a):K]ₛ.‘“"
+  },
+  {
+   "from": "Satz 3.87",
+   "to": "Satz 3.13",
+   "evidence": "„Wir erhalten die Gleichung in (iii) aus Lemma 3.84 und den Gradformeln Satz 3.13, Satz 3.85.“"
+  },
+  {
+   "from": "Satz 3.87",
+   "to": "Satz 3.85",
+   "evidence": "„… und den Gradformeln Satz 3.13, Satz 3.85.“"
+  },
+  {
+   "from": "Satz 3.87",
+   "to": "Satz 3.78",
+   "evidence": "„(iii)⇒(i): Nach Satz 3.78 existiert ein r ∈ N₀, so dass jede Nullstelle von f die Vielfachheit p^r hat.“"
+  },
+  {
+   "from": "Satz 3.93",
+   "to": "Korollar 3.59",
+   "evidence": "„K^sep ist ein Zerfällungskörper der Familie der separablen Polynome über K und nach Korollar 3.59 eindeutig bis auf K-Isomorphie.“"
+  },
+  {
+   "from": "Lemma 3.95",
+   "to": "Lemma 3.6",
+   "evidence": "„P(F) endlich ⇒ P(F) = 𝔽_p für eine Primzahl p (nach Lemma 3.6).“"
+  },
+  {
+   "from": "Satz 3.96",
+   "to": "Lemma 3.95",
+   "evidence": "„Die Eindeutigkeitsaussagen folgen aus Lemma 3.95.“"
+  },
+  {
+   "from": "Satz 3.97",
+   "to": "Satz 3.99",
+   "evidence": "„Satz 3.97 folgt als Spezialfall aus dem folgenden Satz 3.99“ (F_q^× ist endliche Untergruppe von K^×)."
+  },
+  {
+   "from": "Korollar 3.65",
+   "to": "Satz 3.60",
+   "evidence": "Beweis benutzt die Charakterisierung von Normalität über Zerfällungskörper (Satz 3.60) und zerlegt f in Linearfaktoren."
+  },
+  {
+   "from": "Korollar 3.66",
+   "to": "Satz 3.60",
+   "evidence": "Beweis: „M ist Zerfällungskörper über K … so ist M auch Zerfällungskörper von F über L“ — benutzt die Charakterisierung (Satz 3.60)."
+  },
+  {
+   "from": "Satz 3.99",
+   "to": "Korollar 2.35",
+   "evidence": "Beweis: „Da die Gleichung X^{a_r} − 1 = 0 in K höchstens a_r viele Nullstellen hat“ — Nullstellenabschranke aus Korollar 2.35."
+  }
+ ]
+}
